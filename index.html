@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NexusGym">
+<meta name="theme-color" content="#0a0a0a">
+<title>NexusGym</title>
+<style>
+:root{--bg:#0a0a0a;--card:#161616;--card2:#202020;--line:#2a2a2a;--tx:#f2f2f2;--mut:#8d8d8d;--g:#a3e635;--y:#facc15;--r:#f87171;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;overscroll-behavior:none}
+body{display:flex;flex-direction:column}
+#main{flex:1;overflow-y:auto;padding:calc(var(--safe-t) + 14px) 14px 20px;-webkit-overflow-scrolling:touch}
+#tabs{display:flex;background:#0f0f0f;border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+#tabs button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 7px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+#tabs button.on{color:var(--g)}
+#tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:26px;margin:4px 0 14px;letter-spacing:-.5px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:20px 2px 8px;font-weight:600}
+h3{margin:0 0 4px;font-size:16px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.mut{color:var(--mut);font-size:13px}
+.g{color:var(--g)}.y{color:var(--y)}
+.btn{background:var(--g);color:#0a0a0a;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px}
+.btn.big{width:100%;padding:15px;font-size:16px}
+.btn.sec{background:var(--card2);color:var(--tx)}
+.btn.ylw{background:var(--y)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.red{background:#3a1717;color:var(--r)}
+.chip{display:inline-block;padding:7px 12px;border-radius:20px;background:var(--card2);color:var(--tx);font-size:13px;margin:0 6px 6px 0;border:1px solid transparent}
+.chip.on{background:#233210;color:var(--g);border-color:var(--g)}
+input,select,textarea{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font-size:16px;width:100%;font-family:inherit}
+input:focus,select:focus{outline:1px solid var(--g)}
+label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+.ov.show{display:flex}
+.ovh{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 10px) 14px 10px;border-bottom:1px solid var(--line)}
+.ovb{flex:1;overflow-y:auto;padding:12px 14px 120px;-webkit-overflow-scrolling:touch}
+#sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none;align-items:flex-end}
+#sheetbg.show{display:flex}
+#sheet{background:#141414;width:100%;max-height:88%;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + var(--safe-b));border-top:1px solid var(--line)}
+.bar{height:8px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--g);border-radius:5px}
+.ex{padding:11px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border:0}
+.sets{display:grid;grid-template-columns:28px 1fr 70px 70px 40px;gap:6px;align-items:center;margin-top:6px}
+.sets .hd{font-size:11px;color:var(--mut);text-align:center}
+.sets input{padding:8px 4px;text-align:center;font-size:16px}
+.sets .n{width:26px;height:26px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px}
+.ck{width:38px;height:36px;border-radius:9px;background:var(--card2);border:0;color:var(--mut);font-size:18px}
+.ck.on{background:var(--g);color:#000}
+.sets .prev{font-size:12px;color:var(--mut);text-align:center}
+.done input{background:#1c2a0d;border-color:#3b5a12}
+#rest{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));background:#1d2a0c;border:1px solid var(--g);border-radius:16px;padding:10px 14px;display:none;align-items:center;gap:10px;z-index:30}
+#rest.show{display:flex}
+#rest b{font-size:26px;font-variant-numeric:tabular-nums;color:var(--g)}
+.tag{font-size:11px;background:var(--card2);color:var(--mut);padding:2px 8px;border-radius:10px}
+.seg{display:flex;background:var(--card);border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;background:none;border:0;color:var(--mut);padding:8px;border-radius:9px;font-size:13.5px}
+.seg button.on{background:var(--card2);color:var(--g)}
+.day{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border:0}
+.day b{width:34px;color:var(--y)}
+.today b{color:var(--g)}
+.stat{text-align:center}.stat b{display:block;font-size:24px}
+svg.ch{width:100%;height:auto;display:block}
+.emp{color:var(--mut);text-align:center;padding:24px 10px}
+.x{background:none;border:0;color:var(--mut);font-size:20px;padding:4px 8px}
+</style>
+</head>
+<body>
+<div id="main"></div>
+<nav id="tabs"></nav>
+<div id="sess" class="ov"></div>
+<div id="edit" class="ov"></div>
+<div id="rest"><div><div class="mut">Pauză</div><b id="restT">0:00</b></div><div class="sp"></div>
+<button class="btn sec sm" data-a="rest-" >−15</button><button class="btn sec sm" data-a="rest+">+15</button><button class="btn sm" data-a="restx">Sari</button></div>
+<div id="sheetbg"><div id="sheet"></div></div>
+
+<script>
+'use strict';
+/* ====================== DATE: BIBLIOTECA DE EXERCIȚII ====================== */
+// [nume, mușchi, echipament necesar, compus(1/0), tip: r=kg+repetări, b=corp(+kg opțional), s=secunde]
+const MUSCLES=['Piept','Spate','Umeri','Biceps','Triceps','Cvadricepși','Femurali','Fese','Gambe','Abdomen'];
+const EQ={bw:'Greutatea corpului',db:'Gantere',bb:'Bară + discuri',kb:'Kettlebell',band:'Benzi elastice',bench:'Bancă',bar:'Bară tracțiuni',gym:'Sală (cabluri/mașini)'};
+const RAW=[
+['Flotări','Piept','bw',1,'b'],['Flotări cu picioarele ridicate','Piept','bw',1,'b'],['Flotări late','Piept','bw',1,'b'],
+['Presă cu gantere pe bancă','Piept','db+bench',1,'r'],['Presă înclinată cu gantere','Piept','db+bench',1,'r'],['Fluturări cu gantere','Piept','db+bench',0,'r'],
+['Pullover cu ganteră','Piept','db+bench',0,'r'],['Presă cu bara pe bancă','Piept','bb+bench',1,'r'],['Flotări cu bandă','Piept','band',1,'b'],['Presă cu gantere pe podea','Piept','db',1,'r'],
+['Tracțiuni','Spate','bar',1,'b'],['Tracțiuni priză supinată','Spate','bar',1,'b'],['Vâslit cu ganteră la un braț','Spate','db',1,'r'],
+['Vâslit cu gantere aplecat','Spate','db',1,'r'],['Vâslit cu bara','Spate','bb',1,'r'],['Vâslit cu bandă','Spate','band',1,'r'],
+['Superman','Spate','bw',0,'b'],['Vâslit inversat (masă/bară joasă)','Spate','bw',1,'b'],['Pull-apart cu bandă','Spate','band',0,'b'],
+['Îndreptări (deadlift) cu bara','Spate','bb',1,'r'],['Ridicări de umeri (shrugs) cu gantere','Spate','db',0,'r'],['Pullover cu bandă','Spate','band',0,'b'],
+['Presă militară cu gantere','Umeri','db',1,'r'],['Presă militară cu bara','Umeri','bb',1,'r'],['Ridicări laterale','Umeri','db',0,'r'],
+['Ridicări frontale','Umeri','db',0,'r'],['Fluturări inversate','Umeri','db',0,'r'],['Pike push-up','Umeri','bw',1,'b'],
+['Face pull cu bandă','Umeri','band',0,'b'],['Presă cu kettlebell','Umeri','kb',1,'r'],['Ridicări laterale cu bandă','Umeri','band',0,'b'],
+['Flexii cu gantere','Biceps','db',0,'r'],['Flexii ciocan','Biceps','db',0,'r'],['Flexii concentrate','Biceps','db',0,'r'],
+['Flexii cu bara','Biceps','bb',0,'r'],['Flexii cu bandă','Biceps','band',0,'b'],['Flexii pe bancă înclinată','Biceps','db+bench',0,'r'],
+['Extensii deasupra capului','Triceps','db',0,'r'],['Kickback cu ganteră','Triceps','db',0,'r'],['Dips pe scaun/bancă','Triceps','bw',1,'b'],
+['Skull crusher cu gantere','Triceps','db+bench',0,'r'],['Extensii triceps cu bandă','Triceps','band',0,'b'],['Presă strânsă cu bara','Triceps','bb+bench',1,'r'],['Flotări diamant','Triceps','bw',1,'b'],
+['Genuflexiuni cu greutatea corpului','Cvadricepși','bw',1,'b'],['Goblet squat','Cvadricepși','db',1,'r'],['Genuflexiuni bulgare','Cvadricepși','bw',1,'b'],
+['Fandări cu gantere','Cvadricepși','db',1,'r'],['Fandări','Cvadricepși','bw',1,'b'],['Genuflexiuni cu bara','Cvadricepși','bb',1,'r'],
+['Pistol squat asistat','Cvadricepși','bw',1,'b'],['Step-up cu gantere','Cvadricepși','db+bench',1,'r'],['Wall sit','Cvadricepși','bw',0,'s'],['Genuflexiuni cu săritură','Cvadricepși','bw',1,'b'],
+['Romanian deadlift cu gantere','Femurali','db',1,'r'],['Romanian deadlift cu bara','Femurali','bb',1,'r'],['Good morning','Femurali','bb',0,'r'],
+['Flexii femurale glisante','Femurali','bw',0,'b'],['Romanian deadlift pe un picior','Femurali','db',1,'r'],['Kettlebell swing','Femurali','kb',1,'r'],['Nordic curl','Femurali','bw',0,'b'],
+['Hip thrust cu ganteră','Fese','db+bench',1,'r'],['Hip thrust cu bara','Fese','bb+bench',1,'r'],['Podul fesier','Fese','bw',0,'b'],
+['Podul fesier pe un picior','Fese','bw',0,'b'],['Donkey kicks cu bandă','Fese','band',0,'b'],['Abducții cu bandă','Fese','band',0,'b'],
+['Ridicări pe vârfuri','Gambe','bw',0,'b'],['Ridicări pe vârfuri cu gantere','Gambe','db',0,'r'],['Ridicări pe vârfuri pe un picior','Gambe','bw',0,'b'],
+['Plank','Abdomen','bw',0,'s'],['Plank lateral','Abdomen','bw',0,'s'],['Crunch','Abdomen','bw',0,'b'],['Ridicări de picioare','Abdomen','bw',0,'b'],
+['Russian twist','Abdomen','bw',0,'b'],['Mountain climbers','Abdomen','bw',0,'s'],['Dead bug','Abdomen','bw',0,'b'],['Ridicări de picioare la bară','Abdomen','bar',0,'b'],['Bicycle crunch','Abdomen','bw',0,'b']
+];
+const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4]}));
+
+/* ====================== STARE ====================== */
+const KEY='nexusgym.v1';
+const DEF={settings:{equip:['bw','db','bench','bar','band'],goal:'mass',rest:90,setup:false,days:5},routines:[],schedule:{},log:[],measures:[],food:{},water:{},profile:{sex:'m',age:30,h:175,act:1.55,goal:0},custom:[],active:null};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);S.settings=Object.assign({},DEF.settings,S.settings);S.profile=Object.assign({},DEF.profile,S.profile);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Memorie plină!')}}
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>{d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const parseD=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+const DAYS=['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'];
+const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const dow=d=>(d.getDay()+6)%7;
+const fmtD=s=>{const d=parseD(s.slice(0,10));return d.getDate()+' '+MON[d.getMonth()]};
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+const allEx=()=>BASE.concat(S.custom);
+const exById=id=>allEx().find(e=>e.id===id)||{id,n:'(șters)',m:'Piept',e:['bw'],c:0,t:'r'};
+const round1=x=>Math.round(x*10)/10;
+function toast(t){let e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:50%;top:calc(var(--safe-t) + 20px);transform:translateX(-50%);background:#222;border:1px solid var(--g);color:#fff;padding:10px 16px;border-radius:12px;z-index:99;font-size:14px';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+
+/* ====================== LOGICĂ: PROGRES, SUGESTII, OBOSEALĂ ====================== */
+function lastSets(exId,before){
+  for(let i=S.log.length-1;i>=0;i--){const w=S.log[i];if(before&&w.id===before)continue;const s=w.sets.filter(x=>x.ex===exId);if(s.length)return s}
+  return null;
+}
+function suggest(ex,rmin,rmax){
+  const ls=lastSets(ex.id);
+  if(!ls){return {kg:0,reps:rmin,note:'Prima dată — alege o greutate cu care termini seria cu 1–2 repetări în rezervă'}}
+  const top=ls.reduce((a,b)=>(b.kg>a.kg||(b.kg===a.kg&&b.reps>a.reps))?b:a);
+  const kg=top.kg,reps=top.reps;
+  if(ex.t==='s')return {kg:0,reps:Math.min(rmax*2,reps+5),note:'Data trecută '+reps+' s → încearcă +5 s'};
+  const allHit=ls.every(s=>s.reps>=rmax);
+  if(allHit){
+    if(kg>0&&ex.t==='r'){const nk=kg+2.5;return {kg:nk,reps:rmin,note:'Ai atins '+rmax+' rep. la toate seriile → crește la '+nk+' kg'}}
+    return {kg:kg,reps:reps+1,note:'Data trecută '+reps+' → încearcă '+(reps+1)}
+  }
+  const worst=Math.min(...ls.map(s=>s.reps));
+  return {kg:kg,reps:Math.min(rmax,Math.max(rmin,worst+1)),note:'Aceeași greutate, încearcă +1 repetare'};
+}
+const e1rm=(kg,reps)=>kg>0?kg*(1+reps/30):0;
+function bestE1(exId,excludeWid){
+  let b=0;S.log.forEach(w=>{if(w.id===excludeWid)return;w.sets.forEach(s=>{if(s.ex===exId)b=Math.max(b,e1rm(s.kg,s.reps))})});return b;
+}
+function fatigue(){
+  const now=Date.now(),res={};MUSCLES.forEach(m=>res[m]=0);
+  S.log.forEach(w=>{const h=(now-w.ts)/36e5;if(h>120)return;const dec=Math.exp(-h/40);
+    w.sets.forEach(s=>{const e=exById(s.ex);if(res[e.m]!=null)res[e.m]+=dec*(e.c?1:.7)})});
+  const out={};MUSCLES.forEach(m=>out[m]=Math.max(0,Math.min(100,Math.round(100-res[m]*11))));return out;
+}
+function weekSets(){
+  const from=Date.now()-7*864e5,res={};MUSCLES.forEach(m=>res[m]=0);
+  S.log.forEach(w=>{if(w.ts<from)return;w.sets.forEach(s=>{const e=exById(s.ex);res[e.m]++})});return res;
+}
+function weekCount(){
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-dow(d));const from=d.getTime();
+  return S.log.filter(w=>w.ts>=from).length;
+}
+
+/* ====================== ANTRENOR VIRTUAL ====================== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function available(e){return e.e.every(q=>q==='bw'||S.settings.equip.includes(q))}
+function repScheme(ex,goal){
+  if(ex.t==='s')return {sets:3,rmin:30,rmax:60};
+  const adv=S.settings.level!=='beg';
+  if(goal==='strength')return ex.c?{sets:adv?5:4,rmin:3,rmax:6}:{sets:3,rmin:6,rmax:10};
+  if(goal==='endurance')return {sets:3,rmin:15,rmax:20};
+  return ex.c?{sets:adv?4:3,rmin:8,rmax:12}:{sets:3,rmin:10,rmax:15};
+}
+function genRoutine(muscles,minutes,goal,name){
+  const total=Math.max(muscles.length,{30:5,45:7,60:9,75:11}[minutes]||7);
+  const per={};muscles.forEach(m=>per[m]=Math.floor(total/muscles.length));
+  let rem=total-Object.values(per).reduce((a,b)=>a+b,0);
+  shuffle(muscles).forEach(m=>{if(rem>0){per[m]++;rem--}});
+  let picks=[];
+  muscles.forEach(m=>{
+    let c=allEx().filter(e=>e.m===m&&available(e));
+    // dacă forța e scopul: favorizează compuse
+    const comp=shuffle(c.filter(e=>e.c)),iso=shuffle(c.filter(e=>!e.c));
+    let list=comp.concat(iso);
+    if(m==='Abdomen')list=shuffle(c);
+    picks=picks.concat(list.slice(0,per[m]));
+  });
+  picks.sort((a,b)=>(b.c-a.c)||(a.m==='Abdomen')-(b.m==='Abdomen'));
+  return {id:uid(),name:name||'Antrenament',items:picks.map(e=>Object.assign({ex:e.id},repScheme(e,goal)))};
+}
+const SPLITS={
+ '4':[['Sus A',['Piept','Spate','Umeri','Triceps','Biceps']],['Jos A',['Cvadricepși','Femurali','Fese','Gambe','Abdomen']],['Sus B',['Spate','Piept','Umeri','Biceps','Triceps']],['Jos B',['Femurali','Cvadricepși','Fese','Gambe','Abdomen']]],
+ '5':[['Piept + Triceps',['Piept','Triceps']],['Spate + Biceps',['Spate','Biceps']],['Picioare',['Cvadricepși','Femurali','Fese','Gambe']],['Umeri + Abdomen',['Umeri','Abdomen','Triceps']],['Sus (full)',['Piept','Spate','Umeri','Biceps','Triceps']]],
+ '3':[['Full body A',['Piept','Spate','Cvadricepși','Umeri','Abdomen']],['Full body B',['Spate','Piept','Femurali','Fese','Biceps','Triceps']],['Full body C',['Cvadricepși','Piept','Spate','Umeri','Gambe']]]
+};
+const DAYSET={'3':[0,2,4],'4':[0,1,3,4],'5':[0,1,2,3,4]};
+function genWeek(n,goal,minutes){
+  const sp=SPLITS[n];S.schedule={};const ids=[];
+  sp.forEach(([nm,ms],i)=>{const r=genRoutine(ms,minutes,goal,nm);S.routines.push(r);S.schedule[DAYSET[n][i]]=r.id;ids.push(r.id)});
+  save();
+}
+
+/* ====================== GRAFICE (SVG) ====================== */
+function lineChart(pts,opt){
+  opt=opt||{};if(!pts.length)return '<div class="emp">Nicio dată încă</div>';
+  const W=320,H=150,P=26;let ys=pts.map(p=>p.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}
+  const sp=(mx-mn)*.15;mn-=sp;mx+=sp;
+  const X=i=>pts.length===1?W/2:P+(W-P-8)*i/(pts.length-1),Y=v=>H-P-(H-P-10)*(v-mn)/(mx-mn);
+  let d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
+  let g='';for(let i=0;i<4;i++){const v=mn+(mx-mn)*i/3,y=Y(v);g+=`<line x1="${P}" x2="${W-4}" y1="${y}" y2="${y}" stroke="#262626"/><text x="${P-4}" y="${y+3}" fill="#777" font-size="9" text-anchor="end">${round1(v)}</text>`}
+  let dots=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="${opt.c||'#a3e635'}"/>`).join('');
+  const lab=[0,pts.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${X(i)}" y="${H-8}" fill="#777" font-size="9" text-anchor="${i?'end':'start'}">${esc(pts[i].x)}</text>`).join('');
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<path d="${d}" fill="none" stroke="${opt.c||'#a3e635'}" stroke-width="2.2"/>${dots}${lab}</svg>`;
+}
+
+/* ====================== NAVIGARE ====================== */
+const ICON={
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ list:'<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+ dumb:'<svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg>',
+ chart:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 6-7"/></svg>',
+ food:'<svg viewBox="0 0 24 24"><path d="M12 21c-5 0-8-4-8-8 0-3 2-5 4-5 1.5 0 2.5.7 4 .7s2.5-.7 4-.7c2 0 4 2 4 5 0 4-3 8-8 8zM12 8c0-3 1-5 4-5"/></svg>'
+};
+let tab='home',sub={prog:'ex',ex:'all',food:dstr()},exFilter='',mFilter='';
+const TABS=[['home','Acasă','home'],['routines','Rutine','list'],['lib','Exerciții','dumb'],['prog','Progres','chart'],['food','Nutriție','food']];
+function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${ICON[t[2]]}<span>${t[1]}</span></button>`).join('')}
+function render(){renderTabs();const m=$('#main');const top=m.scrollTop;m.innerHTML=({home:vHome,routines:vRoutines,lib:vLib,prog:vProg,food:vFood})[tab]();if(arguments[0]!=='top')m.scrollTop=top}
+function go(t){tab=t;render('top');$('#main').scrollTop=0}
+
+/* ====================== ECRAN: ACASĂ ====================== */
+function vHome(){
+  const now=new Date(),td=dow(now),rid=S.schedule[td],r=S.routines.find(x=>x.id===rid);
+  const fat=fatigue();
+  let h=`<div class="row"><h1 class="sp">NexusGym</h1><button class="x" data-a="settings" style="font-size:24px">⚙</button></div>`;
+  if(S.active)h+=`<div class="card" style="border:1px solid var(--y)"><div class="row"><div class="sp"><h3 class="y">Antrenament în desfășurare</h3><div class="mut">${esc(S.active.name)}</div></div><button class="btn ylw" data-a="resume">Continuă</button></div></div>`;
+  h+=`<div class="card"><div class="mut">${DAYS[td]}, ${now.getDate()} ${MON[now.getMonth()]}</div>`;
+  if(r){h+=`<h3 style="font-size:20px;margin:4px 0 2px" class="g">${esc(r.name)}</h3><div class="mut">${r.items.length} exerciții · ~${estMin(r)} min · ${[...new Set(r.items.map(i=>exById(i.ex).m))].join(', ')}</div>
+     <button class="btn big" style="margin-top:12px" data-a="start-r" data-v="${r.id}">Începe antrenamentul</button>`}
+  else if(S.routines.length){h+=`<h3 style="font-size:19px;margin:4px 0">Zi liberă (sau neplanificată)</h3><div class="mut">Alege o rutină din „Rutine” sau pornește unul liber.</div>
+     <button class="btn big sec" style="margin-top:12px" data-a="start-free">Antrenament liber</button>`}
+  else{h+=`<h3 style="font-size:19px;margin:4px 0">Începe aici</h3><div class="mut">Generează un plan săptămânal pe zile și mușchi, adaptat echipamentului tău.</div>
+     <button class="btn big" style="margin-top:12px" data-a="trainer-week">Generează planul săptămânii</button>`}
+  h+=`</div>`;
+  h+=`<div class="grid3" style="margin-bottom:10px"><div class="card stat"><b class="g">${weekCount()}</b><span class="mut">săpt. aceasta</span></div><div class="card stat"><b class="y">${S.log.length}</b><span class="mut">total</span></div><div class="card stat"><b>${streak()}</b><span class="mut">zile la rând*</span></div></div>`;
+  h+=`<div class="row" style="gap:8px"><button class="btn sec sp" data-a="trainer">✦ Antrenor virtual</button><button class="btn sec sp" data-a="start-free">+ Liber</button></div>`;
+  h+=`<h2>Recuperare musculară</h2><div class="card">`+MUSCLES.map(m=>{const v=fat[m],c=v>75?'#a3e635':v>45?'#facc15':'#f87171';return `<div class="row" style="margin:7px 0"><span style="width:92px;font-size:13px">${m}</span><div class="bar sp"><i style="width:${v}%;background:${c}"></i></div><span class="mut" style="width:38px;text-align:right">${v}%</span></div>`}).join('')+`<div class="mut" style="margin-top:8px">Estimare după seriile din ultimele 5 zile. *zile consecutive cu antrenament</div></div>`;
+  const ws=weekSets();
+  h+=`<h2>Serii pe mușchi — ultimele 7 zile</h2><div class="card">`+MUSCLES.map(m=>`<div class="row" style="margin:6px 0"><span style="width:92px;font-size:13px">${m}</span><div class="bar sp"><i style="width:${Math.min(100,ws[m]/16*100)}%;background:var(--y)"></i></div><span class="mut" style="width:38px;text-align:right">${ws[m]}</span></div>`).join('')+`<div class="mut" style="margin-top:6px">Țintă obișnuită pentru masă: 10–16 serii / mușchi / săptămână.</div></div>`;
+  return h;
+}
+function streak(){
+  const days=new Set(S.log.map(w=>dstr(new Date(w.ts))));let n=0;const d=new Date();
+  if(!days.has(dstr(d)))d.setDate(d.getDate()-1);
+  while(days.has(dstr(d))){n++;d.setDate(d.getDate()-1)}return n;
+}
+function estMin(r){return Math.round(r.items.reduce((a,i)=>a+i.sets*(45+S.settings.rest),0)/60)}
+
+/* ====================== ECRAN: RUTINE ====================== */
+function vRoutines(){
+  let h=`<h1>Rutine</h1><div class="row" style="gap:8px;margin-bottom:6px"><button class="btn sp" data-a="new-r">+ Rutină nouă</button><button class="btn sec sp" data-a="trainer">✦ Generează</button></div>`;
+  h+=`<h2>Programul săptămânii</h2><div class="card">`+DAYS.map((d,i)=>{const r=S.routines.find(x=>x.id===S.schedule[i]);const t=i===dow(new Date());
+    return `<div class="day ${t?'today':''}"><b>${d.slice(0,3)}</b><span class="sp ${r?'':'mut'}">${r?esc(r.name):'Liber'}</span><button class="btn sec sm" data-a="sched" data-v="${i}">Schimbă</button></div>`}).join('')+`</div>
+   <button class="btn sec big" style="margin-top:2px" data-a="trainer-week">Generează tot planul (3/4/5 zile)</button>`;
+  h+=`<h2>Rutinele mele (${S.routines.length})</h2>`;
+  if(!S.routines.length)h+='<div class="emp">Nicio rutină încă.</div>';
+  S.routines.forEach(r=>{h+=`<div class="card"><div class="row"><div class="sp"><h3>${esc(r.name)}</h3><div class="mut">${r.items.length} exerciții · ~${estMin(r)} min</div></div>
+    <button class="btn sm" data-a="start-r" data-v="${r.id}">Start</button><button class="btn sec sm" data-a="edit-r" data-v="${r.id}">Edit</button></div>
+    <div class="mut" style="margin-top:8px;line-height:1.5">${r.items.map(i=>esc(exById(i.ex).n)).join(' · ')}</div></div>`});
+  return h;
+}
+
+/* ====================== ECRAN: EXERCIȚII ====================== */
+function vLib(){
+  const list=allEx().filter(e=>(!mFilter||e.m===mFilter)&&(!exFilter||e.n.toLowerCase().includes(exFilter.toLowerCase()))&&(sub.ex==='all'||available(e)));
+  let h=`<div class="row"><h1 class="sp">Exerciții</h1><button class="btn sm" data-a="new-ex">+ Propriu</button></div>
+  <input id="exq" placeholder="Caută…" value="${esc(exFilter)}" data-i="exq">
+  <div class="seg" style="margin-top:10px"><button class="${sub.ex==='all'?'on':''}" data-a="exsub" data-v="all">Toate (${allEx().length})</button><button class="${sub.ex==='mine'?'on':''}" data-a="exsub" data-v="mine">Pot face cu echipamentul meu</button></div>
+  <div style="margin-bottom:6px"><span class="chip ${!mFilter?'on':''}" data-a="mf" data-v="">Toți</span>${MUSCLES.map(m=>`<span class="chip ${mFilter===m?'on':''}" data-a="mf" data-v="${m}">${m}</span>`).join('')}</div>
+  <div class="card">`;
+  h+=list.map(e=>exRow(e,'info')).join('')||'<div class="emp">Niciun rezultat</div>';
+  return h+'</div>';
+}
+function exRow(e,act){
+  const b=bestE1(e.id);
+  return `<div class="ex row" data-a="${act}" data-v="${e.id}"><div class="sp"><div>${esc(e.n)}${e.id[0]==='c'?' <span class="tag">propriu</span>':''}</div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')}</div></div>${b?`<span class="tag g">${round1(b)} e1RM</span>`:''}</div>`;
+}
+
+/* ====================== ECRAN: PROGRES ====================== */
+function vProg(){
+  let h=`<h1>Progres</h1><div class="seg"><button class="${sub.prog==='ex'?'on':''}" data-a="psub" data-v="ex">Exerciții</button><button class="${sub.prog==='hist'?'on':''}" data-a="psub" data-v="hist">Istoric</button><button class="${sub.prog==='body'?'on':''}" data-a="psub" data-v="body">Corp</button></div>`;
+  if(sub.prog==='ex'){
+    const used=[...new Set(S.log.flatMap(w=>w.sets.map(s=>s.ex)))];
+    if(!used.length)return h+'<div class="emp">Termină un antrenament ca să vezi graficele.</div>';
+    if(!sub.pex||!used.includes(sub.pex))sub.pex=used[0];
+    const e=exById(sub.pex);
+    h+=`<label class="f">Exercițiu</label><select data-i="pex">${used.map(u=>`<option value="${u}" ${u===sub.pex?'selected':''}>${esc(exById(u).n)}</option>`).join('')}</select>`;
+    const pts=[];S.log.forEach(w=>{const s=w.sets.filter(x=>x.ex===e.id);if(!s.length)return;
+      const v=e.t==='s'?Math.max(...s.map(x=>x.reps)):(s.some(x=>x.kg>0)?Math.max(...s.map(x=>e1rm(x.kg,x.reps))):Math.max(...s.map(x=>x.reps)));pts.push({x:fmtD(w.date),y:round1(v)})});
+    const unit=e.t==='s'?'secunde (cel mai bun)':(pts.length&&S.log.some(w=>w.sets.some(x=>x.ex===e.id&&x.kg>0))?'1RM estimat (kg)':'repetări (cel mai bun set)');
+    const vol=S.log.map(w=>({x:fmtD(w.date),y:w.sets.filter(x=>x.ex===e.id).reduce((a,s)=>a+s.kg*s.reps,0)})).filter(p=>p.y>0);
+    h+=`<div class="card" style="margin-top:12px"><div class="mut" style="margin-bottom:6px">${unit}</div>${lineChart(pts)}</div>`;
+    if(vol.length)h+=`<div class="card"><div class="mut" style="margin-bottom:6px">Volum (kg × repetări)</div>${lineChart(vol,{c:'#facc15'})}</div>`;
+    const b=bestE1(e.id);let best=null;S.log.forEach(w=>w.sets.forEach(s=>{if(s.ex===e.id&&(!best||e1rm(s.kg,s.reps)>e1rm(best.kg,best.reps)||(!best.kg&&s.reps>best.reps)))best=s}));
+    if(best)h+=`<div class="card row"><div class="sp"><div class="mut">Record personal</div><h3 class="g">${e.t==='s'?best.reps+' s':(best.kg?best.kg+' kg × '+best.reps:best.reps+' repetări')}</h3></div></div>`;
+  }
+  if(sub.prog==='hist'){
+    if(!S.log.length)return h+'<div class="emp">Niciun antrenament salvat.</div>';
+    h+=S.log.slice().reverse().map(w=>`<div class="card" data-a="wdet" data-v="${w.id}"><div class="row"><div class="sp"><h3>${esc(w.name)}</h3><div class="mut">${fmtD(w.date)} · ${fmtT(w.dur)} · ${w.sets.length} serii · ${Math.round(w.sets.reduce((a,s)=>a+s.kg*s.reps,0))} kg volum</div></div><span class="mut">›</span></div></div>`).join('');
+  }
+  if(sub.prog==='body'){
+    const F=[['w','Greutate (kg)'],['waist','Talie (cm)'],['chest','Piept (cm)'],['arm','Braț (cm)'],['thigh','Coapsă (cm)'],['fat','Grăsime (%)']];
+    if(!sub.bf)sub.bf='w';
+    h+=`<button class="btn big" data-a="add-m">+ Adaugă măsurătoare</button><div style="margin:12px 0 4px">${F.map(f=>`<span class="chip ${sub.bf===f[0]?'on':''}" data-a="bf" data-v="${f[0]}">${f[1].split(' (')[0]}</span>`).join('')}</div>`;
+    const pts=S.measures.filter(m=>m[sub.bf]!=null).map(m=>({x:fmtD(m.date),y:m[sub.bf]}));
+    h+=`<div class="card">${lineChart(pts,{c:'#facc15'})}</div>`;
+    if(pts.length>1){const d=pts[pts.length-1].y-pts[0].y;h+=`<div class="card row"><span class="sp mut">Schimbare totală</span><b class="${d>=0?'g':'y'}">${d>0?'+':''}${round1(d)}</b></div>`}
+    h+=S.measures.slice().reverse().map(m=>`<div class="card row"><div class="sp"><b>${fmtD(m.date)}</b><div class="mut">${F.filter(f=>m[f[0]]!=null).map(f=>f[1].split(' (')[0]+' '+m[f[0]]).join(' · ')}</div></div><button class="x" data-a="del-m" data-v="${m.date}">✕</button></div>`).join('');
+  }
+  return h;
+}
+
+/* ====================== ECRAN: NUTRIȚIE ====================== */
+function targets(){
+  const p=S.profile,w=(S.measures.slice().reverse().find(m=>m.w)||{}).w||p.w||75;
+  const bmr=10*w+6.25*p.h-5*p.age+(p.sex==='m'?5:-161);
+  const kcal=Math.round(bmr*p.act+(+p.goal||0)),pr=Math.round(w*2),fat=Math.round(w*.9),carb=Math.max(0,Math.round((kcal-pr*4-fat*9)/4));
+  return {kcal,p:pr,f:fat,c:carb,w};
+}
+function vFood(){
+  const day=sub.food,list=S.food[day]||[],t=targets();
+  const sum=list.reduce((a,f)=>({k:a.k+f.k,p:a.p+f.p,c:a.c+f.c,f:a.f+f.f}),{k:0,p:0,c:0,f:0});
+  const wa=S.water[day]||0;
+  const pb=(l,v,max,c)=>`<div style="margin:8px 0"><div class="row"><span style="font-size:13px">${l}</span><span class="sp"></span><span class="mut">${Math.round(v)} / ${max} ${l==='Calorii'?'kcal':'g'}</span></div><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,v/max*100)}%;background:${c}"></i></div></div>`;
+  let h=`<div class="row"><h1 class="sp">Nutriție</h1><button class="btn sec sm" data-a="prof">Țintă</button></div>
+   <div class="row" style="margin-bottom:10px"><button class="x" data-a="fday" data-v="-1">‹</button><b class="sp" style="text-align:center">${day===dstr()?'Azi':fmtD(day)}</b><button class="x" data-a="fday" data-v="1">›</button></div>
+   <div class="card">${pb('Calorii',sum.k,t.kcal,'#a3e635')}${pb('Proteine',sum.p,t.p,'#facc15')}${pb('Carbohidrați',sum.c,t.c,'#60a5fa')}${pb('Grăsimi',sum.f,t.f,'#f87171')}</div>
+   <div class="card row"><span class="sp">💧 Apă: <b>${wa}</b> pahare (250 ml)</span><button class="btn sec sm" data-a="water" data-v="-1">−</button><button class="btn sm" data-a="water" data-v="1">+</button></div>
+   <button class="btn big" data-a="add-f">+ Adaugă mâncare</button><h2>Mâncat</h2>`;
+  h+=list.length?list.map(f=>`<div class="card row"><div class="sp"><div>${esc(f.n)}</div><div class="mut">${f.k} kcal · P ${f.p} · C ${f.c} · G ${f.f}</div></div><button class="x" data-a="del-f" data-v="${f.id}">✕</button></div>`).join(''):'<div class="emp">Nimic adăugat pentru această zi.</div>';
+  return h;
+}
+
+/* ====================== SESIUNE DE ANTRENAMENT ====================== */
+let tick=null,restEnd=0,restDur=0,audioCtx=null;
+function newSession(name,rid,items){
+  S.active={id:uid(),name,rid,start:Date.now(),items:items.map(it=>{
+    const ex=exById(it.ex),sg=suggest(ex,it.rmin,it.rmax);
+    return {ex:it.ex,rmin:it.rmin,rmax:it.rmax,note:sg.note,sets:Array.from({length:it.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))}
+  })};
+  save();openSession();
+}
+function openSession(){$('#sess').classList.add('show');renderSession();if(!tick)tick=setInterval(onTick,500)}
+function closeSession(){$('#sess').classList.remove('show');$('#rest').classList.remove('show');restEnd=0;clearInterval(tick);tick=null}
+function renderSession(){
+  const A=S.active;if(!A)return;const box=$('#sess'),top=box.querySelector('.ovb');const st=top?top.scrollTop:0;
+  let h=`<div class="ovh"><button class="x" data-a="sess-min" style="font-size:22px">⌄</button><div class="sp"><b>${esc(A.name)}</b><div class="mut" id="sessT">0:00</div></div><button class="btn sm" data-a="finish">Termină</button></div><div class="ovb">`;
+  A.items.forEach((it,xi)=>{
+    const e=exById(it.ex),ls=lastSets(e.id),sec=e.t==='s';
+    h+=`<div class="card"><div class="row"><div class="sp"><h3>${esc(e.n)}</h3><div class="mut">${e.m} · țintă ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''} ${sec?'sec':'rep'}</div></div><button class="x" data-a="ex-menu" data-v="${xi}">⋯</button></div>
+     <div style="font-size:12.5px;color:var(--y);margin-top:6px">💡 ${esc(it.note)}</div>
+     <div class="sets"><span class="hd">SET</span><span class="hd">ANTERIOR</span><span class="hd">${sec?'':(e.t==='b'?'+KG':'KG')}</span><span class="hd">${sec?'SEC':'REP'}</span><span></span>`;
+    it.sets.forEach((s,si)=>{const p=ls&&ls[Math.min(si,ls.length-1)];
+      h+=`<div class="n">${si+1}</div><span class="prev">${p?(sec?p.reps+' s':(p.kg?p.kg+'×':'')+p.reps):'–'}</span>
+       ${sec?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" value="${s.kg||''}" placeholder="${e.t==='b'?'0':''}" data-i="sk" data-x="${xi}" data-s="${si}" class="${s.done?'dn':''}">`}
+       <input type="number" inputmode="numeric" value="${s.reps||''}" data-i="sr" data-x="${xi}" data-s="${si}">
+       <button class="ck ${s.done?'on':''}" data-a="ck" data-x="${xi}" data-s="${si}">✓</button>`});
+    h+=`</div><div class="row" style="margin-top:10px"><button class="btn sec sm" data-a="add-set" data-v="${xi}">+ Serie</button><button class="btn sec sm" data-a="rm-set" data-v="${xi}">− Serie</button></div></div>`});
+  h+=`<button class="btn sec big" data-a="sess-add">+ Adaugă exercițiu</button><button class="btn red big" style="margin-top:10px" data-a="discard">Renunță la antrenament</button></div>`;
+  box.innerHTML=h;const nb=box.querySelector('.ovb');if(nb)nb.scrollTop=st;onTick();
+}
+function onTick(){
+  if(S.active){const el=$('#sessT');if(el)el.textContent=fmtT((Date.now()-S.active.start)/1000)}
+  const r=$('#rest');
+  if(restEnd){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){restEnd=0;r.classList.remove('show');beep();toast('Pauza s-a terminat')}else{r.classList.add('show');$('#restT').textContent=fmtT(left)}}
+  else r.classList.remove('show');
+}
+function startRest(sec){restEnd=Date.now()+sec*1000;restDur=sec;onTick()}
+function beep(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=t===.5?1100:800;g.gain.value=.2;o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.18)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function finishSession(){
+  const A=S.active;const sets=[];let prs=[];
+  A.items.forEach(it=>{const e=exById(it.ex),prevBest=bestE1(it.ex),prevMaxReps=(()=>{let m=0;S.log.forEach(w=>w.sets.forEach(s=>{if(s.ex===it.ex)m=Math.max(m,s.reps)}));return m})();let nb=0,nr=0;
+    it.sets.forEach(s=>{if(s.done&&s.reps>0){sets.push({ex:it.ex,kg:+s.kg||0,reps:+s.reps});nb=Math.max(nb,e1rm(+s.kg||0,+s.reps));nr=Math.max(nr,+s.reps)}});
+    if(e.t==='r'&&nb>prevBest&&prevBest>0)prs.push(e.n);else if(e.t!=='r'&&nr>prevMaxReps&&prevMaxReps>0)prs.push(e.n)});
+  if(!sets.length){if(!confirm('Nicio serie bifată. Ștergi antrenamentul?'))return;S.active=null;save();closeSession();render();return}
+  S.log.push({id:A.id,date:dstr(),ts:Date.now(),name:A.name,rid:A.rid,dur:Math.round((Date.now()-A.start)/1000),sets});
+  S.active=null;save();closeSession();render('top');
+  sheet(`<h3 class="g" style="font-size:22px">Bravo! 💪</h3><div class="mut" style="margin:6px 0 12px">${sets.length} serii · ${Math.round(sets.reduce((a,s)=>a+s.kg*s.reps,0))} kg volum total · ${fmtT(S.log[S.log.length-1].dur)}</div>${prs.length?`<div class="card"><b class="y">🏆 Recorduri noi</b><div style="margin-top:6px">${prs.map(esc).join('<br>')}</div></div>`:''}<button class="btn big" data-a="sheetx">Gata</button>`);
+}
+
+/* ====================== EDITOR RUTINĂ ====================== */
+let R=null;
+function openEdit(r){R=JSON.parse(JSON.stringify(r));renderEdit();$('#edit').classList.add('show')}
+function renderEdit(){
+  const box=$('#edit'),st=(box.querySelector('.ovb')||{}).scrollTop||0;
+  box.innerHTML=`<div class="ovh"><button class="x" data-a="edit-x">✕</button><b class="sp">Rutină</b><button class="btn sm" data-a="edit-save">Salvează</button></div><div class="ovb">
+   <label class="f">Nume</label><input data-i="rname" value="${esc(R.name)}">
+   <h2>Exerciții</h2>`+R.items.map((it,i)=>{const e=exById(it.ex);return `<div class="card"><div class="row"><div class="sp"><b>${esc(e.n)}</b><div class="mut">${e.m}</div></div><button class="x" data-a="r-up" data-v="${i}">↑</button><button class="x" data-a="r-dn" data-v="${i}">↓</button><button class="x" data-a="r-del" data-v="${i}">✕</button></div>
+   <div class="grid3" style="margin-top:8px"><div><label class="f">Serii</label><input type="number" inputmode="numeric" value="${it.sets}" data-i="rs" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec min':'Rep min'}</label><input type="number" inputmode="numeric" value="${it.rmin}" data-i="rmin" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec max':'Rep max'}</label><input type="number" inputmode="numeric" value="${it.rmax}" data-i="rmax" data-x="${i}"></div></div></div>`}).join('')+
+   `<button class="btn sec big" data-a="r-add">+ Adaugă exercițiu</button>`+(S.routines.some(x=>x.id===R.id)?`<button class="btn red big" style="margin-top:10px" data-a="r-delete">Șterge rutina</button>`:'')+`</div>`;
+  const nb=box.querySelector('.ovb');nb.scrollTop=st;
+}
+
+/* ====================== FOI (SHEET) ====================== */
+let pickCb=null;
+function sheet(h){$('#sheet').innerHTML=h;$('#sheetbg').classList.add('show')}
+function sheetClose(){$('#sheetbg').classList.remove('show');pickCb=null}
+function picker(cb){
+  pickCb=cb;pickState={q:'',m:''};renderPicker();
+}
+let pickState={q:'',m:''};
+function renderPicker(keepFocus){
+  const l=allEx().filter(e=>(!pickState.m||e.m===pickState.m)&&(!pickState.q||e.n.toLowerCase().includes(pickState.q.toLowerCase()))).sort((a,b)=>available(b)-available(a));
+  sheet(`<div class="row"><h3 class="sp">Alege exercițiul</h3><button class="x" data-a="sheetx">✕</button></div><input data-i="pq" placeholder="Caută…" value="${esc(pickState.q)}" style="margin:8px 0">
+   <div style="margin-bottom:6px;overflow-x:auto;white-space:nowrap"><span class="chip ${!pickState.m?'on':''}" data-a="pm" data-v="">Toți</span>${MUSCLES.map(m=>`<span class="chip ${pickState.m===m?'on':''}" data-a="pm" data-v="${m}">${m}</span>`).join('')}</div>`+
+   l.map(e=>`<div class="ex row" data-a="pick" data-v="${e.id}"><div class="sp">${esc(e.n)}<div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')}</div></div>${available(e)?'':'<span class="tag">lipsă echip.</span>'}</div>`).join(''));
+  if(keepFocus){const i=$('#sheet [data-i=pq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+}
+function equipChips(){return Object.keys(EQ).map(k=>`<span class="chip ${S.settings.equip.includes(k)||k==='bw'?'on':''}" data-a="eq" data-v="${k}">${EQ[k]}</span>`).join('')}
+function openSettings(){
+  sheet(`<div class="row"><h3 class="sp">Setări</h3><button class="x" data-a="sheetx">✕</button></div>
+  <label class="f">Echipamentul tău</label><div id="eqbox">${equipChips()}</div>
+  <label class="f">Obiectiv implicit</label><select data-i="goal"><option value="mass" ${S.settings.goal==='mass'?'selected':''}>Masă musculară</option><option value="strength" ${S.settings.goal==='strength'?'selected':''}>Forță</option><option value="endurance" ${S.settings.goal==='endurance'?'selected':''}>Rezistență</option></select>
+  <label class="f">Pauză implicită între serii (secunde)</label><input type="number" inputmode="numeric" value="${S.settings.rest}" data-i="rest">
+  <label class="f">Nivel</label><select data-i="level"><option value="beg" ${S.settings.level==='beg'?'selected':''}>Începător</option><option value="adv" ${S.settings.level!=='beg'?'selected':''}>Avansat</option></select>
+  <h2>Copie de siguranță</h2><div class="mut" style="margin-bottom:8px">Datele sunt doar pe acest telefon. Fă periodic o copie (și înainte de a șterge datele browserului).</div>
+  <div class="row" style="gap:8px"><button class="btn sec sp" data-a="export">Exportă</button><button class="btn sec sp" data-a="import">Importă</button></div>
+  <button class="btn red big" style="margin-top:16px" data-a="wipe">Șterge toate datele</button>`);
+}
+function trainerSheet(week){
+  const g=S.settings.goal;
+  if(week){
+    sheet(`<div class="row"><h3 class="sp">Plan săptămânal</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">Creează rutine pe zile și mușchi, cu exerciții alese după echipamentul tău, și le pune în program.</div>
+    <label class="f">Zile de antrenament pe săptămână</label><select id="tw-n"><option value="3">3 zile (full body)</option><option value="4">4 zile (sus / jos)</option><option value="5" selected>5 zile (pe grupe musculare)</option></select>
+    <label class="f">Obiectiv</label><select id="tw-g"><option value="mass" ${g==='mass'?'selected':''}>Masă musculară</option><option value="strength" ${g==='strength'?'selected':''}>Forță</option><option value="endurance" ${g==='endurance'?'selected':''}>Rezistență</option></select>
+    <label class="f">Durată pe antrenament</label><select id="tw-m"><option value="30">~30 min</option><option value="45">~45 min</option><option value="60" selected>~60 min</option><option value="75">~75 min</option></select>
+    <div class="mut" style="margin:10px 0">Echipament: ${S.settings.equip.map(q=>EQ[q]).join(', ')||EQ.bw}. Îl schimbi din ⚙ Setări.</div>
+    <div class="mut y" style="margin-bottom:10px">${S.routines.length?'Rutinele existente rămân; programul de zile se înlocuiește.':''}</div>
+    <button class="btn big" data-a="tw-go">Generează planul</button>`);return}
+  sheet(`<div class="row"><h3 class="sp">✦ Antrenor virtual</h3><button class="x" data-a="sheetx">✕</button></div>
+   <label class="f">Mușchi țintă</label><div>${MUSCLES.map(m=>`<span class="chip" data-a="tm" data-v="${m}">${m}</span>`).join('')}</div>
+   <div><span class="chip" data-a="tpre" data-v="Piept,Umeri,Triceps">Push</span><span class="chip" data-a="tpre" data-v="Spate,Biceps">Pull</span><span class="chip" data-a="tpre" data-v="Cvadricepși,Femurali,Fese,Gambe">Picioare</span><span class="chip" data-a="tpre" data-v="${MUSCLES.join(',')}">Tot corpul</span></div>
+   <label class="f">Obiectiv</label><select id="t-g"><option value="mass" ${g==='mass'?'selected':''}>Masă musculară</option><option value="strength" ${g==='strength'?'selected':''}>Forță</option><option value="endurance" ${g==='endurance'?'selected':''}>Rezistență</option></select>
+   <label class="f">Durată</label><select id="t-m"><option value="30">~30 min</option><option value="45" selected>~45 min</option><option value="60">~60 min</option><option value="75">~75 min</option></select>
+   <button class="btn big" style="margin-top:14px" data-a="t-go">Generează antrenamentul</button>`);
+}
+
+/* ====================== EVENIMENTE ====================== */
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+  const xi=+t.dataset.x,si=+t.dataset.s;
+  switch(a){
+   case 'tab':go(v);break;
+   case 'sheetx':sheetClose();break;
+   case 'settings':openSettings();break;
+   case 'eq':{if(v==='bw')break;const q=S.settings.equip,i=q.indexOf(v);i>=0?q.splice(i,1):q.push(v);save();$('#eqbox').innerHTML=equipChips();break}
+   case 'resume':openSession();break;
+   case 'start-r':{const r=S.routines.find(x=>x.id===v);if(S.active&&!confirm('Ai deja un antrenament în desfășurare. Îl înlocuiești?'))break;newSession(r.name,r.id,r.items);break}
+   case 'start-free':{if(S.active&&!confirm('Ai deja un antrenament în desfășurare. Îl înlocuiești?'))break;S.active={id:uid(),name:'Antrenament liber',rid:null,start:Date.now(),items:[]};save();openSession();picker(addToSession);break}
+   case 'sess-min':closeSession();render();break;
+   case 'sess-add':picker(addToSession);break;
+   case 'finish':if(confirm('Termini antrenamentul?'))finishSession();break;
+   case 'discard':if(confirm('Renunți la acest antrenament? Se pierde tot.')){S.active=null;save();closeSession();render()}break;
+   case 'ck':{const s=S.active.items[xi].sets[si];s.done=!s.done;save();if(s.done){startRest(S.settings.rest)}renderSession();break}
+   case 'add-set':{const it=S.active.items[+v],l=it.sets[it.sets.length-1]||{kg:0,reps:it.rmin};it.sets.push({kg:l.kg,reps:l.reps,done:false});save();renderSession();break}
+   case 'rm-set':{const it=S.active.items[+v];if(it.sets.length>1)it.sets.pop();save();renderSession();break}
+   case 'ex-menu':sheet(`<h3>${esc(exById(S.active.items[+v].ex).n)}</h3><div style="margin-top:12px"><button class="btn sec big" data-a="ex-swap" data-v="${v}">Înlocuiește exercițiul</button><button class="btn red big" style="margin-top:8px" data-a="ex-rm" data-v="${v}">Elimină din antrenament</button></div>`);break;
+   case 'ex-rm':S.active.items.splice(+v,1);save();sheetClose();renderSession();break;
+   case 'ex-swap':{const i=+v;picker(id=>{const it=S.active.items[i],e=exById(id),sg=suggest(e,it.rmin,it.rmax);S.active.items[i]={ex:id,rmin:it.rmin,rmax:it.rmax,note:sg.note,sets:it.sets.map(()=>({kg:sg.kg,reps:sg.reps,done:false}))};save();renderSession()});break}
+   case 'rest+':restEnd+=15000;onTick();break;
+   case 'rest-':restEnd-=15000;onTick();break;
+   case 'restx':restEnd=0;onTick();break;
+   // rutine
+   case 'new-r':openEdit({id:uid(),name:'Rutină nouă',items:[]});break;
+   case 'edit-r':openEdit(S.routines.find(x=>x.id===v));break;
+   case 'edit-x':$('#edit').classList.remove('show');R=null;break;
+   case 'edit-save':{if(!R.items.length){toast('Adaugă cel puțin un exercițiu');break}const i=S.routines.findIndex(x=>x.id===R.id);i>=0?S.routines[i]=R:S.routines.push(R);save();$('#edit').classList.remove('show');R=null;render();break}
+   case 'r-add':picker(id=>{const e=exById(id);R.items.push(Object.assign({ex:id},repScheme(e,S.settings.goal)));renderEdit()});break;
+   case 'r-del':R.items.splice(+v,1);renderEdit();break;
+   case 'r-up':{const i=+v;if(i>0){[R.items[i-1],R.items[i]]=[R.items[i],R.items[i-1]];renderEdit()}break}
+   case 'r-dn':{const i=+v;if(i<R.items.length-1){[R.items[i+1],R.items[i]]=[R.items[i],R.items[i+1]];renderEdit()}break}
+   case 'r-delete':if(confirm('Ștergi rutina?')){S.routines=S.routines.filter(x=>x.id!==R.id);Object.keys(S.schedule).forEach(k=>{if(S.schedule[k]===R.id)delete S.schedule[k]});save();$('#edit').classList.remove('show');R=null;render()}break;
+   case 'sched':sheet(`<h3>${DAYS[+v]}</h3><div style="margin-top:10px"><div class="ex" data-a="sched-set" data-v="${v}|">Liber</div>${S.routines.map(r=>`<div class="ex" data-a="sched-set" data-v="${v}|${r.id}">${esc(r.name)}</div>`).join('')}</div>`);break;
+   case 'sched-set':{const [d,id]=v.split('|');id?S.schedule[d]=id:delete S.schedule[d];save();sheetClose();render();break}
+   case 'trainer':trainerSheet(false);break;
+   case 'trainer-week':trainerSheet(true);break;
+   case 'tm':t.classList.toggle('on');break;
+   case 'tpre':{document.querySelectorAll('#sheet [data-a=tm]').forEach(c=>c.classList.toggle('on',v.split(',').includes(c.dataset.v)));break}
+   case 't-go':{const ms=[...document.querySelectorAll('#sheet [data-a=tm].on')].map(c=>c.dataset.v);if(!ms.length){toast('Alege cel puțin un mușchi');break}
+     const r=genRoutine(ms,+$('#t-m').value,$('#t-g').value,ms.length>3?'Antrenament complet':ms.join(' + '));if(!r.items.length){toast('Niciun exercițiu disponibil cu echipamentul tău');break}
+     sheetClose();openEdit(r);break}
+   case 'tw-go':{const n=$('#tw-n').value;genWeek(n,$('#tw-g').value,+$('#tw-m').value);sheetClose();go('routines');toast('Plan generat!');break}
+   // picker
+   case 'pm':pickState.m=v;renderPicker();break;
+   case 'pick':{const cb=pickCb;sheetClose();if(cb)cb(v);break}
+   // exerciții
+   case 'exsub':sub.ex=v;render();break;
+   case 'mf':mFilter=v;render();break;
+   case 'info':exInfo(v);break;
+   case 'new-ex':sheet(`<div class="row"><h3 class="sp">Exercițiu propriu</h3><button class="x" data-a="sheetx">✕</button></div><label class="f">Nume</label><input id="nx-n"><label class="f">Mușchi</label><select id="nx-m">${MUSCLES.map(m=>`<option>${m}</option>`).join('')}</select><label class="f">Tip</label><select id="nx-t"><option value="r">Greutate + repetări</option><option value="b">Greutatea corpului (repetări)</option><option value="s">Timp (secunde)</option></select><button class="btn big" style="margin-top:14px" data-a="nx-save">Salvează</button>`);break;
+   case 'nx-save':{const n=$('#nx-n').value.trim();if(!n)break;S.custom.push({id:'c'+uid(),n,m:$('#nx-m').value,e:['bw'],c:0,t:$('#nx-t').value});save();sheetClose();render();break}
+   // progres
+   case 'psub':sub.prog=v;render('top');break;
+   case 'bf':sub.bf=v;render();break;
+   case 'wdet':{const w=S.log.find(x=>x.id===v);const g={};w.sets.forEach(s=>(g[s.ex]=g[s.ex]||[]).push(s));
+     sheet(`<div class="row"><h3 class="sp">${esc(w.name)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${fmtD(w.date)} · ${fmtT(w.dur)}</div>`+Object.keys(g).map(k=>{const e=exById(k);return `<div class="ex"><b>${esc(e.n)}</b><div class="mut">${g[k].map(s=>e.t==='s'?s.reps+'s':(s.kg?s.kg+'×':'')+s.reps).join(' · ')}</div></div>`}).join('')+`<button class="btn red big" style="margin-top:12px" data-a="wdel" data-v="${w.id}">Șterge antrenamentul</button>`);break}
+   case 'wdel':if(confirm('Ștergi acest antrenament din istoric?')){S.log=S.log.filter(x=>x.id!==v);save();sheetClose();render()}break;
+   case 'add-m':sheet(`<div class="row"><h3 class="sp">Măsurătoare</h3><button class="x" data-a="sheetx">✕</button></div><label class="f">Data</label><input type="date" id="m-d" value="${dstr()}"><div class="grid2">`+[['w','Greutate (kg)'],['waist','Talie (cm)'],['chest','Piept (cm)'],['arm','Braț (cm)'],['thigh','Coapsă (cm)'],['fat','Grăsime (%)']].map(f=>`<div><label class="f">${f[1]}</label><input type="number" inputmode="decimal" step="0.1" id="m-${f[0]}"></div>`).join('')+`</div><button class="btn big" style="margin-top:14px" data-a="m-save">Salvează</button>`);break;
+   case 'm-save':{const d=$('#m-d').value||dstr(),m={date:d};['w','waist','chest','arm','thigh','fat'].forEach(k=>{const x=parseFloat($('#m-'+k).value);if(!isNaN(x))m[k]=x});if(Object.keys(m).length<2){toast('Completează cel puțin un câmp');break}
+     const i=S.measures.findIndex(x=>x.date===d);if(i>=0)Object.assign(S.measures[i],m);else{S.measures.push(m);S.measures.sort((a,b)=>a.date<b.date?-1:1)}save();sheetClose();render();break}
+   case 'del-m':S.measures=S.measures.filter(m=>m.date!==v);save();render();break;
+   // nutriție
+   case 'fday':{const d=parseD(sub.food);d.setDate(d.getDate()+ +v);sub.food=dstr(d);render('top');break}
+   case 'water':S.water[sub.food]=Math.max(0,(S.water[sub.food]||0)+ +v);save();render();break;
+   case 'add-f':{const rec=recentFoods();sheet(`<div class="row"><h3 class="sp">Adaugă mâncare</h3><button class="x" data-a="sheetx">✕</button></div>${rec.length?`<label class="f">Recente (apasă pentru a adăuga rapid)</label><div style="margin-bottom:8px">${rec.map((f,i)=>`<span class="chip" data-a="f-rec" data-v="${i}">${esc(f.n)} · ${f.k}</span>`).join('')}</div>`:''}<label class="f">Nume</label><input id="f-n" placeholder="ex. Piept de pui 200 g"><div class="grid2"><div><label class="f">Calorii</label><input type="number" inputmode="numeric" id="f-k"></div><div><label class="f">Proteine (g)</label><input type="number" inputmode="decimal" id="f-p"></div><div><label class="f">Carbohidrați (g)</label><input type="number" inputmode="decimal" id="f-c"></div><div><label class="f">Grăsimi (g)</label><input type="number" inputmode="decimal" id="f-f"></div></div><button class="btn big" style="margin-top:14px" data-a="f-save">Adaugă</button>`);window._rec=rec;break}
+   case 'f-rec':{const f=window._rec[+v];addFood(f);sheetClose();break}
+   case 'f-save':{const n=$('#f-n').value.trim()||'Mâncare',f={n,k:+$('#f-k').value||0,p:+$('#f-p').value||0,c:+$('#f-c').value||0,f:+$('#f-f').value||0};addFood(f);sheetClose();break}
+   case 'del-f':S.food[sub.food]=(S.food[sub.food]||[]).filter(f=>f.id!==v);save();render();break;
+   case 'prof':{const p=S.profile,t=targets();sheet(`<div class="row"><h3 class="sp">Ținta zilnică</h3><button class="x" data-a="sheetx">✕</button></div><div class="grid2"><div><label class="f">Sex</label><select id="p-s"><option value="m" ${p.sex==='m'?'selected':''}>Bărbat</option><option value="f" ${p.sex==='f'?'selected':''}>Femeie</option></select></div><div><label class="f">Vârstă</label><input type="number" id="p-a" value="${p.age}"></div><div><label class="f">Înălțime (cm)</label><input type="number" id="p-h" value="${p.h}"></div><div><label class="f">Greutate (kg)</label><input type="number" id="p-w" value="${t.w}"></div></div>
+     <label class="f">Activitate</label><select id="p-act">${[[1.375,'Ușoară (1–3 antrenamente/săpt.)'],[1.55,'Moderată (4–5 antrenamente)'],[1.725,'Ridicată (6–7 antrenamente)']].map(o=>`<option value="${o[0]}" ${p.act==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+     <label class="f">Obiectiv</label><select id="p-g">${[[-400,'Slăbit (−400 kcal)'],[0,'Menținere'],[300,'Masă (+300 kcal)']].map(o=>`<option value="${o[0]}" ${+p.goal===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+     <div class="mut" style="margin:10px 0">Acum: ${t.kcal} kcal · P ${t.p} g · C ${t.c} g · G ${t.f} g (formula Mifflin-St Jeor; proteine 2 g/kg, grăsimi 0,9 g/kg).</div><button class="btn big" data-a="p-save">Salvează</button>`);break}
+   case 'p-save':{S.profile={sex:$('#p-s').value,age:+$('#p-a').value||30,h:+$('#p-h').value||175,w:+$('#p-w').value||75,act:+$('#p-act').value,goal:+$('#p-g').value};save();sheetClose();render();break}
+   // setări
+   case 'export':{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='nexusgym-backup-'+dstr()+'.json';document.body.appendChild(l);l.click();l.remove();break}
+   case 'import':{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.log)throw 0;if(d.merge){const hl=new Set(S.log.map(w=>w.id)),hc=new Set(S.custom.map(e=>e.id));const nl=d.log.filter(w=>!hl.has(w.id)),nc=(d.custom||[]).filter(e=>!hc.has(e.id));if(!confirm('Adaug '+nl.length+' antrenamente și '+nc.length+' exerciții la datele existente?'))return;S.log=S.log.concat(nl).sort((a,b)=>a.ts-b.ts);S.custom=S.custom.concat(nc);save();location.reload();return}if(!d.settings)throw 0;if(!confirm('Înlocuiești datele actuale cu cele din copie?'))return;S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);save();location.reload()}catch(e){toast('Fișier invalid')}};r.readAsText(f)};i.click();break}
+   case 'wipe':if(confirm('Ștergi TOATE datele? Nu se poate anula.')&&confirm('Sigur?')){localStorage.removeItem(KEY);location.reload()}break;
+  }
+});
+function addToSession(id){
+  if(!S.active)return;const e=exById(id),sc=repScheme(e,S.settings.goal),sg=suggest(e,sc.rmin,sc.rmax);
+  S.active.items.push({ex:id,rmin:sc.rmin,rmax:sc.rmax,note:sg.note,sets:Array.from({length:sc.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))});save();renderSession();
+}
+function recentFoods(){const seen={},out=[];Object.keys(S.food).sort().reverse().forEach(d=>S.food[d].forEach(f=>{if(!seen[f.n]&&out.length<10){seen[f.n]=1;out.push(f)}}));return out}
+function addFood(f){(S.food[sub.food]=S.food[sub.food]||[]).push({id:uid(),n:f.n,k:f.k,p:f.p,c:f.c,f:f.f});save();render()}
+function exInfo(id){
+  const e=exById(id),ls=lastSets(id),b=bestE1(id);
+  sheet(`<div class="row"><h3 class="sp">${esc(e.n)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')} · ${e.c?'compus':'izolare'}</div>
+  ${ls?`<div class="card" style="margin-top:12px"><div class="mut">Ultima dată</div>${ls.map(s=>e.t==='s'?s.reps+' s':(s.kg?s.kg+' kg × ':'')+s.reps).join(' · ')}</div>`:'<div class="mut" style="margin:12px 0">Încă nefăcut.</div>'}
+  ${b?`<div class="card"><div class="mut">1RM estimat</div><b class="g">${round1(b)} kg</b></div>`:''}
+  ${e.id[0]==='c'?`<button class="btn red big" data-a="nx-del" data-v="${e.id}">Șterge exercițiul propriu</button>`:''}
+  <a class="btn sec big" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(e.n+' exercise form')}">Vezi cum se execută (imagini)</a>`);
+}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a=nx-del]');if(t&&confirm('Ștergi?')){S.custom=S.custom.filter(e=>e.id!==t.dataset.v);save();sheetClose();render()}});
+document.addEventListener('input',ev=>{
+  const t=ev.target,i=t.dataset.i;if(!i)return;
+  if(i==='sk'||i==='sr'){const s=S.active.items[+t.dataset.x].sets[+t.dataset.s];const v=parseFloat(t.value);i==='sk'?s.kg=isNaN(v)?0:v:s.reps=isNaN(v)?0:v;save()}
+  else if(i==='rname')R.name=t.value;
+  else if(i==='rs'||i==='rmin'||i==='rmax'){const it=R.items[+t.dataset.x],v=parseInt(t.value)||0;({rs:()=>it.sets=Math.max(1,v),rmin:()=>it.rmin=v,rmax:()=>it.rmax=v})[i]()}
+  else if(i==='exq'){exFilter=t.value;const m=$('#main'),p=t.selectionStart;render();const n=$('#exq');n.focus();n.setSelectionRange(p,p)}
+  else if(i==='pq'){pickState.q=t.value;renderPicker(true)}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target,i=t.dataset.i;if(!i)return;
+  if(i==='pex'){sub.pex=t.value;render()}
+  if(i==='goal'){S.settings.goal=t.value;save()}
+  if(i==='level'){S.settings.level=t.value;save()}
+  if(i==='rest'){S.settings.rest=Math.max(10,parseInt(t.value)||90);save()}
+});
+
+/* ====================== PWA: pictogramă + manifest ====================== */
+(function(){
+  try{
+    const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+    x.fillStyle='#0a0a0a';x.fillRect(0,0,180,180);x.fillStyle='#a3e635';
+    x.fillRect(28,70,18,40);x.fillRect(46,55,16,70);x.fillRect(118,55,16,70);x.fillRect(134,70,18,40);x.fillRect(62,84,56,12);
+    const url=c.toDataURL('image/png');
+    const l=document.createElement('link');l.rel='apple-touch-icon';l.href=url;document.head.appendChild(l);
+    const m={name:'NexusGym',short_name:'NexusGym',display:'standalone',background_color:'#0a0a0a',theme_color:'#0a0a0a',start_url:'.',icons:[{src:url,sizes:'180x180',type:'image/png'}]};
+    const k=document.createElement('link');k.rel='manifest';k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(k);
+  }catch(e){}
+})();
+
+/* ====================== START ====================== */
+render();
+if(S.active){/* sesiune neterminată */}
+if(!S.settings.setup){S.settings.setup=true;save();setTimeout(()=>{sheet(`<h3 class="g" style="font-size:20px">Bun venit la NexusGym 👋</h3><div class="mut" style="margin:6px 0 10px">Bifează echipamentul pe care îl ai acasă. Antrenorul virtual alege exercițiile doar din ce poți face.</div><div id="eqbox">${equipChips()}</div><div class="row" style="margin-top:12px"><button class="btn big" data-a="sheetx">Gata</button></div>`)},300)}
+</script>
+</body>
+</html>
