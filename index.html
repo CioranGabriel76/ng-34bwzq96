@@ -122,7 +122,7 @@ const RAW=[
 ['Plank','Abdomen','bw',0,'s'],['Plank lateral','Abdomen','bw',0,'s'],['Crunch','Abdomen','bw',0,'b'],['Ridicări de picioare','Abdomen','bw',0,'b'],
 ['Russian twist','Abdomen','bw',0,'b'],['Mountain climbers','Abdomen','bw',0,'s'],['Dead bug','Abdomen','bw',0,'b'],['Ridicări de picioare la bară','Abdomen','bar',0,'b'],['Bicycle crunch','Abdomen','bw',0,'b']
 ];
-const VER='2.4';
+const VER='2.5';
 const IMGB={"e0": "Pushups", "e1": "Push-Ups_With_Feet_Elevated", "e2": "Push-Up_Wide", "e3": "Dumbbell_Bench_Press", "e4": "Incline_Dumbbell_Press", "e5": "Dumbbell_Flyes", "e6": "Bent-Arm_Dumbbell_Pullover", "e7": "Barbell_Bench_Press_-_Medium_Grip", "e8": "Pushups", "e9": "Dumbbell_Floor_Press", "e10": "Pullups", "e11": "Chin-Up", "e12": "One-Arm_Dumbbell_Row", "e13": "Bent_Over_Two-Dumbbell_Row", "e14": "Bent_Over_Barbell_Row", "e16": "Superman", "e17": "Inverted_Row", "e18": "Band_Pull_Apart", "e19": "Barbell_Deadlift", "e20": "Dumbbell_Shrug", "e22": "Dumbbell_Shoulder_Press", "e23": "Barbell_Shoulder_Press", "e24": "Side_Lateral_Raise", "e25": "Front_Dumbbell_Raise", "e26": "Seated_Bent-Over_Rear_Delt_Raise", "e28": "Face_Pull", "e29": "Alternating_Kettlebell_Press", "e30": "Lateral_Raise_-_With_Bands", "e31": "Dumbbell_Bicep_Curl", "e32": "Hammer_Curls", "e33": "Concentration_Curls", "e34": "Barbell_Curl", "e36": "Incline_Dumbbell_Curl", "e37": "Standing_Dumbbell_Triceps_Extension", "e38": "Tricep_Dumbbell_Kickback", "e39": "Bench_Dips", "e40": "Lying_Dumbbell_Tricep_Extension", "e42": "Close-Grip_Barbell_Bench_Press", "e43": "Push-Ups_-_Close_Triceps_Position", "e44": "Bodyweight_Squat", "e45": "Goblet_Squat", "e46": "Split_Squat_with_Dumbbells", "e47": "Dumbbell_Lunges", "e48": "Bodyweight_Walking_Lunge", "e49": "Barbell_Full_Squat", "e51": "Dumbbell_Step_Ups", "e53": "Freehand_Jump_Squat", "e54": "Stiff-Legged_Dumbbell_Deadlift", "e55": "Romanian_Deadlift", "e56": "Good_Morning", "e57": "Platform_Hamstring_Slides", "e58": "Kettlebell_One-Legged_Deadlift", "e59": "One-Arm_Kettlebell_Swings", "e60": "Natural_Glute_Ham_Raise", "e61": "Barbell_Hip_Thrust", "e62": "Barbell_Hip_Thrust", "e63": "Butt_Lift_Bridge", "e64": "Single_Leg_Glute_Bridge", "e65": "Glute_Kickback", "e66": "Monster_Walk", "e67": "Standing_Calf_Raises", "e68": "Standing_Dumbbell_Calf_Raise", "e70": "Plank", "e71": "Side_Bridge", "e72": "Crunches", "e73": "Flat_Bench_Lying_Leg_Raise", "e74": "Russian_Twist", "e75": "Mountain_Climbers", "e76": "Dead_Bug", "e77": "Hanging_Leg_Raise", "e78": "Cross-Body_Crunch"};
 const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4],img:IMGB['e'+i]||''}));
 const imgUrl=(e,k)=>e&&e.img?'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/'+e.img+'/'+(k||0)+'.jpg':'';
@@ -722,6 +722,11 @@ function vSettings(){
   <h2>Date și copii de siguranță</h2><div class="card"><div class="mut" style="margin-bottom:10px">Datele sunt doar pe acest dispozitiv. Fă periodic o copie și înainte de a șterge datele browserului.</div>
    <div class="row" style="gap:8px"><button class="btn sec sp" data-a="export">Exportă</button><button class="btn sec sp" data-a="import">Importă (.gym sau .json)</button></div>
    <div class="mut" style="margin-top:8px">Poți alege direct backup-ul din SmartGym (fișier .gym) sau o copie NexusGym. Datele noi se adaugă; ce există deja nu se dublează.</div></div>
+  <h2>Invită pe cineva</h2><div class="card"><div class="mut" style="margin-bottom:8px">Trimite linkul aplicației. Cine îl primește o instalează pe iPhone și primește aceleași actualizări ca tine. Datele fiecăruia rămân separate, pe telefonul lui.</div>
+   <label class="f" style="margin-top:0">Email destinatar (opțional)</label><input type="email" id="inv-to" inputmode="email" autocomplete="off" placeholder="nume@exemplu.com">
+   <div class="row" style="gap:8px;margin-top:10px"><button class="btn sp" data-a="inv-mail">Trimite pe email</button><button class="btn sec sp" data-a="inv-share">Distribuie…</button></div>
+   <button class="btn sec big" style="margin-top:8px" data-a="inv-copy">Copiază linkul</button>
+   <div class="mut" style="margin-top:8px">Linkul nu e secret față de cine îl primește: îl poate trimite mai departe. Nu trimite niciodată fișierele tale de export, conțin antrenamentele tale.</div></div>
   <h2>Despre</h2><div class="card"><div class="row"><div class="sp"><b>NexusGym v${VER}</b><div class="mut">se actualizează singură când ești online</div></div><button class="btn sm" id="updbtn" data-a="upd">Verifică actualizări</button></div><div id="updmsg" class="mut" style="margin-top:8px"></div><div class="mut" style="margin-top:8px">Datele tale (antrenamente, alimente, măsurători) nu se șterg la actualizare.<br>Alimentele online vin din Open Food Facts; imaginile exercițiilor din free-exercise-db (domeniu public).</div></div>
   <button class="btn red big" style="margin-top:14px" data-a="wipe">Șterge toate datele</button>`;
 }
@@ -753,6 +758,9 @@ document.addEventListener('click',ev=>{
    case 'settings':openSettings();break;
    case 'back':history.back();break;
    case 'upd':checkUpdate();break;
+   case 'inv-mail':inviteMail();break;
+   case 'inv-share':inviteShare();break;
+   case 'inv-copy':inviteCopy();break;
    case 'eq':{if(v==='bw')break;const q=S.settings.equip,i=q.indexOf(v);i>=0?q.splice(i,1):q.push(v);save();$('#eqbox').innerHTML=equipChips();break}
    case 'resume':openSession();break;
    case 'start-r':{const r=S.routines.find(x=>x.id===v);if(S.active&&!confirm('Ai deja un antrenament în desfășurare. Îl înlocuiești?'))break;newSession(r.name,r.id,r.items);break}
@@ -1026,6 +1034,15 @@ function gymConvert(buf){
   measures.sort((a,b)=>a.date<b.date?-1:1);
   return {merge:true,log,custom:Object.values(custom),routines,schedule,measures,profile:height?{h:height}:{}};
 }
+function inviteLink(){return location.origin+location.pathname.replace(/[^\/]*$/,'')}
+function inviteText(){const u=inviteLink();return 'Salut!\n\nÎți trimit aplicația mea de fitness (antrenamente, nutriție, progres). Funcționează pe iPhone, gratuit, fără cont.\n\nLink: '+u+'\n\nCum o instalezi:\n1. Deschide linkul în Safari.\n2. Apasă butonul Partajare (pătratul cu săgeată).\n3. Alege „Adaugă pe ecranul principal”.\n\nDatele tale rămân doar pe telefonul tău, iar aplicația se actualizează singură când ai internet.'}
+function inviteMail(){const to=($('#inv-to')&&$('#inv-to').value||'').trim();
+  if(to&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){toast('Adresa de email nu pare corectă');return}
+  location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent('Invitație: aplicația NexusGym')+'&body='+encodeURIComponent(inviteText())}
+async function inviteShare(){
+  if(navigator.share){try{await navigator.share({title:'NexusGym',text:inviteText()})}catch(e){}}
+  else inviteCopy()}
+async function inviteCopy(){const u=inviteLink();try{await navigator.clipboard.writeText(u);toast('Link copiat')}catch(e){prompt('Copiază linkul:',u)}}
 function reloadApp(){location.reload()}
 function hardReload(){location.replace('./?u='+Date.now())}
 async function checkUpdate(){
