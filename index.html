@@ -121,7 +121,7 @@ const RAW=[
 ['Plank','Abdomen','bw',0,'s'],['Plank lateral','Abdomen','bw',0,'s'],['Crunch','Abdomen','bw',0,'b'],['Ridicări de picioare','Abdomen','bw',0,'b'],
 ['Russian twist','Abdomen','bw',0,'b'],['Mountain climbers','Abdomen','bw',0,'s'],['Dead bug','Abdomen','bw',0,'b'],['Ridicări de picioare la bară','Abdomen','bar',0,'b'],['Bicycle crunch','Abdomen','bw',0,'b']
 ];
-const VER='2.0';
+const VER='2.1';
 const IMGB={"e0": "Pushups", "e1": "Push-Ups_With_Feet_Elevated", "e2": "Push-Up_Wide", "e3": "Dumbbell_Bench_Press", "e4": "Incline_Dumbbell_Press", "e5": "Dumbbell_Flyes", "e6": "Bent-Arm_Dumbbell_Pullover", "e7": "Barbell_Bench_Press_-_Medium_Grip", "e8": "Pushups", "e9": "Dumbbell_Floor_Press", "e10": "Pullups", "e11": "Chin-Up", "e12": "One-Arm_Dumbbell_Row", "e13": "Bent_Over_Two-Dumbbell_Row", "e14": "Bent_Over_Barbell_Row", "e16": "Superman", "e17": "Inverted_Row", "e18": "Band_Pull_Apart", "e19": "Barbell_Deadlift", "e20": "Dumbbell_Shrug", "e22": "Dumbbell_Shoulder_Press", "e23": "Barbell_Shoulder_Press", "e24": "Side_Lateral_Raise", "e25": "Front_Dumbbell_Raise", "e26": "Seated_Bent-Over_Rear_Delt_Raise", "e28": "Face_Pull", "e29": "Alternating_Kettlebell_Press", "e30": "Lateral_Raise_-_With_Bands", "e31": "Dumbbell_Bicep_Curl", "e32": "Hammer_Curls", "e33": "Concentration_Curls", "e34": "Barbell_Curl", "e36": "Incline_Dumbbell_Curl", "e37": "Standing_Dumbbell_Triceps_Extension", "e38": "Tricep_Dumbbell_Kickback", "e39": "Bench_Dips", "e40": "Lying_Dumbbell_Tricep_Extension", "e42": "Close-Grip_Barbell_Bench_Press", "e43": "Push-Ups_-_Close_Triceps_Position", "e44": "Bodyweight_Squat", "e45": "Goblet_Squat", "e46": "Split_Squat_with_Dumbbells", "e47": "Dumbbell_Lunges", "e48": "Bodyweight_Walking_Lunge", "e49": "Barbell_Full_Squat", "e51": "Dumbbell_Step_Ups", "e53": "Freehand_Jump_Squat", "e54": "Stiff-Legged_Dumbbell_Deadlift", "e55": "Romanian_Deadlift", "e56": "Good_Morning", "e57": "Platform_Hamstring_Slides", "e58": "Kettlebell_One-Legged_Deadlift", "e59": "One-Arm_Kettlebell_Swings", "e60": "Natural_Glute_Ham_Raise", "e61": "Barbell_Hip_Thrust", "e62": "Barbell_Hip_Thrust", "e63": "Butt_Lift_Bridge", "e64": "Single_Leg_Glute_Bridge", "e65": "Glute_Kickback", "e66": "Monster_Walk", "e67": "Standing_Calf_Raises", "e68": "Standing_Dumbbell_Calf_Raise", "e70": "Plank", "e71": "Side_Bridge", "e72": "Crunches", "e73": "Flat_Bench_Lying_Leg_Raise", "e74": "Russian_Twist", "e75": "Mountain_Climbers", "e76": "Dead_Bug", "e77": "Hanging_Leg_Raise", "e78": "Cross-Body_Crunch"};
 const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4],img:IMGB['e'+i]||''}));
 const imgUrl=(e,k)=>e&&e.img?'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/'+e.img+'/'+(k||0)+'.jpg':'';
@@ -546,7 +546,7 @@ function openSettings(){
   <label class="f">Deload</label>${dlActive()?'<button class="btn sec big" data-a="dl-stop">Oprește deload-ul</button>':'<button class="btn sec big" data-a="dl-start">Pornește deload (7 zile)</button>'}
   <label class="f">Nivel</label><select data-i="level"><option value="beg" ${S.settings.level==='beg'?'selected':''}>Începător</option><option value="adv" ${S.settings.level!=='beg'?'selected':''}>Avansat</option></select>
   <h2>Copie de siguranță</h2><div class="mut" style="margin-bottom:8px">Datele sunt doar pe acest telefon. Fă periodic o copie (și înainte de a șterge datele browserului).</div>
-  <div class="row" style="gap:8px"><button class="btn sec sp" data-a="export">Exportă</button><button class="btn sec sp" data-a="import">Importă</button></div>
+  <div class="row" style="gap:8px"><button class="btn sec sp" data-a="export">Exportă</button><button class="btn sec sp" data-a="import">Importă (.gym sau .json)</button></div><div class="mut" style="margin-top:8px">Poți alege direct backup-ul din SmartGym (fișier .gym) sau o copie NexusGym. Datele noi se adaugă; ce există deja nu se dublează.</div>
   <button class="btn red big" style="margin-top:16px" data-a="wipe">Șterge toate datele</button><div class="mut" style="text-align:center;margin-top:14px">NexusGym v${VER} · se actualizează singură când ești online</div>`);
 }
 function trainerSheet(week){
@@ -662,12 +662,7 @@ document.addEventListener('click',ev=>{
    case 'p-save':{S.profile={sex:$('#p-s').value,age:+$('#p-a').value||30,h:+$('#p-h').value||175,w:+$('#p-w').value||75,act:+$('#p-act').value,goal:+$('#p-g').value};save();sheetClose();render();break}
    // setări
    case 'export':{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='nexusgym-backup-'+dstr()+'.json';document.body.appendChild(l);l.click();l.remove();break}
-   case 'import':{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.log)throw 0;if(d.merge){const hl=new Set(S.log.map(w=>w.id)),hc=new Set(S.custom.map(e=>e.id));const nl=d.log.filter(w=>!hl.has(w.id)),nc=(d.custom||[]).filter(e=>!hc.has(e.id));const hr=new Set(S.routines.map(x=>x.id)),nr=(d.routines||[]).filter(x=>!hr.has(x.id)),hm=new Set(S.measures.map(m=>m.date)),nm=(d.measures||[]).filter(m=>!hm.has(m.date));
-if(!confirm('Adaug '+nl.length+' antrenamente, '+nc.length+' exerciții, '+nr.length+' rutine și '+nm.length+' măsurători la datele existente?'))return;
-S.log=S.log.concat(nl).sort((a,b)=>a.ts-b.ts);S.custom=S.custom.concat(nc);S.routines=S.routines.concat(nr);S.measures=S.measures.concat(nm).sort((a,b)=>a.date<b.date?-1:1);
-Object.keys(d.schedule||{}).forEach(k=>{if(!S.schedule[k]&&nr.some(x=>x.id===d.schedule[k]))S.schedule[k]=d.schedule[k]});
-if(d.profile&&d.profile.h)S.profile.h=d.profile.h;
-save();location.reload();return}if(!d.settings)throw 0;if(!confirm('Înlocuiești datele actuale cu cele din copie?'))return;S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);save();location.reload()}catch(e){toast('Fișier invalid')}};r.readAsText(f)};i.click();break}
+   case 'import':{const i=document.createElement('input');i.type='file';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsArrayBuffer(f)};i.click();break}
    case 'wipe':if(confirm('Ștergi TOATE datele? Nu se poate anula.')&&confirm('Sigur?')){localStorage.removeItem(KEY);location.reload()}break;
   }
 });
@@ -710,6 +705,132 @@ document.addEventListener('change',ev=>{
   if(i==='plc')platesCalc();
   if(i==='rest'){S.settings.rest=Math.max(10,parseInt(t.value)||90);save()}
 });
+
+/* ====================== IMPORT DIRECT DIN SmartGym (.gym) ====================== */
+const GEN={"Abdominal 4 points Drawing In": ["Vacuum abdominal în 4 puncte", "Stomach_Vacuum", ""], "Alternate Biceps Curl": ["Flexii alternative cu gantere", "Dumbbell_Alternate_Bicep_Curl", ""], "Alternate Front Raise with Dumbbell": ["Ridicări frontale alternative", "Front_Dumbbell_Raise", ""], "Alternate Hammer Curl": ["Flexii ciocan alternative", "Alternate_Hammer_Curl", ""], "Arnold Press": ["Arnold press", "Arnold_Dumbbell_Press", ""], "Assisted Dips": ["Dips asistat (mașină)", "Dip_Machine", ""], "Back Extension on Flat Bench": ["Extensii lombare pe bancă", "Hyperextensions_Back_Extensions", ""], "Back Extension with Dumbbell": ["Extensii lombare cu ganteră", "Hyperextensions_Back_Extensions", ""], "Barbell Hip Thrust": ["", "", "Hip thrust cu bara"], "Bench Dips with Feet on Floor": ["", "", "Dips pe scaun/bancă"], "Bench Press": ["", "", "Presă cu bara pe bancă"], "Bench Press Wide Grip": ["Presă cu bara, priză largă", "Wide-Grip_Barbell_Bench_Press", ""], "Bent Over Calf Raises": ["Ridicări pe vârfuri aplecat", "Standing_Calf_Raises", ""], "Bent Over Rear Delt Row With Head on Bench": ["Deltoid posterior cu capul pe bancă", "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench", ""], "Bent Over Row with Barbell Wide Grip": ["Vâslit cu bara, priză largă", "Bent_Over_Barbell_Row", ""], "Bent Over Row with Dumbbell": ["", "", "Vâslit cu gantere aplecat"], "Bent Over Row with Dumbbell Reverse Grip": ["Vâslit cu gantere, priză supinată", "Reverse_Grip_Bent-Over_Rows", ""], "Bent Over Row with Reverse Grip": ["Vâslit cu bara, priză supinată", "Reverse_Grip_Bent-Over_Rows", ""], "Bent Over Single Arm Reverse Fly (Rear Dell)": ["Fluturări inversate la un braț", "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise", ""], "Biceps Curl with Barbell": ["", "", "Flexii cu bara"], "Biceps Curl with EZ-Bar": ["Flexii cu bara EZ", "EZ-Bar_Curl", ""], "Biceps Curl Seated": ["Flexii așezat cu gantere", "Seated_Dumbbell_Curl", ""], "Bird Dog": ["Bird dog", "", ""], "Bodyweight Pull Up Reverse Grip": ["", "", "Tracțiuni priză supinată"], "Bodyweight Pull Up Wide Grip": ["Tracțiuni priză largă", "Pullups", ""], "Bridge with Barbell": ["Pod fesier cu bara", "Barbell_Glute_Bridge", ""], "Bulgarian Split Squat with Dumbbell": ["", "", "Genuflexiuni bulgare"], "Burpee": ["Burpees", "Burpees", ""], "Cable Chest Press": ["Presă la cablu", "Cable_Chest_Press", ""], "Cable Crossover": ["Cable crossover", "Cable_Crossover", ""], "Cable Crunch on Knees": ["Crunch la cablu în genunchi", "Cable_Crunch", ""], "Cable Adduction": ["Adducție la cablu", "Cable_Hip_Adduction", ""], "Cable Hammer Curl": ["Flexii ciocan la cablu", "Cable_Hammer_Curls_-_Rope_Attachment", ""], "Cable Lat Pulldown with Narrow Grip": ["Tracțiune la helcometru, priză îngustă", "Close-Grip_Front_Lat_Pulldown", ""], "Cable Pulldown": ["Tracțiune la cablu", "Full_Range-Of-Motion_Lat_Pulldown", ""], "Cable Side Lateral Raise": ["Ridicări laterale la cablu", "Cable_Seated_Lateral_Raise", ""], "Cable Triceps Pushdown with Rope": ["Extensii triceps la cablu cu coardă", "Triceps_Pushdown_-_Rope_Attachment", ""], "Concentration Curl": ["", "", "Flexii concentrate"], "Crab Toe Touches": ["Atingeri de vârfuri (crab)", "Toe_Touchers", ""], "Cross Hammer Curl": ["Flexii ciocan încrucișate", "Cross_Body_Hammer_Curl", ""], "Crunch with Legs on Bench": ["Crunch cu picioarele pe bancă", "Crunch_-_Legs_On_Exercise_Ball", ""], "Dead Bug": ["", "", "Dead bug"], "Decline Bench Press with Dumbbell": ["Presă declinată cu gantere", "Decline_Dumbbell_Bench_Press", ""], "Decline Cross Body Crunch": ["Crunch încrucișat declinat", "Decline_Oblique_Crunch", ""], "Dumbbell Fly": ["", "", "Fluturări cu gantere"], "Dumbbell Svend Press": ["Svend press cu ganteră", "Svend_Press", ""], "Flutter Kicks": ["Flutter kicks", "Flutter_Kicks", ""], "Fly": ["Fluturări (mașină)", "Butterfly", ""], "Front Raise with Barbell": ["Ridicări frontale cu bara", "Front_Plate_Raise", ""], "Goblet Squat with Kettlebell": ["", "", "Goblet squat"], "Good Mornings": ["", "", "Good morning"], "Hanging Knee Raise": ["Ridicări de genunchi la bară", "Wind_Sprints", ""], "Hanging Straight Leg Raise": ["", "", "Ridicări de picioare la bară"], "Incline Bench Press": ["Presă înclinată cu bara", "Barbell_Incline_Bench_Press_-_Medium_Grip", ""], "Incline Bench Press Narrow Grip": ["Presă înclinată, priză îngustă", "Barbell_Incline_Bench_Press_-_Medium_Grip", ""], "Incline Bench Press with Dumbbell": ["", "", "Presă înclinată cu gantere"], "Incline Bench Press with Dumbbell Hammer Grip": ["Presă înclinată cu gantere, priză ciocan", "Hammer_Grip_Incline_DB_Bench_Press", ""], "Incline Biceps Curl Seated": ["", "", "Flexii pe bancă înclinată"], "Incline Dumbbell Fly": ["Fluturări înclinate cu gantere", "Incline_Dumbbell_Flyes", ""], "Incline Hammer Curl": ["Flexii ciocan pe bancă înclinată", "Incline_Hammer_Curls", ""], "Incline Row with Barbell": ["Vâslit pe bancă înclinată cu bara", "Lying_Cambered_Barbell_Row", ""], "Isometric Side Plank": ["", "", "Plank lateral"], "Kettlebell Swing": ["", "", "Kettlebell swing"], "Landmine 180": ["Landmine 180", "Landmine_180s", ""], "Landmine Squat": ["Genuflexiuni landmine", "Goblet_Squat", ""], "Lying Around the World with Dumbbell": ["Around the world culcat", "Around_The_Worlds", ""], "Overhead Single Arm Cable Triceps Extension": ["Extensii triceps deasupra capului la cablu, un braț", "Cable_One_Arm_Tricep_Extension", ""], "Plank": ["", "", "Plank"], "Prone Incline Spider Curl with Barbell": ["Spider curl cu bara", "Spider_Curl", ""], "Prone Incline Spider Curl with Dumbbell": ["Spider curl cu gantere", "Dumbbell_Prone_Incline_Curl", ""], "Push Up": ["", "", "Flotări"], "Push Up with Shoulder Tap": ["Flotări cu atingerea umărului", "Pushups", ""], "Romanian Deadlift with Barbell (Stiff Leg)": ["", "", "Romanian deadlift cu bara"], "Romanian Deadlift with Dumbbell (Stiff Leg)": ["", "", "Romanian deadlift cu gantere"], "Seated Cable Row with Narrow Grip": ["Vâslit la cablu așezat, priză îngustă", "Seated_Cable_Rows", ""], "Seated Flutter Kicks": ["Flutter kicks așezat", "Seated_Leg_Tucks", ""], "Seated Shoulder Press with Dumbbell": ["Presă umeri cu gantere, așezat", "Seated_Dumbbell_Press", ""], "Seated Side Lateral Raise with Dumbbell": ["Ridicări laterale așezat", "Seated_Side_Lateral_Raise", ""], "Seated Triceps Extension": ["Extensii triceps așezat", "Seated_Triceps_Press", ""], "Seated Triceps Extension with Barbell": ["Extensii triceps așezat cu bara", "Seated_Triceps_Press", ""], "Seated Cable Good Morning": ["Good morning la cablu, așezat", "Seated_Good_Mornings", ""], "Shoulder Press with Barbell": ["", "", "Presă militară cu bara"], "Shrug with Dumbbell": ["", "", "Ridicări de umeri (shrugs) cu gantere"], "Side Bend": ["Flexii laterale", "Dumbbell_Side_Bend", ""], "Side Lateral Raise with Dumbbell": ["", "", "Ridicări laterale"], "Lateral Raise on the Wall": ["Ridicări laterale la perete", "Side_Lateral_Raise", ""], "Single Arm Front Raise with Dumbbell": ["Ridicări frontale la un braț", "Front_Dumbbell_Raise", ""], "Single Arm Row": ["", "", "Vâslit cu ganteră la un braț"], "Single Arm Cable Triceps Pushdown": ["Extensii triceps la cablu, un braț", "Cable_One_Arm_Tricep_Extension", ""], "Single Leg Bridge": ["", "", "Podul fesier pe un picior"], "Single Leg Deadlift with Dumbbell": ["", "", "Romanian deadlift pe un picior"], "Squat with Barbell": ["", "", "Genuflexiuni cu bara"], "Squat with Jump": ["", "", "Genuflexiuni cu săritură"], "Standing Cable Fly": ["Fluturări la cablu în picioare", "Cable_Crossover", ""], "Standing Calf Raises with Dumbbell": ["", "", "Ridicări pe vârfuri cu gantere"], "Standing Calf Raise with Barbell": ["Ridicări pe vârfuri cu bara", "Standing_Barbell_Calf_Raise", ""], "T-Bar Row": ["Vâslit T-bar", "T-Bar_Row_with_Handle", ""], "Treadmill": ["Bandă de alergare", "Running_Treadmill", ""], "Triceps Dips": ["Dips la paralele", "Dips_-_Triceps_Version", ""], "Triceps Skull Crusher with Barbell": ["Skull crusher cu bara", "EZ-Bar_Skullcrusher", ""], "Upright Row with Barbell": ["Ramat vertical cu bara", "Upright_Barbell_Row", ""], "Walking Lunges with Dumbbell": ["Fandări mers cu gantere", "Dumbbell_Lunges", ""]};
+function parseBplist(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),n=u.length,tr=n-32,osz=u[tr+6],rsz=u[tr+7];
+  const big=(o,l)=>{let v=0;for(let i=0;i<l;i++)v=v*256+u[o+i];return v};
+  const num=big(tr+8,8),top=big(tr+16,8),ot=big(tr+24,8),memo=new Map();
+  const off=i=>big(ot+i*osz,osz);
+  const lenAt=(p,low)=>{if(low!==15)return [low,p+1];const sz=1<<(u[p+1]&15);return [big(p+2,sz),p+2+sz]};
+  function obj(i){
+    if(memo.has(i))return memo.get(i);
+    const p=off(i),t=u[p]>>4,low=u[p]&15;let r=null;
+    if(t===0)r=low===8?false:low===9?true:null;
+    else if(t===1){const sz=1<<low;r=sz<=4?big(p+1,sz):Number(dv.getBigInt64(p+1))}
+    else if(t===2)r=low===3?dv.getFloat64(p+1):dv.getFloat32(p+1);
+    else if(t===3)r=dv.getFloat64(p+1);
+    else if(t===5){const q=lenAt(p,low);let x='';for(let k=0;k<q[0];k++)x+=String.fromCharCode(u[q[1]+k]);r=x}
+    else if(t===6){const q=lenAt(p,low);let x='';for(let k=0;k<q[0];k++)x+=String.fromCharCode((u[q[1]+2*k]<<8)|u[q[1]+2*k+1]);r=x}
+    else if(t===8)r={uid:big(p+1,low+1)};
+    else if(t===10||t===12){const q=lenAt(p,low);r=[];for(let k=0;k<q[0];k++)r.push(obj(big(q[1]+k*rsz,rsz)))}
+    else if(t===13){const q=lenAt(p,low);r={};for(let k=0;k<q[0];k++){const key=obj(big(q[1]+k*rsz,rsz));r[key]=obj(big(q[1]+(q[0]+k)*rsz,rsz))}}
+    memo.set(i,r);return r;
+  }
+  return obj(top);
+}
+function gymConvert(buf){
+  const pl=parseBplist(buf),O=pl['$objects'];
+  if(!O||!pl['$top'])throw new Error('format');
+  const get=v=>v&&typeof v==='object'&&v.uid!==undefined?O[v.uid]:v;
+  const sc=v=>{v=get(v);return v&&typeof v==='object'&&'NS.string' in v?v['NS.string']:v};
+  const shallow=o=>{const k=o['NS.keys'],v=o['NS.objects'],r={};for(let i=0;i<k.length;i++)r[get(k[i])]=sc(v[i]);return r};
+  function dec(o){
+    o=get(o);if(o==='$null')return null;
+    if(o===null||typeof o!=='object')return o;
+    if(Array.isArray(o))return o.map(dec);
+    if('NS.keys' in o){const r={},k=o['NS.keys'],v=o['NS.objects'];for(let i=0;i<k.length;i++)r[dec(k[i])]=dec(v[i]);return r}
+    if('NS.objects' in o)return o['NS.objects'].map(dec);
+    if('NS.string' in o)return o['NS.string'];
+    return null;
+  }
+  const root=dec(pl['$top'].root)||{};
+  const sets={},exs={};
+  O.forEach(o=>{if(o&&typeof o==='object'&&!Array.isArray(o)&&'NS.keys' in o){const sh=shallow(o);if('firstValue' in sh)sets[sh.identifier]=sh;if('genericID' in sh&&'name' in sh)exs[sh.identifier]=sh}});
+  const CATM={1:'Abdomen',2:'Cvadricepși',4:'Biceps',5:'Spate',6:'Cvadricepși',7:'Fese',8:'Spate',9:'Umeri',10:'Gambe',11:'Piept',12:'Triceps'};
+  const muscle=e=>{const n=String(e.name).toLowerCase();if(e.category===6&&/romanian|good morning|deadlift|leg curl|hamstring/.test(n))return 'Femurali';return CATM[e.category]||'Piept'};
+  const equip=e=>{const n=String(e.name).toLowerCase(),q=[];if(/cable|machine|pulldown|assisted|treadmill|leg press|pec deck/.test(n))q.push('gym');if(n.includes('dumbbell'))q.push('db');if(/barbell|ez-bar|landmine/.test(n))q.push('bb');if(n.includes('kettlebell'))q.push('kb');if(n.includes('band')&&!n.includes('bench'))q.push('band');if(/pull up|chin up/.test(n))q.push('bar');if(/bench/.test(n)&&!n.includes('dips')&&!q.length)q.push('bench');if(!q.length)q.push('bw');return q};
+  const tp=e=>({0:'r',1:'b'})[e.type]||'s';
+  const custom={};
+  const cid=e=>{
+    const m=GEN[e.name];
+    if(m&&m[2]){const b=BASE.find(x=>x.n===m[2]);if(b)return b.id}
+    const id='cg'+e.id;
+    if(!custom[id])custom[id]={id,n:(m&&m[0])||e.name,m:muscle(e),e:equip(e),c:[5,6,11].includes(e.category)?1:0,t:tp(e),img:(m&&m[1])||''};
+    return id;
+  };
+  const rname={};(root.routines||[]).forEach(r=>{rname[r.identifier]=String(r.name||'').trim()});
+  const log=[];
+  (root.histories||[]).forEach(h=>{
+    const w=h.workout||{},ds=w.startDate||h.preciseDateAdded||h.dateAdded;if(!ds)return;
+    const dt=new Date(ds);if(isNaN(dt))return;
+    const out=[];
+    ((h.routine&&h.routine.exercises)||[]).forEach(hx=>{
+      const e=exs[hx.identifier];if(!e)return;
+      (hx.sets||[]).forEach(s=>{
+        const v=sets[s.identifier];if(!v)return;
+        const reps=+v.secondValue;let kg=+v.thirdValue;
+        if(!(reps>0))return;
+        if(tp(e)==='s')kg=0;
+        out.push({ex:cid(e),kg:Math.round(kg*100)/100,reps:Math.round(reps)});
+      });
+    });
+    if(out.length)log.push({id:'sg'+h.identifier,date:dstr(dt),ts:dt.getTime(),name:rname[h.routine.identifier]||'Antrenament',rid:null,dur:Math.round(+w.duration||0),sets:out});
+  });
+  log.sort((a,b)=>a.ts-b.ts);
+  const DAYIDX={luni:0,marti:1,'marți':1,miercuri:2,joi:3,vineri:4,'sâmbătă':5,sambata:5,'duminică':6,duminica:6};
+  const routines=[],schedule={};
+  (root.routines||[]).forEach(rt=>{
+    if(rt.dateRemoved)return;
+    const nm=String(rt.name||'').trim(),items=[];
+    (rt.exercises||[]).slice().sort((a,b)=>(a.idx||0)-(b.idx||0)).forEach(ex=>{
+      if(ex.dateRemoved)return;
+      const ss=(ex.sets||[]).filter(x=>!x.dateRemoved).sort((a,b)=>(a.index||0)-(b.index||0));
+      if(!ss.length)return;
+      const e=exs[ex.identifier]||ex,t=tp(e);
+      const reps=ss.map(x=>+x.secondValue).filter(x=>x>0);if(!reps.length)reps.push(t==='s'?30:10);
+      items.push({ex:cid(e),sets:ss.length,rmin:Math.round(Math.min(...reps)),rmax:Math.round(Math.max(...reps))});
+    });
+    if(!items.length)return;
+    const id='sg'+rt.identifier;routines.push({id,name:nm||'Rutină',items});
+    const k=DAYIDX[nm.toLowerCase()];if(k!==undefined)schedule[k]=id;
+  });
+  const MAP={'Weight':'w','Body Fat %':'fat','Chest':'chest','Waist':'waist','Upper Arm(R)':'arm','Thigh(R)':'thigh'};
+  const measures=[];let height=null;
+  (root.measures||[]).forEach(m=>{
+    const row={date:String(m.dateAdded).slice(0,10)};
+    (m.bodyMeasures||[]).forEach(b=>{
+      if(b.name==='Height'&&b.value>0)height=Math.round(b.value);
+      const k=MAP[b.name];if(k&&b.value>0)row[k]=Math.round(b.value*10)/10;
+    });
+    if(Object.keys(row).length>1)measures.push(row);
+  });
+  measures.sort((a,b)=>a.date<b.date?-1:1);
+  return {merge:true,log,custom:Object.values(custom),routines,schedule,measures,profile:height?{h:height}:{}};
+}
+function applyMerge(d){
+  const hl=new Set(S.log.map(w=>w.id)),hc=new Set(S.custom.map(e=>e.id)),hr=new Set(S.routines.map(x=>x.id)),hm=new Set(S.measures.map(m=>m.date));
+  const nl=d.log.filter(w=>!hl.has(w.id)),nc=(d.custom||[]).filter(e=>!hc.has(e.id)),nr=(d.routines||[]).filter(x=>!hr.has(x.id)),nm=(d.measures||[]).filter(m=>!hm.has(m.date));
+  if(!nl.length&&!nr.length&&!nm.length){toast('Nimic nou de adăugat — datele sunt deja în aplicație');return}
+  if(!confirm('Adaug '+nl.length+' antrenamente, '+nc.length+' exerciții, '+nr.length+' rutine și '+nm.length+' măsurători la datele existente?'))return;
+  S.log=S.log.concat(nl).sort((a,b)=>a.ts-b.ts);S.custom=S.custom.concat(nc);S.routines=S.routines.concat(nr);S.measures=S.measures.concat(nm).sort((a,b)=>a.date<b.date?-1:1);
+  Object.keys(d.schedule||{}).forEach(k=>{if(!S.schedule[k]&&nr.some(x=>x.id===d.schedule[k]))S.schedule[k]=d.schedule[k]});
+  if(d.profile&&d.profile.h)S.profile.h=d.profile.h;
+  save();location.reload();
+}
+function importData(buf){
+  try{
+    const u8=new Uint8Array(buf);let d;
+    if(u8.length>40&&String.fromCharCode.apply(null,u8.slice(0,8))==='bplist00'){d=gymConvert(buf);if(!d.log.length&&!d.routines.length)throw new Error('gol')}
+    else d=JSON.parse(new TextDecoder().decode(u8));
+    if(!d.log)throw new Error('format');
+    if(d.merge)return applyMerge(d);
+    if(!d.settings)throw new Error('format');
+    if(!confirm('Înlocuiești datele actuale cu cele din copie?'))return;
+    S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);save();location.reload();
+  }catch(e){toast('Fișier neacceptat (alege backup-ul .gym din SmartGym)')}
+}
 
 /* ====================== PWA: service worker (offline + actualizări) ====================== */
 if('serviceWorker' in navigator){
