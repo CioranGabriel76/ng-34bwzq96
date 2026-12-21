@@ -46,6 +46,52 @@ label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12.5px}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
 .ov.show{display:flex}
 .ovh{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 10px) 14px 10px;border-bottom:1px solid var(--line)}
+.fb{flex:1;overflow-y:auto;padding:0 14px 10px;-webkit-overflow-scrolling:touch}
+.fpager{display:flex;gap:6px;padding:4px 0 0}.fpager i{flex:1;height:4px;border-radius:3px;background:var(--card2)}.fpager i.done{background:var(--g)}.fpager i.cur{background:var(--y)}
+.fcount{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;padding:6px 2px 0}
+.fhero{display:flex;align-items:center;gap:12px;padding:10px 0 2px}
+.fimgw{position:relative;flex:none}.fimg{width:80px;height:80px;border-radius:18px;background:#fff center/cover;box-shadow:0 0 0 2px var(--line)}
+.fib{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#0a0a0a;border:3px solid var(--bg);font-weight:800;font-size:16px;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center;padding:0}
+.fib.sm{width:26px;height:26px;font-size:14px;border-color:var(--card)}
+.fhero h1{font-size:20px;line-height:1.15;margin:0 0 4px;letter-spacing:-.3px}
+.ftip{margin-top:8px;background:#26230a;border:1px solid #4d4410;color:var(--y);border-radius:12px;padding:8px 12px;font-size:13px}
+.fsets{display:flex;gap:8px;padding:10px 0 0;overflow-x:auto;scrollbar-width:none}.fsets::-webkit-scrollbar{display:none}
+.fpill{flex:1;min-width:74px;background:var(--card);border:2px solid transparent;border-radius:14px;padding:7px 4px;text-align:center}
+.fpill small{display:block;font-size:10.5px;color:var(--mut);letter-spacing:.4px}.fpill b{display:block;font-size:14px;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fpill.done{background:#1c2a0c;border-color:#2e4a10}.fpill.done small{color:var(--g)}.fpill.cur{border-color:var(--g);background:#141c09}.fpill.w small{color:var(--y)}
+.fsteps{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px}.fsteps.one{grid-template-columns:1fr}
+.fst{background:var(--card);border-radius:20px;padding:10px 8px;text-align:center}
+.fst .lb{font-size:12px;letter-spacing:1px;color:var(--mut);font-weight:600}
+.fval{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-2px;margin:2px 0 6px;color:var(--tx);background:none;border:0;width:100%;text-align:center;padding:0;font-variant-numeric:tabular-nums}
+.fval:focus{outline:none;color:var(--g)}
+.fpm{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fpm button{height:46px;border-radius:13px;border:0;background:var(--card2);color:var(--tx);font-size:26px;font-weight:600;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fpm button:active{background:var(--g);color:#0a0a0a}
+.fst .stp{font-size:11.5px;color:var(--mut);margin-top:7px}.fst .stp b{color:var(--g)}
+.fquick{display:flex;gap:8px;padding-top:10px;overflow-x:auto;scrollbar-width:none}.fquick::-webkit-scrollbar{display:none}
+.fchip{flex:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:13px;white-space:nowrap;color:var(--tx)}
+.frpe{display:flex;align-items:center;gap:6px;padding-top:10px}.frpe span{font-size:12px;color:var(--mut);width:34px}
+.frpe button{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:13.5px;font-weight:600}.frpe button.on{background:var(--y);color:#0a0a0a;border-color:var(--y)}
+.fmore{display:flex;gap:8px;padding-top:12px;overflow-x:auto;scrollbar-width:none}.fmore::-webkit-scrollbar{display:none}
+.fmore button{flex:none;background:none;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--mut);white-space:nowrap}.fmore button.on{color:var(--y);border-color:var(--y)}
+.fnav{display:flex;gap:10px;padding:8px 14px calc(var(--safe-b) + 12px);align-items:stretch;border-top:1px solid var(--line);background:var(--bg)}
+.far{width:56px;border-radius:18px;border:0;background:var(--card2);color:var(--tx);font-size:24px;flex:none}.far:disabled{opacity:.3}
+.flog{flex:1;height:62px;border-radius:20px;border:0;background:var(--g);color:#0a0a0a;font-size:18px;font-weight:800;letter-spacing:-.2px;box-shadow:0 8px 24px #a3e63533}
+.flog small{display:block;font-size:12px;font-weight:600;opacity:.7;margin-top:1px}.flog.y{background:var(--y)}.flog:active{transform:scale(.97)}
+#restfs{position:fixed;inset:0;background:#050505;z-index:25;display:none;flex-direction:column;align-items:center;padding:calc(var(--safe-t) + 34px) 20px calc(var(--safe-b) + 20px);overflow-y:auto}
+#restfs.show{display:flex}
+#restfs .ttl{color:var(--mut);letter-spacing:2px;font-size:13px;font-weight:600}
+.rring{position:relative;width:220px;height:220px;margin:16px 0 6px;flex:none}.rring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rring circle{fill:none;stroke-width:14;stroke-linecap:round}.rring .bg{stroke:var(--card2)}.rring .fg{stroke:var(--g);transition:stroke-dashoffset .25s linear}
+.rring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rring .num b{font-size:62px;font-weight:800;letter-spacing:-3px;font-variant-numeric:tabular-nums;line-height:1}.rring .num span{color:var(--mut);font-size:13px;margin-top:4px}
+.rring.low .fg{stroke:var(--y)}.rring.low .num b{color:var(--y)}
+.nexte{width:100%;background:var(--card);border:1px solid #2e4a10;border-radius:20px;padding:12px;margin-top:8px}
+.nexte small{color:var(--g);font-size:11.5px;letter-spacing:1.2px;font-weight:700}
+.nexte .r{display:flex;gap:12px;align-items:center;margin-top:8px}.nexte .im{width:80px;height:80px;border-radius:16px;background:#fff center/cover}
+.nexte h2{font-size:18px;line-height:1.15;margin:0 0 4px;text-transform:none;letter-spacing:0;color:var(--tx)}.nexte .d{color:var(--mut);font-size:13px}
+.nexte .tp{margin-top:9px;font-size:12.5px;color:var(--y);background:#26230a;border-radius:10px;padding:7px 10px}
+.nexte .pl{display:flex;gap:8px;margin-top:9px}.nexte .pl span{flex:1;background:var(--card2);border-radius:10px;padding:6px 0;text-align:center;font-size:12.5px}.nexte .pl b{display:block;font-size:16px}
+.rbtn{display:flex;gap:10px;width:100%;margin-top:auto;padding-top:14px}.rbtn button{flex:1;height:54px;border-radius:16px;border:0;background:var(--card2);color:var(--tx);font-size:16px;font-weight:700}.rbtn .go{background:var(--g);color:#0a0a0a;flex:1.5}
 .ovb{flex:1;overflow-y:auto;padding:12px 14px 120px;-webkit-overflow-scrolling:touch}
 #sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none;align-items:flex-end}
 #sheetbg.show{display:flex}
@@ -86,6 +132,7 @@ svg.ch{width:100%;height:auto;display:block}
 <div id="sess" class="ov"></div>
 <div id="edit" class="ov"></div>
 <div id="scan" class="ov" style="z-index:35"></div>
+<div id="restfs"></div>
 <div id="rest"><div><div class="mut">Pauză</div><b id="restT">0:00</b></div><div class="sp"></div>
 <button class="btn sec sm" data-a="rest-" >−15</button><button class="btn sec sm" data-a="rest+">+15</button><button class="btn sm" data-a="restx">Sari</button></div>
 <div id="sheetbg"><div id="sheet"></div></div>
@@ -122,7 +169,8 @@ const RAW=[
 ['Plank','Abdomen','bw',0,'s'],['Plank lateral','Abdomen','bw',0,'s'],['Crunch','Abdomen','bw',0,'b'],['Ridicări de picioare','Abdomen','bw',0,'b'],
 ['Russian twist','Abdomen','bw',0,'b'],['Mountain climbers','Abdomen','bw',0,'s'],['Dead bug','Abdomen','bw',0,'b'],['Ridicări de picioare la bară','Abdomen','bar',0,'b'],['Bicycle crunch','Abdomen','bw',0,'b']
 ];
-const VER='2.5';
+const VER='2.6';
+const INFO={"0": {"s": ["Mâinile sub umeri, corpul drept de la cap la călcâie, abdomenul strâns.", "Coboară pieptul spre podea cu coatele la ~45° față de corp.", "Împinge puternic în sus până la extensia brațelor."], "x": ["Șoldurile care cad sau se ridică", "Coatele desfăcute în lateral"]}, "1": {"s": ["Picioarele pe o bancă sau un scaun, mâinile sub umeri, corp drept.", "Coboară controlat până aproape de podea.", "Împinge în sus fără să arcuiești spatele."], "x": ["Zona lombară lăsată", "Capul împins în față"]}, "2": {"s": ["Mâinile mai late decât umerii, corpul în linie dreaptă.", "Coboară pieptul între mâini, controlat.", "Împinge în sus până la extensie."], "x": ["Umerii ridicați spre urechi", "Mișcare prea scurtă"]}, "3": {"s": ["Întins pe bancă, ganterele la nivelul pieptului, omoplații strânși.", "Împinge în sus până la extensie, fără să lovești ganterele.", "Coboară lent (2–3 secunde) până simți întinderea în piept."], "x": ["Coatele prea desfăcute", "Ridicarea fesierilor de pe bancă"]}, "4": {"s": ["Banca la 30–45°, spatele sprijinit, omoplații strânși.", "Împinge ganterele în sus și puțin spre interior.", "Coboară lent până simți întinderea în piept."], "x": ["Bancă prea înclinată (preia umărul)", "Mișcare rapidă, fără control"]}, "5": {"s": ["Întins pe bancă, ganterele deasupra pieptului, coatele ușor îndoite.", "Deschide brațele într-un arc până simți întinderea în piept.", "Adu ganterele înapoi strângând pieptul."], "x": ["Coatele întinse complet", "Greutate prea mare, care forțează umerii"]}, "6": {"s": ["Întins pe bancă, o ganteră ținută cu ambele mâini deasupra pieptului.", "Coboară-o în arc în spatele capului, cu coatele ușor îndoite.", "Revino deasupra pieptului prin contracția pieptului."], "x": ["Coborâre prea adâncă, cu stres pe umeri", "Spatele arcuit excesiv"]}, "7": {"s": ["Ochii sub bară, picioarele ferme pe podea, omoplații strânși.", "Coboară bara controlat spre mijlocul pieptului, coate la ~45–60°.", "Împinge în sus până la extensie."], "x": ["Bara care sare de pe piept", "Fesierii care se ridică de pe bancă"]}, "8": {"s": ["Banda în jurul spatelui și sub palme, corp drept.", "Coboară pieptul spre podea.", "Împinge în sus împotriva rezistenței benzii."], "x": ["Banda prea întinsă la început", "Șoldurile căzute"]}, "9": {"s": ["Întins pe podea, genunchii îndoiți, ganterele deasupra pieptului.", "Coboară până când coatele ating podeaua.", "Împinge în sus până la extensie."], "x": ["Lăsarea bruscă a coatelor pe podea", "Încheieturile îndoite"]}, "10": {"s": ["Prinde bara cu palmele în față, puțin mai larg decât umerii.", "Trage omoplații în jos și urcă bărbia deasupra barei.", "Coboară lent până la extensia completă a brațelor."], "x": ["Balans cu picioarele", "Coborâre incompletă"]}, "11": {"s": ["Prinde bara cu palmele spre tine, la lățimea umerilor.", "Trage-te în sus până când bărbia trece de bară.", "Coboară lent, controlat."], "x": ["Balans (kipping)", "Umerii ridicați spre urechi"]}, "12": {"s": ["Un genunchi și o mână pe bancă, spatele drept.", "Trage ganterea spre șold, coatele aproape de corp.", "Coboară lent până la întindere completă."], "x": ["Rotirea trunchiului", "Tragere cu brațul în loc de spate"]}, "13": {"s": ["Aplecat din șolduri, spatele drept, ganterele atârnând.", "Trage ganterele spre abdomen, strângând omoplații.", "Coboară controlat."], "x": ["Spatele rotunjit", "Elan din trunchi"]}, "14": {"s": ["Aplecat din șolduri cu spatele drept, bara la nivelul genunchilor.", "Trage bara spre abdomen, coatele aproape de corp.", "Coboară lent, fără să rotunjești spatele."], "x": ["Spatele rotunjit", "Ridicarea trunchiului la fiecare repetare"]}, "15": {"s": ["Banda fixată în față, ține-te cu spatele drept.", "Trage mânerele spre abdomen, strângând omoplații.", "Revino lent."], "x": ["Umerii ridicați", "Trunchiul care se leagănă"]}, "16": {"s": ["Întins pe burtă, brațele întinse în față.", "Ridică simultan brațele, pieptul și picioarele.", "Ține 1–2 secunde sus și coboară lent."], "x": ["Gâtul hiperextins", "Mișcare cu elan"]}, "17": {"s": ["Întins sub o masă sau o bară joasă, corpul drept.", "Trage pieptul spre bară strângând omoplații.", "Coboară controlat."], "x": ["Șoldurile căzute", "Gâtul împins în față"]}, "18": {"s": ["Ține banda întinsă în față, brațele drepte la nivelul umerilor.", "Deschide brațele în lateral, strângând omoplații.", "Revino lent."], "x": ["Umerii ridicați spre urechi", "Banda lăsată prea moale"]}, "19": {"s": ["Picioarele la lățimea șoldurilor, bara deasupra mijlocului labei.", "Spatele drept, piept sus; împinge podeaua cu picioarele.", "Extinde șoldurile până stai drept și coboară bara lângă picioare."], "x": ["Spatele rotunjit", "Bara depărtată de corp"]}, "20": {"s": ["Ține ganterele pe lângă corp, brațele drepte.", "Ridică umerii spre urechi și ține o secundă.", "Coboară lent."], "x": ["Rotirea umerilor în cerc", "Mișcare prea rapidă"]}, "21": {"s": ["Banda fixată deasupra capului, brațele drepte în față.", "Trage banda într-un arc spre coapse, cu brațele drepte.", "Revino lent."], "x": ["Coatele îndoite", "Spatele arcuit"]}, "22": {"s": ["Stai sau șezi cu spatele drept, ganterele la nivelul umerilor.", "Împinge în sus până la extensie, fără să arcuiești spatele.", "Coboară controlat la nivelul urechilor."], "x": ["Spatele arcuit", "Ganterele aduse prea în față"]}, "23": {"s": ["Bara la nivelul claviculelor, abdomenul și fesierii strânși.", "Împinge bara drept în sus, trecând capul prin față.", "Coboară controlat la claviculă."], "x": ["Spatele arcuit puternic", "Bara împinsă prea în față"]}, "24": {"s": ["Ganterele pe lângă corp, coatele ușor îndoite.", "Ridică brațele în lateral până la nivelul umerilor.", "Coboară lent, fără elan."], "x": ["Elan din trunchi", "Ridicare peste nivelul umerilor"]}, "25": {"s": ["Ganterele în fața coapselor, palmele spre coapse.", "Ridică alternativ sau simultan până la nivelul umerilor.", "Coboară lent."], "x": ["Balans cu spatele", "Ridicare prea sus"]}, "26": {"s": ["Aplecat din șolduri, spatele drept, ganterele atârnând.", "Deschide brațele în lateral, strângând omoplații.", "Coboară lent."], "x": ["Trunchi ridicat", "Greutate prea mare"]}, "27": {"s": ["Poziție de flotare cu șoldurile sus, corpul ca un V inversat.", "Coboară capul spre podea, coatele spre lateral.", "Împinge înapoi în sus."], "x": ["Greutatea pe cap, nu pe umeri", "Șoldurile coborâte"]}, "28": {"s": ["Banda la nivelul feței, brațele în față.", "Trage banda spre față, coatele sus și în lateral.", "Revino lent."], "x": ["Coatele jos sub umeri", "Trunchiul aplecat în spate"]}, "29": {"s": ["Kettlebell la nivelul umărului, încheietura dreaptă.", "Împinge în sus până la extensie.", "Coboară controlat."], "x": ["Încheietura îndoită", "Spatele arcuit"]}, "30": {"s": ["Stai pe bandă, mânerele pe lângă corp.", "Ridică brațele în lateral până la nivelul umerilor.", "Coboară lent."], "x": ["Umerii ridicați", "Elan din trunchi"]}, "31": {"s": ["Ganterele pe lângă corp, coatele lipite de trunchi.", "Flexează brațele spre umeri, rotind palma în sus.", "Coboară lent."], "x": ["Balans cu spatele", "Coatele duse în față"]}, "32": {"s": ["Ganterele pe lângă corp, palmele spre coapse.", "Flexează brațele spre umeri, cu prinderea neutră.", "Coboară lent."], "x": ["Balans cu trunchiul", "Umerii aduși în față"]}, "33": {"s": ["Șezi, cotul sprijinit pe interiorul coapsei.", "Flexează brațul spre umăr.", "Coboară lent până la extensie."], "x": ["Mișcare cu elan", "Cot care se mișcă"]}, "34": {"s": ["Bara cu priza supinată, coatele lipite de corp.", "Flexează brațele spre umeri.", "Coboară lent."], "x": ["Balans cu spatele", "Coatele duse în față"]}, "35": {"s": ["Stai pe bandă, mânerele în mâini, coatele lipite.", "Flexează brațele spre umeri.", "Coboară lent."], "x": ["Coatele duse în față", "Elan din trunchi"]}, "36": {"s": ["Șezi pe bancă înclinată, brațele atârnând în spate.", "Flexează brațele cu coatele fixe.", "Coboară lent până la întindere."], "x": ["Coatele duse în față", "Umerii rotunjiți"]}, "37": {"s": ["Ține o ganteră cu ambele mâini deasupra capului.", "Coboară-o în spatele capului, coatele aproape de urechi.", "Împinge în sus până la extensie."], "x": ["Coatele depărtate", "Spatele arcuit"]}, "38": {"s": ["Aplecat, un braț sprijinit pe bancă, cotul lipit de trunchi.", "Extinde antebrațul în spate până la întindere.", "Revino controlat."], "x": ["Cotul coborât", "Elan din umăr"]}, "39": {"s": ["Mâinile pe marginea băncii, picioarele întinse în față.", "Coboară până când coatele ajung la ~90°.", "Împinge în sus până la extensie."], "x": ["Umerii ridicați", "Coborâre prea adâncă, cu stres pe umeri"]}, "40": {"s": ["Întins pe bancă, ganterele deasupra capului.", "Coboară-le spre frunte îndoind coatele.", "Extinde brațele înapoi sus."], "x": ["Coatele depărtate", "Greutate prea mare"]}, "41": {"s": ["Banda fixată sus, coatele lipite de corp.", "Împinge în jos până la extensie.", "Revino lent."], "x": ["Coatele depărtate", "Corp aplecat"]}, "42": {"s": ["Întins pe bancă, priza la lățimea umerilor.", "Coboară bara la piept, coatele aproape de corp.", "Împinge în sus."], "x": ["Priză prea îngustă (stres pe încheieturi)", "Coatele desfăcute"]}, "43": {"s": ["Poziție de flotare cu mâinile aproape, degetele formând un diamant.", "Coboară pieptul spre mâini.", "Împinge în sus."], "x": ["Coatele desfăcute", "Șoldurile căzute"]}, "44": {"s": ["Picioarele la lățimea umerilor, vârfurile ușor în afară.", "Coboară șoldurile înapoi și în jos, genunchii pe linia degetelor.", "Împinge în sus prin tălpi."], "x": ["Genunchii care cad spre interior", "Călcâiele ridicate"]}, "45": {"s": ["Ține o ganteră la piept, picioarele la lățimea umerilor.", "Coboară adânc, trunchiul drept.", "Împinge în sus prin călcâie."], "x": ["Trunchi aplecat în față", "Genunchii spre interior"]}, "46": {"s": ["Un picior în spate, pe bancă, celălalt în față.", "Coboară pe piciorul din față până la ~90°.", "Împinge în sus prin călcâi."], "x": ["Genunchiul din față depășește mult vârful", "Trunchi aplecat"]}, "47": {"s": ["Ganterele pe lângă corp, pas lung înainte.", "Coboară până când ambii genunchi sunt la ~90°.", "Împinge înapoi la start."], "x": ["Pas prea scurt", "Genunchiul care cade spre interior"]}, "48": {"s": ["Pas lung înainte, trunchiul drept.", "Coboară până când ambii genunchi sunt la ~90°.", "Împinge înapoi la start."], "x": ["Pas prea scurt", "Trunchi aplecat în față"]}, "49": {"s": ["Bara pe umeri, picioarele la lățimea umerilor.", "Coboară șoldurile înapoi și în jos, spate drept.", "Împinge în sus prin tălpi."], "x": ["Spatele rotunjit", "Genunchii spre interior"]}, "50": {"s": ["Sprijină-te de un suport, un picior întins în față.", "Coboară pe piciorul de sprijin.", "Împinge în sus."], "x": ["Genunchiul care cade spre interior", "Cădere necontrolată"]}, "51": {"s": ["Ganterele pe lângă corp, un picior pe bancă.", "Împinge prin călcâi până stai pe bancă.", "Coboară controlat."], "x": ["Împingere cu piciorul de jos", "Trunchi aplecat"]}, "52": {"s": ["Spatele lipit de perete, coapsele paralele cu podeaua.", "Ține poziția, genunchii la 90°.", "Respiră constant."], "x": ["Genunchii depășesc vârfurile", "Mâinile sprijinite pe coapse"]}, "53": {"s": ["Picioarele la lățimea umerilor, coboară în genuflexiune.", "Sari explozic în sus.", "Aterizează moale pe tălpi."], "x": ["Aterizare cu genunchii blocați", "Genunchii spre interior"]}, "54": {"s": ["Ganterele în fața coapselor, genunchii ușor îndoiți.", "Împinge șoldurile înapoi, spatele drept.", "Revino prin extensia șoldurilor."], "x": ["Spatele rotunjit", "Genunchii prea îndoiți"]}, "55": {"s": ["Bara în fața coapselor, genunchii ușor îndoiți.", "Împinge șoldurile înapoi, bara lângă picioare.", "Revino prin extensia șoldurilor."], "x": ["Spatele rotunjit", "Bara depărtată de corp"]}, "56": {"s": ["Bara pe umeri, genunchii ușor îndoiți.", "Apleacă-te din șolduri cu spatele drept.", "Revino prin extensia șoldurilor."], "x": ["Spatele rotunjit", "Genunchii prea îndoiți"]}, "57": {"s": ["Întins pe spate, călcâiele pe un prosop pe podea.", "Ridică șoldurile și glisează călcâiele spre fese.", "Revino controlat."], "x": ["Șoldurile care cad", "Mișcare cu elan"]}, "58": {"s": ["Stai pe un picior, ganterea în mâna opusă.", "Apleacă-te din șold, celălalt picior în spate.", "Revino prin extensia șoldului."], "x": ["Pierderea echilibrului", "Spatele rotunjit"]}, "59": {"s": ["Picioarele mai late decât umerii, kettlebell între picioare.", "Împinge șoldurile în față exploziv.", "Lasă kettlebellul să revină și repetă."], "x": ["Mișcare din brațe, nu din șolduri", "Spatele rotunjit"]}, "60": {"s": ["Îngenunchează, călcâiele fixate.", "Coboară încet trunchiul în față, șoldurile drepte.", "Revino cu ajutorul mâinilor dacă e nevoie."], "x": ["Cădere necontrolată", "Șoldurile îndoite"]}, "61": {"s": ["Umerii pe bancă, ganterea pe șold.", "Împinge șoldurile în sus până la extensie.", "Coboară controlat."], "x": ["Spatele arcuit", "Împingere cu vârfurile"]}, "62": {"s": ["Umerii pe bancă, bara pe șolduri.", "Împinge șoldurile în sus până la extensie.", "Coboară controlat."], "x": ["Spatele arcuit", "Genunchii care cad spre interior"]}, "63": {"s": ["Întins pe spate, genunchii îndoiți, tălpile pe podea.", "Ridică șoldurile până la o linie dreaptă.", "Strânge fesierii sus și coboară lent."], "x": ["Spatele arcuit", "Împingere cu vârfurile"]}, "64": {"s": ["Întins pe spate, un picior pe podea, celălalt ridicat.", "Ridică șoldurile până la linie dreaptă.", "Coboară controlat."], "x": ["Șoldurile care se rotesc", "Spatele arcuit"]}, "65": {"s": ["În patru labe, banda în jurul tălpii.", "Împinge piciorul în sus, genunchiul îndoit.", "Revino lent."], "x": ["Spatele arcuit", "Șoldurile rotite"]}, "66": {"s": ["Banda deasupra genunchilor, picioarele la lățimea umerilor.", "Deschide un picior în lateral.", "Revino controlat."], "x": ["Trunchiul înclinat", "Elan"]}, "67": {"s": ["Stai pe vârfuri, la marginea unei trepte.", "Ridică-te cât mai sus pe vârfuri.", "Coboară lent sub nivelul treptei."], "x": ["Mișcare scurtă", "Elan"]}, "68": {"s": ["Ganterele pe lângă corp, în picioare pe margine.", "Ridică-te pe vârfuri.", "Coboară lent."], "x": ["Mișcare scurtă", "Elan"]}, "69": {"s": ["Stai pe un picior, sprijin ușor cu mâna.", "Ridică-te pe vârf.", "Coboară lent."], "x": ["Elan", "Mișcare prea scurtă"]}, "70": {"s": ["Sprijin pe antebrațe și vârfuri, corp drept.", "Strânge abdomenul și fesierii.", "Ține poziția respirând constant."], "x": ["Șoldurile căzute sau ridicate", "Respirația blocată"]}, "71": {"s": ["Pe o parte, sprijin pe antebraț și picior.", "Ridică șoldurile în linie dreaptă.", "Ține poziția."], "x": ["Șoldurile căzute", "Umărul în afara liniei"]}, "72": {"s": ["Întins pe spate, genunchii îndoiți.", "Ridică umerii de pe podea contractând abdomenul.", "Coboară controlat."], "x": ["Tragerea gâtului cu mâinile", "Mișcare cu elan"]}, "73": {"s": ["Întins pe spate, mâinile sub fese.", "Ridică picioarele drepte până la 90°.", "Coboară lent fără să atingi podeaua."], "x": ["Spatele arcuit", "Elan"]}, "74": {"s": ["Șezi cu trunchiul ușor înclinat, picioarele ridicate.", "Rotește trunchiul dintr-o parte în alta.", "Menține abdomenul strâns."], "x": ["Mișcare doar din brațe", "Spatele rotunjit"]}, "75": {"s": ["Poziție de flotare, mâinile sub umeri.", "Aduce alternativ genunchii spre piept, repede.", "Menține șoldurile jos."], "x": ["Șoldurile ridicate", "Mâinile prea în față"]}, "76": {"s": ["Întins pe spate, brațele ridicate, genunchii la 90°.", "Coboară alternativ brațul și piciorul opus.", "Menține spatele lipit de podea."], "x": ["Spatele arcuit", "Mișcare prea rapidă"]}, "77": {"s": ["Atârnă de bară, umerii activi.", "Ridică picioarele drepte până la orizontală.", "Coboară controlat."], "x": ["Balans", "Umerii ridicați"]}, "78": {"s": ["Întins pe spate, mâinile lângă cap.", "Adu cotul spre genunchiul opus, alternativ.", "Menține spatele lipit de podea."], "x": ["Tragerea gâtului", "Viteză prea mare"]}};
 const IMGB={"e0": "Pushups", "e1": "Push-Ups_With_Feet_Elevated", "e2": "Push-Up_Wide", "e3": "Dumbbell_Bench_Press", "e4": "Incline_Dumbbell_Press", "e5": "Dumbbell_Flyes", "e6": "Bent-Arm_Dumbbell_Pullover", "e7": "Barbell_Bench_Press_-_Medium_Grip", "e8": "Pushups", "e9": "Dumbbell_Floor_Press", "e10": "Pullups", "e11": "Chin-Up", "e12": "One-Arm_Dumbbell_Row", "e13": "Bent_Over_Two-Dumbbell_Row", "e14": "Bent_Over_Barbell_Row", "e16": "Superman", "e17": "Inverted_Row", "e18": "Band_Pull_Apart", "e19": "Barbell_Deadlift", "e20": "Dumbbell_Shrug", "e22": "Dumbbell_Shoulder_Press", "e23": "Barbell_Shoulder_Press", "e24": "Side_Lateral_Raise", "e25": "Front_Dumbbell_Raise", "e26": "Seated_Bent-Over_Rear_Delt_Raise", "e28": "Face_Pull", "e29": "Alternating_Kettlebell_Press", "e30": "Lateral_Raise_-_With_Bands", "e31": "Dumbbell_Bicep_Curl", "e32": "Hammer_Curls", "e33": "Concentration_Curls", "e34": "Barbell_Curl", "e36": "Incline_Dumbbell_Curl", "e37": "Standing_Dumbbell_Triceps_Extension", "e38": "Tricep_Dumbbell_Kickback", "e39": "Bench_Dips", "e40": "Lying_Dumbbell_Tricep_Extension", "e42": "Close-Grip_Barbell_Bench_Press", "e43": "Push-Ups_-_Close_Triceps_Position", "e44": "Bodyweight_Squat", "e45": "Goblet_Squat", "e46": "Split_Squat_with_Dumbbells", "e47": "Dumbbell_Lunges", "e48": "Bodyweight_Walking_Lunge", "e49": "Barbell_Full_Squat", "e51": "Dumbbell_Step_Ups", "e53": "Freehand_Jump_Squat", "e54": "Stiff-Legged_Dumbbell_Deadlift", "e55": "Romanian_Deadlift", "e56": "Good_Morning", "e57": "Platform_Hamstring_Slides", "e58": "Kettlebell_One-Legged_Deadlift", "e59": "One-Arm_Kettlebell_Swings", "e60": "Natural_Glute_Ham_Raise", "e61": "Barbell_Hip_Thrust", "e62": "Barbell_Hip_Thrust", "e63": "Butt_Lift_Bridge", "e64": "Single_Leg_Glute_Bridge", "e65": "Glute_Kickback", "e66": "Monster_Walk", "e67": "Standing_Calf_Raises", "e68": "Standing_Dumbbell_Calf_Raise", "e70": "Plank", "e71": "Side_Bridge", "e72": "Crunches", "e73": "Flat_Bench_Lying_Leg_Raise", "e74": "Russian_Twist", "e75": "Mountain_Climbers", "e76": "Dead_Bug", "e77": "Hanging_Leg_Raise", "e78": "Cross-Body_Crunch"};
 const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4],img:IMGB['e'+i]||''}));
 const imgUrl=(e,k)=>e&&e.img?'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/'+e.img+'/'+(k||0)+'.jpg':'';
@@ -238,7 +286,8 @@ function lastNote(exId){for(let i=S.log.length-1;i>=0;i--){const w=S.log[i];if(w
 /* ====================== ANTRENOR VIRTUAL ====================== */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function available(e){return e.e.every(q=>q==='bw'||S.settings.equip.includes(q))}
-function repScheme(ex,goal){
+function repScheme(ex,goal){return repScheme0(ex,goal)}
+function repScheme0(ex,goal){
   if(ex.t==='s')return {sets:3,rmin:30,rmax:60};
   const adv=S.settings.level!=='beg';
   if(goal==='strength')return ex.c?{sets:adv?5:4,rmin:3,rmax:6}:{sets:3,rmin:6,rmax:10};
@@ -586,14 +635,21 @@ async function lookupBarcode(code,meal){
 }
 
 /* ====================== SESIUNE DE ANTRENAMENT ====================== */
-let tick=null,restEnd=0,restDur=0,audioCtx=null;
+let tick=null,restEnd=0,restDur=0,restTo=-1,audioCtx=null,svT=0;
+const sv=()=>{clearTimeout(svT);svT=setTimeout(save,350)};
+const fnum=v=>String(+(+v).toFixed(2));
+const curSet=it=>it.sets.findIndex(q=>!q.done);
+const undone=i=>{const it=S.active&&S.active.items[i];return !!it&&it.sets.some(q=>!q.done)};
+const restFor=it=>it.rest>0?it.rest:S.settings.rest;
+function stepFor(e){if(S.steps&&S.steps[e.id])return S.steps[e.id];return (e.e.includes('db')||e.e.includes('kb'))&&!e.e.includes('bb')?1:2.5}
+function nextUndone(from){const n=S.active.items.length;for(let j=from+1;j<n;j++)if(undone(j))return j;for(let j=0;j<from;j++)if(undone(j))return j;return -1}
 function newSession(name,rid,items){
   const dl=dlActive();
-  S.active={id:uid(),name:name+(dl?' (deload)':''),rid,dl:dl,start:Date.now(),items:items.map(it=>{
+  S.active={id:uid(),name:name+(dl?' (deload)':''),rid,dl:dl,start:Date.now(),xi:0,items:items.map(it=>{
     const ex=exById(it.ex),sg=suggest(ex,it.rmin,it.rmax);
-    let n=it.sets,kg=sg.kg,note=sg.note;
+    let n=it.sets,kg=(it.kg!=null?it.kg:sg.kg),note=sg.note;
     if(dl){n=Math.max(2,Math.round(it.sets*.6));kg=kg>0?Math.round(kg*.9/2.5)*2.5:0;note='Deload: '+n+' serii, ~90% din greutate, rămâi cu 3–4 repetări în rezervă'}
-    return {ex:it.ex,rmin:it.rmin,rmax:it.rmax,ss:!!it.ss,note,txt:'',lastTxt:lastNote(it.ex),sets:Array.from({length:n},()=>({kg:kg,reps:sg.reps,done:false}))}
+    return {ex:it.ex,rmin:it.rmin,rmax:it.rmax,rest:it.rest||0,plan:it.kg!=null?it.kg:null,sug:dl?null:sg.kg,ss:!!it.ss,note,txt:'',lastTxt:lastNote(it.ex),sets:Array.from({length:n},()=>({kg:kg,reps:sg.reps,done:false}))}
   })};
   save();openSession();
 }
@@ -602,38 +658,88 @@ async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wa
 function unwake(){try{if(wl){wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if($('#sess').classList.contains('show'))wake();onTick();if(swReg)swReg.update().catch(()=>{})}});
 function openSession(){$('#sess').classList.add('show');renderSession();wake();if(!tick)tick=setInterval(onTick,500)}
-function closeSession(){$('#sess').classList.remove('show');$('#rest').classList.remove('show');restEnd=0;clearInterval(tick);tick=null;unwake()}
+function closeSession(){$('#restfs').classList.remove('show');restTo=-1;$('#sess').classList.remove('show');$('#rest').classList.remove('show');restEnd=0;clearInterval(tick);tick=null;unwake()}
 function renderSession(){
-  const A=S.active;if(!A)return;const box=$('#sess'),top=box.querySelector('.ovb');const st=top?top.scrollTop:0;
-  let h=`<div class="ovh"><button class="x" data-a="sess-min" style="font-size:22px">⌄</button><div class="sp"><b>${esc(A.name)}</b><div class="mut" id="sessT">0:00</div></div><button class="btn sm" data-a="finish">Termină</button></div><div class="ovb">`;
-  if(A.dl)h+=`<div class="card" style="border:1px solid var(--y)"><b class="y">Săptămână de deload</b><div class="mut">Mai puține serii și ~90% din greutate. Oprește-te cu 3–4 repetări în rezervă.</div></div>`;
-  A.items.forEach((it,xi)=>{
-    const e=exById(it.ex),ls=lastSets(e.id),sec=e.t==='s',last=xi===A.items.length-1;
-    const linked=it.ss||(xi>0&&A.items[xi-1].ss),im=imgUrl(e);
-    const hasW=it.sets.some(s=>s.w),topKg=Math.max(0,...it.sets.filter(s=>!s.w).map(s=>+s.kg||0));
-    h+=`<div class="card" ${linked?'style="border-left:4px solid var(--y)"':''}><div class="row">${im?`<img class="th" crossorigin="anonymous" loading="lazy" src="${im}" data-a="info" data-v="${e.id}" onerror="this.remove()">`:''}<div class="sp" data-a="info" data-v="${e.id}"><h3>${esc(e.n)}</h3><div class="mut">${e.m} · țintă ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''} ${sec?'sec':'rep'}${it.ss?' · <span class="y">superset ↓</span>':''}</div></div><button class="x" data-a="ex-menu" data-v="${xi}">⋯</button></div>
-     <div style="font-size:12.5px;color:var(--y);margin-top:6px">💡 ${esc(it.note)}</div>${it.lastTxt?`<div class="mut" style="margin-top:3px">📝 ${esc(it.lastTxt)}</div>`:''}
-     <div class="sets"><span class="hd">SET</span><span class="hd">ANTERIOR</span><span class="hd">${sec?'':(e.t==='b'?'+KG':'KG')}</span><span class="hd">${sec?'SEC':'REP'}</span><span class="hd">RPE</span><span></span>`;
-    let ni=0;
-    it.sets.forEach((s,si)=>{
-      let p=null;if(!s.w){p=ls&&ls[Math.min(ni,ls.length-1)];ni++}
-      h+=`<div class="n" style="${s.w?'background:#2a2a10;color:var(--y)':''}">${s.w?'W':ni}</div><span class="prev">${p?(sec?p.reps+' s':(p.kg?p.kg+'×':'')+p.reps):'–'}</span>
-       ${sec?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" value="${s.kg||''}" placeholder="${e.t==='b'?'0':''}" data-i="sk" data-x="${xi}" data-s="${si}" class="${s.done?'dn':''}">`}
-       <input type="number" inputmode="numeric" value="${s.reps||''}" data-i="sr" data-x="${xi}" data-s="${si}">
-       ${s.w?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" placeholder="–" value="${s.rpe||''}" data-i="srp" data-x="${xi}" data-s="${si}">`}
-       <button class="ck ${s.done?'on':''}" data-a="ck" data-x="${xi}" data-s="${si}">✓</button>`});
-    h+=`</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"><button class="btn sec sm" data-a="add-set" data-v="${xi}">+ Serie</button><button class="btn sec sm" data-a="rm-set" data-v="${xi}">− Serie</button>${(e.t==='r'&&topKg>=30&&!hasW)?`<button class="btn sec sm" data-a="warm" data-v="${xi}">Încălzire</button>`:''}${e.e.includes('bb')?`<button class="btn sec sm" data-a="plates" data-v="${xi}">⚖ Discuri</button>`:''}${last?'':`<button class="btn sm ${it.ss?'ylw':'sec'}" data-a="ss" data-v="${xi}">⇄ Superset</button>`}</div>
-     <input data-i="txt" data-x="${xi}" placeholder="Notiță (ex. priză, reglaj, durere)…" value="${esc(it.txt||'')}" style="margin-top:8px;padding:8px;font-size:14px"></div>`});
-  h+=`<button class="btn sec big" data-a="sess-add">+ Adaugă exercițiu</button><button class="btn red big" style="margin-top:10px" data-a="discard">Renunță la antrenament</button></div>`;
-  box.innerHTML=h;const nb=box.querySelector('.ovb');if(nb)nb.scrollTop=st;onTick();
+  const A=S.active;if(!A)return;const box=$('#sess');
+  if(A.xi==null)A.xi=Math.max(0,A.items.findIndex((_,i)=>undone(i)));
+  A.xi=Math.min(Math.max(0,A.xi),Math.max(0,A.items.length-1));
+  const head=`<div class="ovh"><button class="x" data-a="sess-min" style="font-size:22px">⌄</button><div class="sp"><b>${esc(A.name)}</b><div class="mut" id="sessT">0:00</div></div><button class="btn sm" data-a="finish">Termină</button></div>`;
+  if(!A.items.length){box.innerHTML=head+`<div class="fb" style="padding-top:14px"><div class="card mut">Niciun exercițiu încă.</div><button class="btn big" data-a="sess-add">+ Adaugă exercițiu</button><button class="btn red big" style="margin-top:10px" data-a="discard">Renunță la antrenament</button></div>`;onTick();return}
+  let nS=0,vol=0;A.items.forEach(i=>i.sets.forEach(q=>{if(q.done&&!q.w){nS++;vol+=(+q.kg||0)*(+q.reps||0)}}));
+  if(A.fin){box.innerHTML=head+`<div class="fb" style="text-align:center;padding-top:44px"><div style="font-size:58px">🎉</div><h1 style="margin:8px 0 4px">Antrenament terminat</h1><div class="mut">Toate exercițiile sunt făcute.</div>
+    <div class="grid3" style="margin:22px 0"><div class="card" style="margin:0"><b class="g" style="font-size:22px">${nS}</b><div class="mut">serii</div></div><div class="card" style="margin:0"><b class="g" style="font-size:22px">${Math.round(vol).toLocaleString('ro')}</b><div class="mut">volum kg</div></div><div class="card" style="margin:0"><b class="g" style="font-size:22px">${Math.round((Date.now()-A.start)/60000)}</b><div class="mut">minute</div></div></div>
+    <button class="btn big" data-a="fin-save">Salvează antrenamentul</button><button class="btn sec big" style="margin-top:10px" data-a="fin-back">Mai adaug o serie</button></div>`;onTick();return}
+  const xi=A.xi,it=A.items[xi],e=exById(it.ex),sec=e.t==='s',ls=lastSets(e.id),im=imgUrl(e),last=xi===A.items.length-1;
+  const ci=curSet(it),q=ci>=0?it.sets[ci]:null;
+  let before=0;if(ci>=0)it.sets.slice(0,ci).forEach(s=>{if(!s.w)before++});else it.sets.forEach(s=>{if(!s.w)before++});
+  const prev=ls&&ls[Math.min(before,ls.length-1)];
+  const pager=A.items.map((x,i)=>`<i class="${!undone(i)?'done':i===xi?'cur':''}"></i>`).join('');
+  let wn=0;const pills=it.sets.map((s,si)=>{if(!s.w)wn++;const lab=s.w?'ÎNCĂLZIRE':'SERIA '+wn;const val=s.done?(sec?s.reps+' s':(s.kg?fnum(s.kg)+'×':'')+s.reps)+' ✓':(si===ci?'acum':'–');return `<div class="fpill ${s.done?'done':si===ci?'cur':''} ${s.w?'w':''}" ${s.done?`data-a="fre" data-v="${si}"`:''}><small>${lab}</small><b>${val}</b></div>`}).join('');
+  const kgCard=sec?'':`<div class="fst"><div class="lb">${e.t==='b'?'+ KG':'GREUTATE'}</div><input class="fval" id="fkg" type="text" inputmode="decimal" data-i="fkg" value="${q?fnum(q.kg||0):''}" ${q?'':'disabled'}><div class="fpm"><button data-bump="kg-">−</button><button data-bump="kg+">+</button></div><div class="stp">pas <b data-a="fstep">${fnum(stepFor(e))} kg</b></div></div>`;
+  const rpCard=`<div class="fst"><div class="lb">${sec?'SECUNDE':'REPETĂRI'}</div><input class="fval" id="frp" type="text" inputmode="numeric" data-i="frp" value="${q?q.reps:''}" ${q?'':'disabled'}><div class="fpm"><button data-bump="rp-">−</button><button data-bump="rp+">+</button></div><div class="stp">țintă ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''}</div></div>`;
+  const doneSets=it.sets.filter(s=>s.done&&!s.w);
+  const sugBtn=(q&&it.plan!=null&&it.sug>0&&it.sug!==it.plan&&(+q.kg||0)!==it.sug)?` <button data-a="fsug" style="margin-left:8px;background:var(--y);color:#0a0a0a;border:0;border-radius:9px;padding:5px 10px;font-weight:700;font-size:12.5px;white-space:nowrap">Aplică ${fnum(it.sug)} kg</button>`:'';
+  const rtn=A.rid&&S.routines.find(r=>r.id===A.rid),ri=rtn&&rtn.items.find(x=>x.ex===it.ex),ref=q||doneSets[doneSets.length-1];
+  const saveKg=!!(ri&&ref&&!sec&&(+ref.kg||0)!==(ri.kg==null?-1:+ri.kg));
+  const quick=q?`<div class="fquick">${prev?`<button class="fchip" data-a="fq" data-v="same">↺ Data trecută · ${sec?prev.reps+' s':(prev.kg?fnum(prev.kg)+'×':'')+prev.reps}</button>`:''}${doneSets.length?`<button class="fchip" data-a="fq" data-v="last">= Seria anterioară</button>`:''}${sec?'':`<button class="fchip" data-a="fq" data-v="up">＋${fnum(stepFor(e))} kg</button>`}</div>
+   <div class="frpe"><span>RPE</span>${[6,7,8,9,10].map(v=>`<button class="${q.rpe===v?'on':''}" data-a="frpe" data-v="${v}">${v}</button>`).join('')}</div>`:`<div class="card mut" style="margin-top:10px;text-align:center">Toate seriile sunt făcute ✓</div>`;
+  const topKg=Math.max(0,...it.sets.filter(s=>!s.w).map(s=>+s.kg||0)),hasW=it.sets.some(s=>s.w);
+  const more=`<div class="fmore"><button data-a="add-set" data-v="${xi}">＋ Serie</button><button data-a="rm-set" data-v="${xi}">− Serie</button>${(e.t==='r'&&topKg>=30&&!hasW)?`<button data-a="warm" data-v="${xi}">🔥 Încălzire</button>`:''}${e.e.includes('bb')?`<button data-a="plates" data-v="${xi}">⚖ Discuri</button>`:''}${last?'':`<button class="${it.ss?'on':''}" data-a="ss" data-v="${xi}">⇄ Superset</button>`}${saveKg?`<button data-a="fsavekg">💾 Kg în rutină</button>`:''}<button data-a="fnote">📝 Notiță${it.txt?' ●':''}</button><button data-a="frest">⏱ Pauză ${fmtT(restFor(it))}</button></div>`;
+  box.innerHTML=head+`<div class="fb"><div class="fpager">${pager}</div><div class="fcount"><span>Exercițiul ${xi+1} din ${A.items.length}${it.ss?' · <span class="y">superset ↓</span>':''}</span><span>Volum ${Math.round(vol).toLocaleString('ro')} kg</span></div>
+   <div class="fhero"><div class="fimgw">${im?`<div class="fimg" style="background-image:url(${im})" data-a="info" data-v="${e.id}"></div>`:`<div class="fimg" style="background:var(--card2)" data-a="info" data-v="${e.id}"></div>`}<button class="fib" data-a="info" data-v="${e.id}" aria-label="Informații exercițiu">i</button></div>
+    <div class="sp"><h1>${esc(e.n)}</h1><div class="mut">${e.m} · ${it.sets.filter(s=>!s.w).length} serii × ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''} ${sec?'sec':'rep'}</div></div><button class="x" data-a="ex-menu" data-v="${xi}">⋯</button></div>
+   <div class="ftip">💡 ${esc(it.note)}${sugBtn}</div>${it.lastTxt?`<div class="mut" style="margin-top:6px">📝 ${esc(it.lastTxt)}</div>`:''}
+   <div class="fsets">${pills}</div><div class="fsteps ${sec?'one':''}">${kgCard}${rpCard}</div>${quick}${more}</div>
+   <div class="fnav"><button class="far" data-a="fprev" ${xi===0?'disabled':''}>‹</button><button class="flog ${ci<0?'y':''}" id="flog" data-a="flog"></button><button class="far" data-a="fnext" ${last?'disabled':''}>›</button></div>`;
+  logLabel();onTick();
+}
+function logLabel(){const A=S.active,b=$('#flog');if(!A||!b||A.fin)return;const it=A.items[A.xi],ci=curSet(it),e=exById(it.ex);
+  if(ci<0){b.innerHTML=nextUndone(A.xi)>=0?'Exercițiul următor ›<small>toate seriile făcute</small>':'Termină antrenamentul<small>toate seriile făcute</small>';return}
+  const q=it.sets[ci];let n=0;it.sets.slice(0,ci+1).forEach(s=>{if(!s.w)n++});
+  b.innerHTML=(q.w?'Înregistrează încălzirea':'Înregistrează seria '+n)+`<small>${e.t==='s'?(q.reps||0)+' s':(q.kg||e.t==='r'?fnum(q.kg||0)+' kg × ':'')+(q.reps||0)}</small>`}
+function bump(k){const A=S.active,it=A&&A.items[A.xi];if(!it)return;const q=it.sets[curSet(it)];if(!q)return;const e=exById(it.ex),st=e.t==='s'?5:1;
+  if(k==='kg+')q.kg=Math.round(((+q.kg||0)+stepFor(e))*100)/100;
+  if(k==='kg-')q.kg=Math.max(0,Math.round(((+q.kg||0)-stepFor(e))*100)/100);
+  if(k==='rp+')q.reps=Math.min(999,(+q.reps||0)+st);
+  if(k==='rp-')q.reps=Math.max(0,(+q.reps||0)-st);
+  const a=$('#fkg'),b=$('#frp');if(a)a.value=fnum(q.kg||0);if(b)b.value=q.reps||0;logLabel();sv();hap(6)}
+function hap(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+(function(){let t,iv;const stop=()=>{clearTimeout(t);clearInterval(iv)};
+  document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-bump]');if(!b)return;ev.preventDefault();bump(b.dataset.bump);t=setTimeout(()=>{iv=setInterval(()=>bump(b.dataset.bump),110)},420)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,stop,true))})();
+function logSet(){
+  const A=S.active,xi=A.xi,it=A.items[xi],ci=curSet(it);
+  if(ci<0){const n=nextUndone(xi);if(n>=0){A.xi=n;save();renderSession()}else{A.fin=true;save();renderSession()}return}
+  const q=it.sets[ci];q.done=true;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();hap(30);save();
+  const last=A.items.length-1;
+  if(!q.w&&it.ss&&xi<last&&undone(xi+1)){A.xi=xi+1;save();toast('Superset → '+exById(A.items[xi+1].ex).n);renderSession();return}
+  let target=xi;
+  if(xi>0&&A.items[xi-1].ss&&undone(xi-1))target=xi-1;
+  else if(!undone(xi))target=nextUndone(xi);
+  if(target<0){A.fin=true;save();renderSession();return}
+  renderSession();startRest(q.w?45:restFor(it),target);
+}
+function buildRest(){
+  const A=S.active,fs=$('#restfs');if(!A)return;
+  const moving=restTo>=0&&restTo!==A.xi,ti=restTo>=0?restTo:A.xi,n=A.items[ti],ne=exById(n.ex),ci=curSet(n),q=n.sets[ci>=0?ci:0],ls=lastSets(ne.id),sec=ne.t==='s';
+  let before=0;if(ci>=0)n.sets.slice(0,ci).forEach(x=>{if(!x.w)before++});const p=ls&&ls[Math.min(before,ls.length-1)];
+  const im=imgUrl(ne);
+  const card=moving?`<div class="nexte"><small>URMEAZĂ · EXERCIȚIUL ${ti+1} DIN ${A.items.length}</small><div class="r"><div class="fimgw"><div class="im" style="${im?`background-image:url(${im})`:'background:var(--card2)'}"></div><button class="fib sm" data-a="info" data-v="${ne.id}">i</button></div><div><h2>${esc(ne.n)}</h2><div class="d">${ne.m} · ${n.sets.filter(x=>!x.w).length} serii × ${n.rmin}${n.rmax!==n.rmin?'–'+n.rmax:''} ${sec?'sec':'repetări'}</div></div></div>
+     <div class="pl">${sec?'':`<span>Începi cu<b>${q&&(q.kg||ne.t==='r')?fnum(q.kg||0)+' kg':'corp'}</b></span>`}<span>${sec?'Secunde':'Repetări'}<b>${q?q.reps:'-'}</b></span><span>Data trecută<b>${p?(sec?p.reps+' s':(p.kg?fnum(p.kg)+'×':'')+p.reps):'–'}</b></span></div><div class="tp">💡 ${esc(n.note)}</div></div>`
+   :`<div class="nexte"><small>URMEAZĂ</small><div class="r"><div class="sp"><h2>Seria ${before+1} · <span class="g">${sec?(q?q.reps:0)+' s':(q&&q.kg?fnum(q.kg)+' kg × ':'')+(q?q.reps:0)}</span></h2><div class="d">${esc(ne.n)}</div></div></div></div>`;
+  fs.innerHTML=`<div class="ttl">PAUZĂ</div><div class="rring" id="rring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="rfg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"><b id="rrt">0:00</b><span id="rrs"></span></div></div>${card}
+   <div class="rbtn"><button data-a="rest-">−15 s</button><button data-a="rest+">+15 s</button><button class="go" data-a="restx">${moving?'Începe exercițiul':'Sari peste'}</button></div>`;
 }
 function onTick(){
   if(S.active){const el=$('#sessT');if(el)el.textContent=fmtT((Date.now()-S.active.start)/1000)}
-  const r=$('#rest');
-  if(restEnd){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){restEnd=0;r.classList.remove('show');beep();toast('Pauza s-a terminat')}else{r.classList.add('show');$('#restT').textContent=fmtT(left)}}
-  else r.classList.remove('show');
+  const fs=$('#restfs');
+  if(restEnd){const left=(restEnd-Date.now())/1000;if(left<=0){endRest(true);return}
+    const show=$('#sess').classList.contains('show');fs.classList.toggle('show',show);
+    const t=$('#rrt');if(show&&t){t.textContent=fmtT(Math.ceil(left));$('#rrs').textContent='din '+fmtT(restDur);$('#rfg').style.strokeDashoffset=326.7*(1-Math.min(1,left/restDur));$('#rring').classList.toggle('low',left<=10)}}
+  else fs.classList.remove('show');
 }
-function startRest(sec){restEnd=Date.now()+sec*1000;restDur=sec;onTick()}
+function startRest(sec,to){restTo=to==null?-1:to;restDur=sec;restEnd=Date.now()+sec*1000;buildRest();onTick()}
+function endRest(b){restEnd=0;const A=S.active;if(A&&restTo>=0&&restTo<A.items.length){A.xi=restTo;save()}restTo=-1;$('#restfs').classList.remove('show');if(b){beep();toast('Pauza s-a terminat')}if($('#sess').classList.contains('show'))renderSession()}
 function beep(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=t===.5?1100:800;g.gain.value=.2;o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.18)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function finishSession(){
   const A=S.active,sets=[],prs=[],notes={};
@@ -685,7 +791,8 @@ function renderEdit(){
   box.innerHTML=`<div class="ovh"><button class="x" data-a="edit-x">✕</button><b class="sp">Rutină</b><button class="btn sm" data-a="edit-save">Salvează</button></div><div class="ovb">
    <label class="f">Nume</label><input data-i="rname" value="${esc(R.name)}">
    <h2>Exerciții</h2>`+R.items.map((it,i)=>{const e=exById(it.ex);return `<div class="card"><div class="row"><div class="sp"><b>${esc(e.n)}</b><div class="mut">${e.m}</div></div><button class="x" data-a="r-up" data-v="${i}">↑</button><button class="x" data-a="r-dn" data-v="${i}">↓</button><button class="x" data-a="r-ss" data-v="${i}" style="${it.ss?'color:var(--y)':''}">⇄</button><button class="x" data-a="r-del" data-v="${i}">✕</button></div>
-   <div class="grid3" style="margin-top:8px"><div><label class="f">Serii</label><input type="number" inputmode="numeric" value="${it.sets}" data-i="rs" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec min':'Rep min'}</label><input type="number" inputmode="numeric" value="${it.rmin}" data-i="rmin" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec max':'Rep max'}</label><input type="number" inputmode="numeric" value="${it.rmax}" data-i="rmax" data-x="${i}"></div></div></div>`}).join('')+
+   <div class="grid3" style="margin-top:8px;grid-template-columns:repeat(${e.t==='s'?3:4},1fr)"><div><label class="f">Serii</label><input type="number" inputmode="numeric" value="${it.sets}" data-i="rs" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec min':'Rep min'}</label><input type="number" inputmode="numeric" value="${it.rmin}" data-i="rmin" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec max':'Rep max'}</label><input type="number" inputmode="numeric" value="${it.rmax}" data-i="rmax" data-x="${i}"></div>${e.t==='s'?'':`<div><label class="f">Kg</label><input type="text" inputmode="decimal" placeholder="auto" value="${it.kg!=null?fnum(it.kg):''}" data-i="rkg" data-x="${i}"></div>`}</div>
+   <label class="f">Pauză după fiecare serie (secunde)</label><div class="row"><input type="number" inputmode="numeric" value="${it.rest||S.settings.rest}" data-i="rrest" data-x="${i}" style="width:90px"><div style="overflow-x:auto;white-space:nowrap;scrollbar-width:none">${[45,60,90,120,150,180].map(q=>`<span class="chip ${(it.rest||S.settings.rest)===q?'on':''}" data-a="r-rest" data-v="${i}:${q}">${q}</span>`).join('')}</div></div></div>`}).join('')+
    `<button class="btn sec big" data-a="r-add">+ Adaugă exercițiu</button>`+(S.routines.some(x=>x.id===R.id)?`<button class="btn red big" style="margin-top:10px" data-a="r-delete">Șterge rutina</button>`:'')+`</div>`;
   const nb=box.querySelector('.ovb');nb.scrollTop=st;
 }
@@ -714,7 +821,7 @@ function vSettings(){
   <h2>Antrenament</h2><div class="card">
    <label class="f" style="margin-top:0">Obiectiv implicit</label><select data-i="goal"><option value="mass" ${g==='mass'?'selected':''}>Masă musculară</option><option value="strength" ${g==='strength'?'selected':''}>Forță</option><option value="endurance" ${g==='endurance'?'selected':''}>Rezistență</option></select>
    <label class="f">Nivel</label><select data-i="level"><option value="beg" ${S.settings.level==='beg'?'selected':''}>Începător</option><option value="adv" ${S.settings.level!=='beg'?'selected':''}>Avansat</option></select>
-   <label class="f">Pauză implicită între serii (secunde)</label><input type="number" inputmode="numeric" value="${S.settings.rest}" data-i="rest">
+   <label class="f">Pauză implicită (pentru exercițiile fără pauză setată în rutină), secunde</label><input type="number" inputmode="numeric" value="${S.settings.rest}" data-i="rest">
    <label class="f">Greutatea barei olimpice (kg)</label><input type="number" inputmode="decimal" value="${S.settings.bar||20}" data-i="bar">
    <label class="f">Deload</label>${dlActive()?'<button class="btn sec big" data-a="dl-stop">Oprește deload-ul</button>':'<button class="btn sec big" data-a="dl-start">Pornește deload (7 zile)</button>'}
   </div>
@@ -767,14 +874,30 @@ document.addEventListener('click',ev=>{
    case 'start-free':{if(S.active&&!confirm('Ai deja un antrenament în desfășurare. Îl înlocuiești?'))break;S.active={id:uid(),name:'Antrenament liber',rid:null,start:Date.now(),items:[]};save();openSession();picker(addToSession);break}
    case 'sess-min':closeSession();render();break;
    case 'sess-add':picker(addToSession);break;
-   case 'finish':if(confirm('Termini antrenamentul?'))finishSession();break;
+   case 'finish':if(S.active.fin||confirm('Termini antrenamentul?'))finishSession();break;
    case 'discard':if(confirm('Renunți la acest antrenament? Se pierde tot.')){S.active=null;save();closeSession();render()}break;
-   case 'ck':{const it=S.active.items[xi],q=it.sets[si];q.done=!q.done;save();
-     if(q.done){if(it.ss&&xi<S.active.items.length-1)toast('Superset → '+exById(S.active.items[xi+1].ex).n);else startRest(q.w?45:S.settings.rest)}
-     renderSession();break}
+   case 'flog':logSet();break;
+   case 'fprev':{const A=S.active;if(A.xi>0){A.xi--;save();renderSession()}break}
+   case 'fnext':{const A=S.active;if(A.xi<A.items.length-1){A.xi++;save();renderSession()}break}
+   case 'fre':{const A=S.active,it=A.items[A.xi];it.sets[+v].done=false;save();renderSession();break}
+   case 'fq':{const A=S.active,it=A.items[A.xi],ci=curSet(it),q=it.sets[ci],e=exById(it.ex);if(!q)break;
+     if(v==='same'){let b=0;it.sets.slice(0,ci).forEach(s=>{if(!s.w)b++});const ls=lastSets(e.id),p=ls&&ls[Math.min(b,ls.length-1)];if(p){q.kg=p.kg||0;q.reps=p.reps}}
+     if(v==='last'){const d=it.sets.filter(s=>s.done&&!s.w).pop();if(d){q.kg=d.kg;q.reps=d.reps}}
+     if(v==='up')q.kg=Math.round(((+q.kg||0)+stepFor(e))*100)/100;
+     save();renderSession();break}
+   case 'frpe':{const A=S.active,it=A.items[A.xi],q=it.sets[curSet(it)];if(q){+v===q.rpe?delete q.rpe:q.rpe=+v;save();renderSession()}break}
+   case 'fstep':{const A=S.active,e=exById(A.items[A.xi].ex),o=[0.5,1,1.25,2,2.5,5],i=o.indexOf(stepFor(e));S.steps=S.steps||{};S.steps[e.id]=o[(i+1)%o.length];save();renderSession();break}
+   case 'fsug':{const A=S.active,it=A.items[A.xi];it.sets.forEach(q=>{if(!q.done&&!q.w)q.kg=it.sug});save();renderSession();break}
+   case 'fsavekg':{const A=S.active,it=A.items[A.xi],ci=curSet(it),ds=it.sets.filter(x=>x.done&&!x.w),ref=ci>=0?it.sets[ci]:ds[ds.length-1],r=S.routines.find(x=>x.id===A.rid),ri=r&&r.items.find(x=>x.ex===it.ex);if(ri&&ref){ri.kg=+ref.kg||0;it.plan=ri.kg;save();toast('Greutate salvată în rutină: '+fnum(ri.kg)+' kg');renderSession()}break}
+   case 'fnote':sheet(`<div class="row"><h3 class="sp">Notiță</h3><button class="x" data-a="sheetx">✕</button></div><textarea data-i="txt" data-x="${S.active.xi}" rows="4" placeholder="ex. priză, reglaj, durere…" style="margin-top:10px">${esc(S.active.items[S.active.xi].txt||'')}</textarea><button class="btn big" style="margin-top:10px" data-a="sheetx">Gata</button>`);break;
+   case 'frest':{const it=S.active.items[S.active.xi],cur=restFor(it);sheet(`<div class="row"><h3 class="sp">Pauză după fiecare serie</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut" style="margin:4px 0 10px">${esc(exById(it.ex).n)} · se salvează și în rutină.</div><div>${[45,60,75,90,120,150,180,240].map(q=>`<span class="chip ${q===cur?'on':''}" data-a="frest-set" data-v="${q}" style="font-size:15px;padding:10px 14px">${fmtT(q)}</span>`).join('')}</div>`);break}
+   case 'frest-set':{const A=S.active,it=A.items[A.xi];it.rest=+v;const r=A.rid&&S.routines.find(x=>x.id===A.rid),ri=r&&r.items.find(x=>x.ex===it.ex);if(ri)ri.rest=+v;save();sheetClose();renderSession();break}
+   case 'fin-save':finishSession();break;
+   case 'fin-back':{const A=S.active;A.fin=false;save();renderSession();break}
    case 'warm':{const it=S.active.items[+v],top=Math.max(...it.sets.map(q=>+q.kg||0));const w=[[.5,8],[.7,5],[.85,3]].map(p=>({kg:Math.max(S.settings.bar||0,Math.round(top*p[0]/2.5)*2.5),reps:p[1],done:false,w:true}));it.sets=w.concat(it.sets);save();renderSession();break}
    case 'plates':{const it=S.active.items[+v];platesSheet(Math.max(0,...it.sets.map(q=>+q.kg||0)));break}
    case 'ss':{const it=S.active.items[+v];it.ss=!it.ss;save();renderSession();break}
+   case 'r-rest':{const [i,q]=v.split(':').map(Number);R.items[i].rest=q;renderEdit();break}
    case 'r-ss':R.items[+v].ss=!R.items[+v].ss;renderEdit();break;
    case 'dl-start':S.deload={until:Date.now()+7*864e5};save();sheetClose();render();toast('Deload pornit pentru 7 zile');break;
    case 'dl-stop':S.deload=null;save();sheetClose();render();break;
@@ -790,11 +913,11 @@ document.addEventListener('click',ev=>{
    case 'add-set':{const it=S.active.items[+v],l=it.sets[it.sets.length-1]||{kg:0,reps:it.rmin};it.sets.push({kg:l.kg,reps:l.reps,done:false});save();renderSession();break}
    case 'rm-set':{const it=S.active.items[+v];if(it.sets.length>1)it.sets.pop();save();renderSession();break}
    case 'ex-menu':sheet(`<h3>${esc(exById(S.active.items[+v].ex).n)}</h3><div style="margin-top:12px"><button class="btn sec big" data-a="ex-swap" data-v="${v}">Înlocuiește exercițiul</button><button class="btn red big" style="margin-top:8px" data-a="ex-rm" data-v="${v}">Elimină din antrenament</button></div>`);break;
-   case 'ex-rm':S.active.items.splice(+v,1);save();sheetClose();renderSession();break;
-   case 'ex-swap':{const i=+v;picker(id=>{const it=S.active.items[i],e=exById(id),sg=suggest(e,it.rmin,it.rmax);S.active.items[i]={ex:id,rmin:it.rmin,rmax:it.rmax,ss:it.ss,txt:'',lastTxt:lastNote(id),note:sg.note,sets:it.sets.map(()=>({kg:sg.kg,reps:sg.reps,done:false}))};save();renderSession()});break}
-   case 'rest+':restEnd+=15000;onTick();break;
-   case 'rest-':restEnd-=15000;onTick();break;
-   case 'restx':restEnd=0;onTick();break;
+   case 'ex-rm':S.active.items.splice(+v,1);if(S.active.xi>=S.active.items.length)S.active.xi=Math.max(0,S.active.items.length-1);save();sheetClose();renderSession();break;
+   case 'ex-swap':{const i=+v;picker(id=>{const it=S.active.items[i],e=exById(id),sg=suggest(e,it.rmin,it.rmax);S.active.items[i]={ex:id,rmin:it.rmin,rmax:it.rmax,rest:it.rest||0,ss:it.ss,txt:'',lastTxt:lastNote(id),note:sg.note,sets:it.sets.map(()=>({kg:sg.kg,reps:sg.reps,done:false}))};save();renderSession()});break}
+   case 'rest+':restEnd+=15000;restDur+=15;onTick();break;
+   case 'rest-':restEnd-=15000;restDur=Math.max(15,restDur-15);onTick();break;
+   case 'restx':endRest(false);break;
    // rutine
    case 'new-r':openEdit({id:uid(),name:'Rutină nouă',items:[]});break;
    case 'edit-r':openEdit(S.routines.find(x=>x.id===v));break;
@@ -888,14 +1011,19 @@ document.addEventListener('click',ev=>{
 });
 function addToSession(id){
   if(!S.active)return;const e=exById(id),sc=repScheme(e,S.settings.goal),sg=suggest(e,sc.rmin,sc.rmax);
-  S.active.items.push({ex:id,rmin:sc.rmin,rmax:sc.rmax,ss:false,txt:'',lastTxt:lastNote(id),note:sg.note,sets:Array.from({length:sc.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))});save();renderSession();
+  S.active.items.push({ex:id,rmin:sc.rmin,rmax:sc.rmax,rest:sc.rest||0,ss:false,txt:'',lastTxt:lastNote(id),note:sg.note,sets:Array.from({length:sc.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))});save();renderSession();
 }
 function recentFoods(){const seen={},out=[];Object.keys(S.food).sort().reverse().forEach(d=>S.food[d].forEach(f=>{if(!seen[f.n]&&out.length<10){seen[f.n]=1;out.push(f)}}));return out}
 function addFood(f){(S.food[sub.food]=S.food[sub.food]||[]).push({id:uid(),n:f.n,k:f.k,p:f.p,c:f.c,f:f.f});save();render()}
+function infoBlock(e){const m=/^e(\d+)$/.exec(e.id),d=m&&INFO[m[1]];
+  if(!d)return `<div class="mut" style="margin:12px 0">Exercițiu propriu — nu are descriere. Adaugă notițe în timpul antrenamentului.</div>`;
+  return `<h4 style="margin:14px 0 8px;font-size:12px;letter-spacing:1px;color:var(--mut)">CUM SE EXECUTĂ</h4><ol style="margin:0;padding-left:20px;line-height:1.5">${d.s.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>
+   <h4 style="margin:14px 0 8px;font-size:12px;letter-spacing:1px;color:var(--mut)">GREȘELI FRECVENTE</h4><ul style="margin:0;padding-left:20px;line-height:1.5;color:#f3b4b4">${d.x.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul>`}
 function exInfo(id){
   const e=exById(id),ls=lastSets(id),b=bestE1(id),i0=imgUrl(e,0),i1=imgUrl(e,1);
   sheet(`<div class="row"><h3 class="sp">${esc(e.n)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')} · ${e.c?'compus':'izolare'}</div>
   ${i0?`<div style="display:flex;gap:6px;margin:10px 0"><img crossorigin="anonymous" src="${i0}" style="width:50%;border-radius:10px" onerror="this.remove()"><img crossorigin="anonymous" src="${i1}" style="width:50%;border-radius:10px" onerror="this.remove()"></div>`:''}
+  ${infoBlock(e)}
   ${ls?`<div class="card" style="margin-top:12px"><div class="mut">Ultima dată</div>${ls.map(q=>e.t==='s'?q.reps+' s':(q.kg?q.kg+' kg × ':'')+q.reps).join(' · ')}</div>`:'<div class="mut" style="margin:12px 0">Încă nefăcut.</div>'}
   ${b?`<div class="card"><div class="mut">1RM estimat</div><b class="g">${round1(b)} kg</b></div>`:''}
   ${isOwn(e)?`<button class="btn red big" data-a="nx-del" data-v="${e.id}">Șterge exercițiul propriu</button>`:''}
@@ -916,6 +1044,9 @@ document.addEventListener('input',ev=>{
   else if(i==='wd'){if(t.value)W.date=t.value}
   else if(i==='wk'||i==='wr'||i==='wp'){const q=W.sets[+t.dataset.x],v=parseFloat(t.value);if(i==='wk')q.kg=isNaN(v)?0:v;else if(i==='wr')q.reps=isNaN(v)?0:v;else{if(isNaN(v))delete q.rpe;else q.rpe=v}}
   else if(i==='rname')R.name=t.value;
+  else if(i==='rkg'){const it=R.items[+t.dataset.x],v=parseFloat(String(t.value).replace(',','.'));if(isNaN(v))delete it.kg;else it.kg=v}
+  else if(i==='rrest'){R.items[+t.dataset.x].rest=Math.max(0,parseInt(t.value)||0)}
+  else if(i==='fkg'||i==='frp'){const A=S.active,it=A.items[A.xi],q=it.sets[curSet(it)];if(q){const v=parseFloat(String(t.value).replace(',','.'));if(i==='fkg')q.kg=isNaN(v)?0:v;else q.reps=isNaN(v)?0:v;sv();logLabel()}}
   else if(i==='rs'||i==='rmin'||i==='rmax'){const it=R.items[+t.dataset.x],v=parseInt(t.value)||0;({rs:()=>it.sets=Math.max(1,v),rmin:()=>it.rmin=v,rmax:()=>it.rmax=v})[i]()}
   else if(i==='exq'){exFilter=t.value;const m=$('#main'),p=t.selectionStart;render();const n=$('#exq');n.focus();n.setSelectionRange(p,p)}
   else if(i==='pq'){pickState.q=t.value;renderPicker(true)}
@@ -1099,6 +1230,10 @@ if('serviceWorker' in navigator){
 }
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
+(function(){let sx=0,sy=0;const b=document.getElementById('sess');
+  b.addEventListener('touchstart',ev=>{sx=ev.touches[0].clientX;sy=ev.touches[0].clientY},{passive:true});
+  b.addEventListener('touchend',ev=>{if(!S.active||S.active.fin||!S.active.items.length||(document.activeElement&&document.activeElement.tagName==='INPUT'))return;const dx=ev.changedTouches[0].clientX-sx,dy=ev.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>80&&Math.abs(dy)<45){const A=S.active;if(dx<0&&A.xi<A.items.length-1){A.xi++;save();renderSession()}else if(dx>0&&A.xi>0){A.xi--;save();renderSession()}}},{passive:true})})();
 /* ====================== NAVIGARE: butonul / gestul „înapoi” ====================== */
 const NAV={layer:false,ign:0,t:0};
 const LAYERS=['#sheetbg','#scan','#edit','#sess'];
