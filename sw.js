@@ -13,6 +13,10 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.open(IMG).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>h))));
     return;
   }
+  if(u.origin===location.origin&&u.pathname.includes('/ocr/')){
+    e.respondWith(caches.open(V).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));
+    return;
+  }
   if(u.origin===location.origin){
     e.respondWith(fetch(r,{cache:'no-cache'}).then(x=>{if(x.ok){const cp=x.clone();caches.open(V).then(c=>c.put(r,cp))}return x}).catch(()=>caches.match(r).then(h=>h||caches.match('index.html'))));
   }
