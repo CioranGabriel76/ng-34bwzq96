@@ -1,0 +1,28 @@
+Copyright (c) 2026 Gabriel Cioran. Toate drepturile rezervate.
+Copyright (c) 2026 Gabriel Cioran. All rights reserved.
+
+RO
+Codul sursă, designul și conținutul aplicației NexusGym sunt proprietatea
+autorului. Codul este publicat doar pentru a putea rula aplicația. Fără
+acordul scris al autorului nu ai voie să copiezi, modifici, redistribui,
+republici sau folosești comercial aplicația ori părți din ea.
+Aplicația este oferită „ca atare", fără garanții de niciun fel. Informațiile
+despre antrenament și nutriție au rol orientativ și nu înlocuiesc sfatul unui
+medic sau al unui specialist.
+
+EN
+The source code, design and content of the NexusGym application are the
+property of the author. The code is published only so that the application
+can run. Without the author's written permission you may not copy, modify,
+redistribute, republish or use the application, or parts of it,
+commercially. The application is provided "as is", without warranty of any
+kind. Training and nutrition information is indicative only and does not
+replace the advice of a physician or other professional.
+
+Componente terțe / Third-party components (licențele lor se aplică separat /
+their own licenses apply separately):
+- ZXing-js (zxing.min.js) - Apache License 2.0
+- Tesseract.js și modelele de limbă (folderul ocr/) - Apache License 2.0
+- free-exercise-db (imaginile exercițiilor) - domeniu public / public domain
+- Open Food Facts (date despre alimente) - Open Database License (ODbL)
+- radio-browser.info (lista de posturi radio)
