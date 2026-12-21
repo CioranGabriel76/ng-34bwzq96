@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NexusGym">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>NexusGym</title>
 <style>
 :root{--bg:#0a0a0a;--card:#161616;--card2:#202020;--line:#2a2a2a;--tx:#f2f2f2;--mut:#8d8d8d;--g:#a3e635;--y:#facc15;--r:#f87171;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
@@ -52,7 +54,7 @@ label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12.5px}
 .bar>i{display:block;height:100%;background:var(--g);border-radius:5px}
 .ex{padding:11px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border:0}
-.sets{display:grid;grid-template-columns:28px 1fr 70px 70px 40px;gap:6px;align-items:center;margin-top:6px}
+.sets{display:grid;grid-template-columns:26px 1fr 60px 60px 46px 38px;gap:6px;align-items:center;margin-top:6px}
 .sets .hd{font-size:11px;color:var(--mut);text-align:center}
 .sets input{padding:8px 4px;text-align:center;font-size:16px}
 .sets .n{width:26px;height:26px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px}
@@ -75,6 +77,7 @@ label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12.5px}
 svg.ch{width:100%;height:auto;display:block}
 .emp{color:var(--mut);text-align:center;padding:24px 10px}
 .x{background:none;border:0;color:var(--mut);font-size:20px;padding:4px 8px}
+.th{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#222;flex:none}
 </style>
 </head>
 <body>
@@ -118,11 +121,14 @@ const RAW=[
 ['Plank','Abdomen','bw',0,'s'],['Plank lateral','Abdomen','bw',0,'s'],['Crunch','Abdomen','bw',0,'b'],['Ridicări de picioare','Abdomen','bw',0,'b'],
 ['Russian twist','Abdomen','bw',0,'b'],['Mountain climbers','Abdomen','bw',0,'s'],['Dead bug','Abdomen','bw',0,'b'],['Ridicări de picioare la bară','Abdomen','bar',0,'b'],['Bicycle crunch','Abdomen','bw',0,'b']
 ];
-const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4]}));
+const VER='2.0';
+const IMGB={"e0": "Pushups", "e1": "Push-Ups_With_Feet_Elevated", "e2": "Push-Up_Wide", "e3": "Dumbbell_Bench_Press", "e4": "Incline_Dumbbell_Press", "e5": "Dumbbell_Flyes", "e6": "Bent-Arm_Dumbbell_Pullover", "e7": "Barbell_Bench_Press_-_Medium_Grip", "e8": "Pushups", "e9": "Dumbbell_Floor_Press", "e10": "Pullups", "e11": "Chin-Up", "e12": "One-Arm_Dumbbell_Row", "e13": "Bent_Over_Two-Dumbbell_Row", "e14": "Bent_Over_Barbell_Row", "e16": "Superman", "e17": "Inverted_Row", "e18": "Band_Pull_Apart", "e19": "Barbell_Deadlift", "e20": "Dumbbell_Shrug", "e22": "Dumbbell_Shoulder_Press", "e23": "Barbell_Shoulder_Press", "e24": "Side_Lateral_Raise", "e25": "Front_Dumbbell_Raise", "e26": "Seated_Bent-Over_Rear_Delt_Raise", "e28": "Face_Pull", "e29": "Alternating_Kettlebell_Press", "e30": "Lateral_Raise_-_With_Bands", "e31": "Dumbbell_Bicep_Curl", "e32": "Hammer_Curls", "e33": "Concentration_Curls", "e34": "Barbell_Curl", "e36": "Incline_Dumbbell_Curl", "e37": "Standing_Dumbbell_Triceps_Extension", "e38": "Tricep_Dumbbell_Kickback", "e39": "Bench_Dips", "e40": "Lying_Dumbbell_Tricep_Extension", "e42": "Close-Grip_Barbell_Bench_Press", "e43": "Push-Ups_-_Close_Triceps_Position", "e44": "Bodyweight_Squat", "e45": "Goblet_Squat", "e46": "Split_Squat_with_Dumbbells", "e47": "Dumbbell_Lunges", "e48": "Bodyweight_Walking_Lunge", "e49": "Barbell_Full_Squat", "e51": "Dumbbell_Step_Ups", "e53": "Freehand_Jump_Squat", "e54": "Stiff-Legged_Dumbbell_Deadlift", "e55": "Romanian_Deadlift", "e56": "Good_Morning", "e57": "Platform_Hamstring_Slides", "e58": "Kettlebell_One-Legged_Deadlift", "e59": "One-Arm_Kettlebell_Swings", "e60": "Natural_Glute_Ham_Raise", "e61": "Barbell_Hip_Thrust", "e62": "Barbell_Hip_Thrust", "e63": "Butt_Lift_Bridge", "e64": "Single_Leg_Glute_Bridge", "e65": "Glute_Kickback", "e66": "Monster_Walk", "e67": "Standing_Calf_Raises", "e68": "Standing_Dumbbell_Calf_Raise", "e70": "Plank", "e71": "Side_Bridge", "e72": "Crunches", "e73": "Flat_Bench_Lying_Leg_Raise", "e74": "Russian_Twist", "e75": "Mountain_Climbers", "e76": "Dead_Bug", "e77": "Hanging_Leg_Raise", "e78": "Cross-Body_Crunch"};
+const BASE=RAW.map((r,i)=>({id:'e'+i,n:r[0],m:r[1],e:r[2].split('+'),c:r[3],t:r[4],img:IMGB['e'+i]||''}));
+const imgUrl=(e,k)=>e&&e.img?'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/'+e.img+'/'+(k||0)+'.jpg':'';
 
 /* ====================== STARE ====================== */
 const KEY='nexusgym.v1';
-const DEF={settings:{equip:['bw','db','bench','bar','band'],goal:'mass',rest:90,setup:false,days:5},routines:[],schedule:{},log:[],measures:[],food:{},water:{},profile:{sex:'m',age:30,h:175,act:1.55,goal:0},custom:[],active:null};
+const DEF={settings:{equip:['bw','db','bench','bar','band'],goal:'mass',rest:90,setup:false,days:5,bar:20},routines:[],schedule:{},log:[],measures:[],food:{},water:{},profile:{sex:'m',age:30,h:175,act:1.55,goal:0},custom:[],active:null,deload:null};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);S.settings=Object.assign({},DEF.settings,S.settings);S.profile=Object.assign({},DEF.profile,S.profile);
@@ -145,7 +151,7 @@ function toast(t){let e=document.createElement('div');e.textContent=t;e.style.cs
 
 /* ====================== LOGICĂ: PROGRES, SUGESTII, OBOSEALĂ ====================== */
 function lastSets(exId,before){
-  for(let i=S.log.length-1;i>=0;i--){const w=S.log[i];if(before&&w.id===before)continue;const s=w.sets.filter(x=>x.ex===exId);if(s.length)return s}
+  for(let i=S.log.length-1;i>=0;i--){const w=S.log[i];if(before&&w.id===before)continue;if(w.dl)continue;const s=w.sets.filter(x=>x.ex===exId);if(s.length)return s}
   return null;
 }
 function suggest(ex,rmin,rmax){
@@ -155,6 +161,8 @@ function suggest(ex,rmin,rmax){
   const kg=top.kg,reps=top.reps;
   if(ex.t==='s')return {kg:0,reps:Math.min(rmax*2,reps+5),note:'Data trecută '+reps+' s → încearcă +5 s'};
   const allHit=ls.every(s=>s.reps>=rmax);
+  const rp=Math.max(0,...ls.map(s=>s.rpe||0));
+  if(allHit&&rp>=10&&kg>0&&ex.t==='r')return {kg:kg,reps:reps,note:'RPE 10 data trecută — mai consolidează '+kg+' kg'};
   if(allHit){
     if(kg>0&&ex.t==='r'){const nk=kg+2.5;return {kg:nk,reps:rmin,note:'Ai atins '+rmax+' rep. la toate seriile → crește la '+nk+' kg'}}
     return {kg:kg,reps:reps+1,note:'Data trecută '+reps+' → încearcă '+(reps+1)}
@@ -180,6 +188,51 @@ function weekCount(){
   const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-dow(d));const from=d.getTime();
   return S.log.filter(w=>w.ts>=from).length;
 }
+function dlActive(){return !!(S.deload&&S.deload.until>Date.now())}
+function stagnation(){
+  if(dlActive())return null;
+  if(S.snooze&&S.snooze>Date.now())return null;
+  if(S.deload&&Date.now()-S.deload.until<28*864e5)return null;
+  const D=864e5,now=Date.now();
+  for(let n=0;n<4;n++){const a=now-(n+1)*7*D,b=now-n*7*D;if(S.log.filter(w=>w.ts>=a&&w.ts<b&&!w.dl).length<3)return null}
+  const from=now-42*D,cnt={};
+  S.log.forEach(w=>{if(w.ts<from||w.dl)return;[...new Set(w.sets.map(x=>x.ex))].forEach(x=>{cnt[x]=(cnt[x]||0)+1})});
+  const ml=Object.keys(cnt).filter(x=>cnt[x]>=4&&exById(x).c&&exById(x).t==='r');
+  if(ml.length<2)return null;
+  let stuck=0;
+  ml.forEach(x=>{const pts=[];S.log.forEach(w=>{if(w.dl)return;const ss=w.sets.filter(y=>y.ex===x);if(ss.length)pts.push(Math.max(...ss.map(y=>e1rm(y.kg,y.reps))))});
+    if(pts.length>=4){const last=pts.slice(-3),prev=Math.max(...pts.slice(0,-3));if(Math.max(...last)<=prev*1.005)stuck++}});
+  return stuck>=Math.ceil(ml.length/2)?{stuck,total:ml.length}:null;
+}
+function dlCard(){
+  if(dlActive())return `<div class="card" style="border:1px solid var(--y)"><div class="row"><div class="sp"><h3 class="y">Deload activ</h3><div class="mut">până pe ${fmtD(dstr(new Date(S.deload.until)))} · serii reduse, ~90% greutate</div></div><button class="btn sec sm" data-a="dl-stop">Oprește</button></div></div>`;
+  const st=stagnation();
+  if(st)return `<div class="card" style="border:1px solid var(--y)"><h3 class="y">Propun o săptămână de deload</h3><div class="mut" style="margin:4px 0 10px">${st.stuck} din ${st.total} exerciții principale nu au progresat la ultimele 3 antrenamente, după 4 săptămâni constante. Deload: −40% serii, ~90% din greutate.</div><div class="row" style="gap:8px"><button class="btn ylw sp" data-a="dl-start">Pornește deload (7 zile)</button><button class="btn sec" data-a="dl-no">Nu acum</button></div></div>`;
+  return '';
+}
+function vReport(){
+  const now=Date.now(),D=864e5;
+  const inR=(w,a,b)=>w.ts>=now-b*D&&w.ts<now-a*D&&!w.dl;
+  const A=S.log.filter(w=>inR(w,0,7)),B=S.log.filter(w=>inR(w,7,14));
+  const stat=L=>({n:L.length,t:L.reduce((a,w)=>a+w.dur,0)/60,v:L.reduce((a,w)=>a+w.sets.reduce((x,q)=>x+q.kg*q.reps,0),0),s:L.reduce((a,w)=>a+w.sets.length,0)});
+  const a=stat(A),b=stat(B);
+  const dl=(x,y)=>{const d=x-y;return `<span class="${d>0?'g':d<0?'y':'mut'}">${d>0?'▲ ':d<0?'▼ ':'= '}${Math.abs(Math.round(d)).toLocaleString('ro-RO')}</span>`};
+  if(!A.length&&!B.length)return '<div class="emp">Niciun antrenament în ultimele 14 zile.</div>';
+  const sa={},sb={};MUSCLES.forEach(m=>{sa[m]=0;sb[m]=0});
+  A.forEach(w=>w.sets.forEach(q=>sa[exById(q.ex).m]++));B.forEach(w=>w.sets.forEach(q=>sb[exById(q.ex).m]++));
+  const start=now-7*D,best={},prs=[];
+  S.log.forEach(w=>{if(w.dl)return;w.sets.forEach(q=>{const e=exById(q.ex);if(e.t!=='r')return;const v=e1rm(q.kg,q.reps);const o=best[q.ex]=best[q.ex]||{pre:0,now:0};if(w.ts<start)o.pre=Math.max(o.pre,v);else o.now=Math.max(o.now,v)})});
+  Object.keys(best).forEach(k=>{const o=best[k];if(o.now>o.pre&&o.pre>0)prs.push({n:exById(k).n,f:o.pre,t:o.now})});
+  const miss=MUSCLES.filter(m=>sa[m]<6);
+  let h=`<div class="mut" style="margin-bottom:8px">Ultimele 7 zile față de cele 7 dinainte</div>
+   <div class="grid3"><div class="card stat"><b>${a.n}</b><span class="mut">antrenamente</span><div>${dl(a.n,b.n)}</div></div><div class="card stat"><b>${Math.round(a.t)}</b><span class="mut">minute</span><div>${dl(a.t,b.t)}</div></div><div class="card stat"><b>${a.s}</b><span class="mut">serii</span><div>${dl(a.s,b.s)}</div></div></div>
+   <div class="card row"><span class="sp">Volum total</span><b>${Math.round(a.v).toLocaleString('ro-RO')} kg</b>${dl(a.v,b.v)}</div>
+   <h2>Serii pe mușchi</h2><div class="card">`+MUSCLES.map(m=>`<div class="row" style="margin:7px 0"><span style="width:92px;font-size:13px">${m}</span><div class="bar sp"><i style="width:${Math.min(100,sa[m]/16*100)}%;background:var(--y)"></i></div><span style="width:26px;text-align:right">${sa[m]}</span><span style="width:50px;text-align:right;font-size:12px">${dl(sa[m],sb[m])}</span></div>`).join('')+`</div>`;
+  h+=`<h2>Recorduri noi (1RM estimat)</h2>`+(prs.length?`<div class="card">`+prs.map(p=>`<div class="row" style="margin:6px 0"><span class="sp">${esc(p.n)}</span><span class="mut">${round1(p.f)} →</span><b class="g">${round1(p.t)} kg</b></div>`).join('')+`</div>`:'<div class="card mut">Niciun record nou în ultimele 7 zile.</div>');
+  if(miss.length)h+=`<div class="card mut">Sub 6 serii în ultimele 7 zile: ${miss.join(', ')}.</div>`;
+  return h;
+}
+function lastNote(exId){for(let i=S.log.length-1;i>=0;i--){const w=S.log[i];if(w.notes&&w.notes[exId])return w.notes[exId]}return ''}
 
 /* ====================== ANTRENOR VIRTUAL ====================== */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -263,6 +316,7 @@ function vHome(){
   h+=`</div>`;
   h+=`<div class="grid3" style="margin-bottom:10px"><div class="card stat"><b class="g">${weekCount()}</b><span class="mut">săpt. aceasta</span></div><div class="card stat"><b class="y">${S.log.length}</b><span class="mut">total</span></div><div class="card stat"><b>${streak()}</b><span class="mut">zile la rând*</span></div></div>`;
   h+=`<div class="row" style="gap:8px"><button class="btn sec sp" data-a="trainer">✦ Antrenor virtual</button><button class="btn sec sp" data-a="start-free">+ Liber</button></div>`;
+  h+=dlCard();
   h+=`<h2>Recuperare musculară</h2><div class="card">`+MUSCLES.map(m=>{const v=fat[m],c=v>75?'#a3e635':v>45?'#facc15':'#f87171';return `<div class="row" style="margin:7px 0"><span style="width:92px;font-size:13px">${m}</span><div class="bar sp"><i style="width:${v}%;background:${c}"></i></div><span class="mut" style="width:38px;text-align:right">${v}%</span></div>`}).join('')+`<div class="mut" style="margin-top:8px">Estimare după seriile din ultimele 5 zile. *zile consecutive cu antrenament</div></div>`;
   const ws=weekSets();
   h+=`<h2>Serii pe mușchi — ultimele 7 zile</h2><div class="card">`+MUSCLES.map(m=>`<div class="row" style="margin:6px 0"><span style="width:92px;font-size:13px">${m}</span><div class="bar sp"><i style="width:${Math.min(100,ws[m]/16*100)}%;background:var(--y)"></i></div><span class="mut" style="width:38px;text-align:right">${ws[m]}</span></div>`).join('')+`<div class="mut" style="margin-top:6px">Țintă obișnuită pentru masă: 10–16 serii / mușchi / săptămână.</div></div>`;
@@ -300,14 +354,16 @@ function vLib(){
   h+=list.map(e=>exRow(e,'info')).join('')||'<div class="emp">Niciun rezultat</div>';
   return h+'</div>';
 }
+function isOwn(e){return e.id[0]==='c'&&e.id[1]!=='g'}
 function exRow(e,act){
-  const b=bestE1(e.id);
-  return `<div class="ex row" data-a="${act}" data-v="${e.id}"><div class="sp"><div>${esc(e.n)}${e.id[0]==='c'?' <span class="tag">propriu</span>':''}</div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')}</div></div>${b?`<span class="tag g">${round1(b)} e1RM</span>`:''}</div>`;
+  const b=bestE1(e.id),im=imgUrl(e);
+  return `<div class="ex row" data-a="${act}" data-v="${e.id}">${im?`<img class="th" crossorigin="anonymous" loading="lazy" src="${im}" onerror="this.remove()">`:''}<div class="sp"><div>${esc(e.n)}${isOwn(e)?' <span class="tag">propriu</span>':''}</div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')}</div></div>${b?`<span class="tag g">${round1(b)} e1RM</span>`:''}</div>`;
 }
 
 /* ====================== ECRAN: PROGRES ====================== */
 function vProg(){
-  let h=`<h1>Progres</h1><div class="seg"><button class="${sub.prog==='ex'?'on':''}" data-a="psub" data-v="ex">Exerciții</button><button class="${sub.prog==='hist'?'on':''}" data-a="psub" data-v="hist">Istoric</button><button class="${sub.prog==='body'?'on':''}" data-a="psub" data-v="body">Corp</button></div>`;
+  let h=`<h1>Progres</h1><div class="seg"><button class="${sub.prog==='ex'?'on':''}" data-a="psub" data-v="ex">Exerciții</button><button class="${sub.prog==='rep'?'on':''}" data-a="psub" data-v="rep">Raport</button><button class="${sub.prog==='hist'?'on':''}" data-a="psub" data-v="hist">Istoric</button><button class="${sub.prog==='body'?'on':''}" data-a="psub" data-v="body">Corp</button></div>`;
+  if(sub.prog==='rep')return h+vReport();
   if(sub.prog==='ex'){
     const used=[...new Set(S.log.flatMap(w=>w.sets.map(s=>s.ex)))];
     if(!used.length)return h+'<div class="emp">Termină un antrenament ca să vezi graficele.</div>';
@@ -363,28 +419,42 @@ function vFood(){
 /* ====================== SESIUNE DE ANTRENAMENT ====================== */
 let tick=null,restEnd=0,restDur=0,audioCtx=null;
 function newSession(name,rid,items){
-  S.active={id:uid(),name,rid,start:Date.now(),items:items.map(it=>{
+  const dl=dlActive();
+  S.active={id:uid(),name:name+(dl?' (deload)':''),rid,dl:dl,start:Date.now(),items:items.map(it=>{
     const ex=exById(it.ex),sg=suggest(ex,it.rmin,it.rmax);
-    return {ex:it.ex,rmin:it.rmin,rmax:it.rmax,note:sg.note,sets:Array.from({length:it.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))}
+    let n=it.sets,kg=sg.kg,note=sg.note;
+    if(dl){n=Math.max(2,Math.round(it.sets*.6));kg=kg>0?Math.round(kg*.9/2.5)*2.5:0;note='Deload: '+n+' serii, ~90% din greutate, rămâi cu 3–4 repetări în rezervă'}
+    return {ex:it.ex,rmin:it.rmin,rmax:it.rmax,ss:!!it.ss,note,txt:'',lastTxt:lastNote(it.ex),sets:Array.from({length:n},()=>({kg:kg,reps:sg.reps,done:false}))}
   })};
   save();openSession();
 }
-function openSession(){$('#sess').classList.add('show');renderSession();if(!tick)tick=setInterval(onTick,500)}
-function closeSession(){$('#sess').classList.remove('show');$('#rest').classList.remove('show');restEnd=0;clearInterval(tick);tick=null}
+let wl=null,swReg=null;
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function unwake(){try{if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if($('#sess').classList.contains('show'))wake();onTick();if(swReg)swReg.update().catch(()=>{})}});
+function openSession(){$('#sess').classList.add('show');renderSession();wake();if(!tick)tick=setInterval(onTick,500)}
+function closeSession(){$('#sess').classList.remove('show');$('#rest').classList.remove('show');restEnd=0;clearInterval(tick);tick=null;unwake()}
 function renderSession(){
   const A=S.active;if(!A)return;const box=$('#sess'),top=box.querySelector('.ovb');const st=top?top.scrollTop:0;
   let h=`<div class="ovh"><button class="x" data-a="sess-min" style="font-size:22px">⌄</button><div class="sp"><b>${esc(A.name)}</b><div class="mut" id="sessT">0:00</div></div><button class="btn sm" data-a="finish">Termină</button></div><div class="ovb">`;
+  if(A.dl)h+=`<div class="card" style="border:1px solid var(--y)"><b class="y">Săptămână de deload</b><div class="mut">Mai puține serii și ~90% din greutate. Oprește-te cu 3–4 repetări în rezervă.</div></div>`;
   A.items.forEach((it,xi)=>{
-    const e=exById(it.ex),ls=lastSets(e.id),sec=e.t==='s';
-    h+=`<div class="card"><div class="row"><div class="sp"><h3>${esc(e.n)}</h3><div class="mut">${e.m} · țintă ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''} ${sec?'sec':'rep'}</div></div><button class="x" data-a="ex-menu" data-v="${xi}">⋯</button></div>
-     <div style="font-size:12.5px;color:var(--y);margin-top:6px">💡 ${esc(it.note)}</div>
-     <div class="sets"><span class="hd">SET</span><span class="hd">ANTERIOR</span><span class="hd">${sec?'':(e.t==='b'?'+KG':'KG')}</span><span class="hd">${sec?'SEC':'REP'}</span><span></span>`;
-    it.sets.forEach((s,si)=>{const p=ls&&ls[Math.min(si,ls.length-1)];
-      h+=`<div class="n">${si+1}</div><span class="prev">${p?(sec?p.reps+' s':(p.kg?p.kg+'×':'')+p.reps):'–'}</span>
+    const e=exById(it.ex),ls=lastSets(e.id),sec=e.t==='s',last=xi===A.items.length-1;
+    const linked=it.ss||(xi>0&&A.items[xi-1].ss),im=imgUrl(e);
+    const hasW=it.sets.some(s=>s.w),topKg=Math.max(0,...it.sets.filter(s=>!s.w).map(s=>+s.kg||0));
+    h+=`<div class="card" ${linked?'style="border-left:4px solid var(--y)"':''}><div class="row">${im?`<img class="th" crossorigin="anonymous" loading="lazy" src="${im}" data-a="info" data-v="${e.id}" onerror="this.remove()">`:''}<div class="sp" data-a="info" data-v="${e.id}"><h3>${esc(e.n)}</h3><div class="mut">${e.m} · țintă ${it.rmin}${it.rmax!==it.rmin?'–'+it.rmax:''} ${sec?'sec':'rep'}${it.ss?' · <span class="y">superset ↓</span>':''}</div></div><button class="x" data-a="ex-menu" data-v="${xi}">⋯</button></div>
+     <div style="font-size:12.5px;color:var(--y);margin-top:6px">💡 ${esc(it.note)}</div>${it.lastTxt?`<div class="mut" style="margin-top:3px">📝 ${esc(it.lastTxt)}</div>`:''}
+     <div class="sets"><span class="hd">SET</span><span class="hd">ANTERIOR</span><span class="hd">${sec?'':(e.t==='b'?'+KG':'KG')}</span><span class="hd">${sec?'SEC':'REP'}</span><span class="hd">RPE</span><span></span>`;
+    let ni=0;
+    it.sets.forEach((s,si)=>{
+      let p=null;if(!s.w){p=ls&&ls[Math.min(ni,ls.length-1)];ni++}
+      h+=`<div class="n" style="${s.w?'background:#2a2a10;color:var(--y)':''}">${s.w?'W':ni}</div><span class="prev">${p?(sec?p.reps+' s':(p.kg?p.kg+'×':'')+p.reps):'–'}</span>
        ${sec?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" value="${s.kg||''}" placeholder="${e.t==='b'?'0':''}" data-i="sk" data-x="${xi}" data-s="${si}" class="${s.done?'dn':''}">`}
        <input type="number" inputmode="numeric" value="${s.reps||''}" data-i="sr" data-x="${xi}" data-s="${si}">
+       ${s.w?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" placeholder="–" value="${s.rpe||''}" data-i="srp" data-x="${xi}" data-s="${si}">`}
        <button class="ck ${s.done?'on':''}" data-a="ck" data-x="${xi}" data-s="${si}">✓</button>`});
-    h+=`</div><div class="row" style="margin-top:10px"><button class="btn sec sm" data-a="add-set" data-v="${xi}">+ Serie</button><button class="btn sec sm" data-a="rm-set" data-v="${xi}">− Serie</button></div></div>`});
+    h+=`</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"><button class="btn sec sm" data-a="add-set" data-v="${xi}">+ Serie</button><button class="btn sec sm" data-a="rm-set" data-v="${xi}">− Serie</button>${(e.t==='r'&&topKg>=30&&!hasW)?`<button class="btn sec sm" data-a="warm" data-v="${xi}">Încălzire</button>`:''}${e.e.includes('bb')?`<button class="btn sec sm" data-a="plates" data-v="${xi}">⚖ Discuri</button>`:''}${last?'':`<button class="btn sm ${it.ss?'ylw':'sec'}" data-a="ss" data-v="${xi}">⇄ Superset</button>`}</div>
+     <input data-i="txt" data-x="${xi}" placeholder="Notiță (ex. priză, reglaj, durere)…" value="${esc(it.txt||'')}" style="margin-top:8px;padding:8px;font-size:14px"></div>`});
   h+=`<button class="btn sec big" data-a="sess-add">+ Adaugă exercițiu</button><button class="btn red big" style="margin-top:10px" data-a="discard">Renunță la antrenament</button></div>`;
   box.innerHTML=h;const nb=box.querySelector('.ovb');if(nb)nb.scrollTop=st;onTick();
 }
@@ -397,14 +467,45 @@ function onTick(){
 function startRest(sec){restEnd=Date.now()+sec*1000;restDur=sec;onTick()}
 function beep(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=t===.5?1100:800;g.gain.value=.2;o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.18)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function finishSession(){
-  const A=S.active;const sets=[];let prs=[];
-  A.items.forEach(it=>{const e=exById(it.ex),prevBest=bestE1(it.ex),prevMaxReps=(()=>{let m=0;S.log.forEach(w=>w.sets.forEach(s=>{if(s.ex===it.ex)m=Math.max(m,s.reps)}));return m})();let nb=0,nr=0;
-    it.sets.forEach(s=>{if(s.done&&s.reps>0){sets.push({ex:it.ex,kg:+s.kg||0,reps:+s.reps});nb=Math.max(nb,e1rm(+s.kg||0,+s.reps));nr=Math.max(nr,+s.reps)}});
-    if(e.t==='r'&&nb>prevBest&&prevBest>0)prs.push(e.n);else if(e.t!=='r'&&nr>prevMaxReps&&prevMaxReps>0)prs.push(e.n)});
+  const A=S.active,sets=[],prs=[],notes={};
+  A.items.forEach(it=>{
+    const e=exById(it.ex),prevBest=bestE1(it.ex);let prevMaxReps=0;
+    S.log.forEach(w=>w.sets.forEach(q=>{if(q.ex===it.ex)prevMaxReps=Math.max(prevMaxReps,q.reps)}));
+    let nb=0,nr=0;
+    it.sets.forEach(q=>{if(q.w||!q.done||!(q.reps>0))return;const o={ex:it.ex,kg:+q.kg||0,reps:+q.reps};if(q.rpe)o.rpe=+q.rpe;sets.push(o);nb=Math.max(nb,e1rm(o.kg,o.reps));nr=Math.max(nr,o.reps)});
+    if(it.txt&&it.txt.trim())notes[it.ex]=it.txt.trim();
+    if(!A.dl){if(e.t==='r'&&nb>prevBest&&prevBest>0)prs.push(e.n);else if(e.t!=='r'&&nr>prevMaxReps&&prevMaxReps>0)prs.push(e.n)}
+  });
   if(!sets.length){if(!confirm('Nicio serie bifată. Ștergi antrenamentul?'))return;S.active=null;save();closeSession();render();return}
-  S.log.push({id:A.id,date:dstr(),ts:Date.now(),name:A.name,rid:A.rid,dur:Math.round((Date.now()-A.start)/1000),sets});
+  const entry={id:A.id,date:dstr(),ts:Date.now(),name:A.name,rid:A.rid,dur:Math.round((Date.now()-A.start)/1000),sets,notes};
+  if(A.dl)entry.dl=1;
+  S.log.push(entry);
   S.active=null;save();closeSession();render('top');
-  sheet(`<h3 class="g" style="font-size:22px">Bravo! 💪</h3><div class="mut" style="margin:6px 0 12px">${sets.length} serii · ${Math.round(sets.reduce((a,s)=>a+s.kg*s.reps,0))} kg volum total · ${fmtT(S.log[S.log.length-1].dur)}</div>${prs.length?`<div class="card"><b class="y">🏆 Recorduri noi</b><div style="margin-top:6px">${prs.map(esc).join('<br>')}</div></div>`:''}<button class="btn big" data-a="sheetx">Gata</button>`);
+  sheet(`<h3 class="g" style="font-size:22px">Bravo! 💪</h3><div class="mut" style="margin:6px 0 12px">${sets.length} serii · ${Math.round(sets.reduce((a,q)=>a+q.kg*q.reps,0))} kg volum total · ${fmtT(entry.dur)}</div>${prs.length?`<div class="card"><b class="y">🏆 Recorduri noi</b><div style="margin-top:6px">${prs.map(esc).join('<br>')}</div></div>`:''}<button class="btn big" data-a="sheetx">Gata</button>`);
+}
+let W=null;
+function openWEdit(id){const w=S.log.find(x=>x.id===id);W=JSON.parse(JSON.stringify(w));renderWEdit();$('#edit').classList.add('show')}
+function renderWEdit(){
+  const box=$('#edit'),st=(box.querySelector('.ovb')||{}).scrollTop||0;
+  const order=[];W.sets.forEach(q=>{if(!order.includes(q.ex))order.push(q.ex)});
+  box.innerHTML=`<div class="ovh"><button class="x" data-a="w-x">✕</button><b class="sp">Editează antrenamentul</b><button class="btn sm" data-a="w-save">Salvează</button></div><div class="ovb">
+   <label class="f">Nume</label><input data-i="wn" value="${esc(W.name)}"><label class="f">Data</label><input type="date" data-i="wd" value="${W.date}">
+   <h2>Exerciții</h2>`+order.map(x=>{const e=exById(x);return `<div class="card"><b>${esc(e.n)}</b><div class="sets" style="grid-template-columns:26px 1fr 1fr 1fr 38px;margin-top:8px"><span class="hd">#</span><span class="hd">${e.t==='s'?'':'KG'}</span><span class="hd">${e.t==='s'?'SEC':'REP'}</span><span class="hd">RPE</span><span></span>`+W.sets.map((q,i)=>({q,i})).filter(o=>o.q.ex===x).map((o,k)=>`<div class="n">${k+1}</div>${e.t==='s'?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" value="${o.q.kg||''}" data-i="wk" data-x="${o.i}">`}<input type="number" inputmode="numeric" value="${o.q.reps||''}" data-i="wr" data-x="${o.i}"><input type="number" inputmode="decimal" step="0.5" value="${o.q.rpe||''}" data-i="wp" data-x="${o.i}"><button class="x" data-a="w-delset" data-v="${o.i}">✕</button>`).join('')+`</div><button class="btn sec sm" style="margin-top:8px" data-a="w-addset" data-v="${x}">+ Serie</button></div>`}).join('')+
+   `<button class="btn sec big" data-a="w-addex">+ Adaugă exercițiu</button><button class="btn red big" style="margin-top:10px" data-a="w-del">Șterge antrenamentul</button></div>`;
+  box.querySelector('.ovb').scrollTop=st;
+}
+function platesSheet(target){
+  const bar=S.settings.bar||20;
+  sheet(`<div class="row"><h3 class="sp">⚖ Calculator discuri</h3><button class="x" data-a="sheetx">✕</button></div><div class="grid2"><div><label class="f">Greutate țintă (kg)</label><input type="number" inputmode="decimal" id="pl-t" value="${target||''}" data-i="plc"></div><div><label class="f">Bara (kg)</label><select id="pl-b" data-i="plc">${[20,15,10,7].map(b=>`<option ${b===bar?'selected':''}>${b}</option>`).join('')}</select></div></div><div id="pl-r" style="margin-top:12px"></div><div class="mut">Discuri considerate: 25, 20, 15, 10, 5, 2,5 și 1,25 kg.</div>`);
+  platesCalc();
+}
+function platesCalc(){
+  const t=parseFloat($('#pl-t').value)||0,b=parseFloat($('#pl-b').value)||20,el=$('#pl-r');if(!el)return;
+  if(t<=b){el.innerHTML='<div class="mut">Introdu o greutate mai mare decât bara ('+b+' kg).</div>';return}
+  let side=(t-b)/2;const out=[];[25,20,15,10,5,2.5,1.25].forEach(p=>{const n=Math.floor(side/p+1e-9);if(n>0){out.push([p,n]);side-=n*p}});
+  const rem=Math.round(side*1000)/1000,tot=out.reduce((a,o)=>a+o[0]*o[1],0);
+  el.innerHTML=`<div class="card"><div class="mut">Pe fiecare parte a barei:</div><div style="font-size:21px;margin:8px 0">`+(out.map(o=>`<b class="g">${o[1]}×${o[0]}</b>`).join(' + ')||'—')+`</div><div class="mut">Total real: ${round1(b+2*tot)} kg${rem>0?' · rămân '+rem+' kg pe parte (nu se potrivește cu discurile standard)':''}</div></div>`;
+  S.settings.bar=b;save();
 }
 
 /* ====================== EDITOR RUTINĂ ====================== */
@@ -414,7 +515,7 @@ function renderEdit(){
   const box=$('#edit'),st=(box.querySelector('.ovb')||{}).scrollTop||0;
   box.innerHTML=`<div class="ovh"><button class="x" data-a="edit-x">✕</button><b class="sp">Rutină</b><button class="btn sm" data-a="edit-save">Salvează</button></div><div class="ovb">
    <label class="f">Nume</label><input data-i="rname" value="${esc(R.name)}">
-   <h2>Exerciții</h2>`+R.items.map((it,i)=>{const e=exById(it.ex);return `<div class="card"><div class="row"><div class="sp"><b>${esc(e.n)}</b><div class="mut">${e.m}</div></div><button class="x" data-a="r-up" data-v="${i}">↑</button><button class="x" data-a="r-dn" data-v="${i}">↓</button><button class="x" data-a="r-del" data-v="${i}">✕</button></div>
+   <h2>Exerciții</h2>`+R.items.map((it,i)=>{const e=exById(it.ex);return `<div class="card"><div class="row"><div class="sp"><b>${esc(e.n)}</b><div class="mut">${e.m}</div></div><button class="x" data-a="r-up" data-v="${i}">↑</button><button class="x" data-a="r-dn" data-v="${i}">↓</button><button class="x" data-a="r-ss" data-v="${i}" style="${it.ss?'color:var(--y)':''}">⇄</button><button class="x" data-a="r-del" data-v="${i}">✕</button></div>
    <div class="grid3" style="margin-top:8px"><div><label class="f">Serii</label><input type="number" inputmode="numeric" value="${it.sets}" data-i="rs" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec min':'Rep min'}</label><input type="number" inputmode="numeric" value="${it.rmin}" data-i="rmin" data-x="${i}"></div><div><label class="f">${e.t==='s'?'Sec max':'Rep max'}</label><input type="number" inputmode="numeric" value="${it.rmax}" data-i="rmax" data-x="${i}"></div></div></div>`}).join('')+
    `<button class="btn sec big" data-a="r-add">+ Adaugă exercițiu</button>`+(S.routines.some(x=>x.id===R.id)?`<button class="btn red big" style="margin-top:10px" data-a="r-delete">Șterge rutina</button>`:'')+`</div>`;
   const nb=box.querySelector('.ovb');nb.scrollTop=st;
@@ -441,10 +542,12 @@ function openSettings(){
   <label class="f">Echipamentul tău</label><div id="eqbox">${equipChips()}</div>
   <label class="f">Obiectiv implicit</label><select data-i="goal"><option value="mass" ${S.settings.goal==='mass'?'selected':''}>Masă musculară</option><option value="strength" ${S.settings.goal==='strength'?'selected':''}>Forță</option><option value="endurance" ${S.settings.goal==='endurance'?'selected':''}>Rezistență</option></select>
   <label class="f">Pauză implicită între serii (secunde)</label><input type="number" inputmode="numeric" value="${S.settings.rest}" data-i="rest">
+  <label class="f">Greutatea barei olimpice (kg)</label><input type="number" inputmode="decimal" value="${S.settings.bar||20}" data-i="bar">
+  <label class="f">Deload</label>${dlActive()?'<button class="btn sec big" data-a="dl-stop">Oprește deload-ul</button>':'<button class="btn sec big" data-a="dl-start">Pornește deload (7 zile)</button>'}
   <label class="f">Nivel</label><select data-i="level"><option value="beg" ${S.settings.level==='beg'?'selected':''}>Începător</option><option value="adv" ${S.settings.level!=='beg'?'selected':''}>Avansat</option></select>
   <h2>Copie de siguranță</h2><div class="mut" style="margin-bottom:8px">Datele sunt doar pe acest telefon. Fă periodic o copie (și înainte de a șterge datele browserului).</div>
   <div class="row" style="gap:8px"><button class="btn sec sp" data-a="export">Exportă</button><button class="btn sec sp" data-a="import">Importă</button></div>
-  <button class="btn red big" style="margin-top:16px" data-a="wipe">Șterge toate datele</button>`);
+  <button class="btn red big" style="margin-top:16px" data-a="wipe">Șterge toate datele</button><div class="mut" style="text-align:center;margin-top:14px">NexusGym v${VER} · se actualizează singură când ești online</div>`);
 }
 function trainerSheet(week){
   const g=S.settings.goal;
@@ -480,12 +583,29 @@ document.addEventListener('click',ev=>{
    case 'sess-add':picker(addToSession);break;
    case 'finish':if(confirm('Termini antrenamentul?'))finishSession();break;
    case 'discard':if(confirm('Renunți la acest antrenament? Se pierde tot.')){S.active=null;save();closeSession();render()}break;
-   case 'ck':{const s=S.active.items[xi].sets[si];s.done=!s.done;save();if(s.done){startRest(S.settings.rest)}renderSession();break}
+   case 'ck':{const it=S.active.items[xi],q=it.sets[si];q.done=!q.done;save();
+     if(q.done){if(it.ss&&xi<S.active.items.length-1)toast('Superset → '+exById(S.active.items[xi+1].ex).n);else startRest(q.w?45:S.settings.rest)}
+     renderSession();break}
+   case 'warm':{const it=S.active.items[+v],top=Math.max(...it.sets.map(q=>+q.kg||0));const w=[[.5,8],[.7,5],[.85,3]].map(p=>({kg:Math.max(S.settings.bar||0,Math.round(top*p[0]/2.5)*2.5),reps:p[1],done:false,w:true}));it.sets=w.concat(it.sets);save();renderSession();break}
+   case 'plates':{const it=S.active.items[+v];platesSheet(Math.max(0,...it.sets.map(q=>+q.kg||0)));break}
+   case 'ss':{const it=S.active.items[+v];it.ss=!it.ss;save();renderSession();break}
+   case 'r-ss':R.items[+v].ss=!R.items[+v].ss;renderEdit();break;
+   case 'dl-start':S.deload={until:Date.now()+7*864e5};save();sheetClose();render();toast('Deload pornit pentru 7 zile');break;
+   case 'dl-stop':S.deload=null;save();sheetClose();render();break;
+   case 'dl-no':S.snooze=Date.now()+7*864e5;save();render();break;
+   case 'w-edit':sheetClose();openWEdit(v);break;
+   case 'w-x':$('#edit').classList.remove('show');W=null;break;
+   case 'w-save':{const i=S.log.findIndex(x=>x.id===W.id);W.sets=W.sets.filter(q=>q.reps>0);if(!W.sets.length){toast('Fără serii — folosește „Șterge antrenamentul”');break}
+     const old=new Date(S.log[i].ts),d=parseD(W.date);d.setHours(old.getHours(),old.getMinutes());W.ts=d.getTime();S.log[i]=W;S.log.sort((a,b)=>a.ts-b.ts);save();$('#edit').classList.remove('show');W=null;render();break}
+   case 'w-addset':{let k=-1;W.sets.forEach((q,i)=>{if(q.ex===v)k=i});const c=Object.assign({},W.sets[k]);delete c.rpe;W.sets.splice(k+1,0,c);renderWEdit();break}
+   case 'w-delset':W.sets.splice(+v,1);renderWEdit();break;
+   case 'w-addex':picker(id=>{W.sets.push({ex:id,kg:0,reps:0});renderWEdit()});break;
+   case 'w-del':if(confirm('Ștergi acest antrenament?')){S.log=S.log.filter(x=>x.id!==W.id);save();$('#edit').classList.remove('show');W=null;render()}break;
    case 'add-set':{const it=S.active.items[+v],l=it.sets[it.sets.length-1]||{kg:0,reps:it.rmin};it.sets.push({kg:l.kg,reps:l.reps,done:false});save();renderSession();break}
    case 'rm-set':{const it=S.active.items[+v];if(it.sets.length>1)it.sets.pop();save();renderSession();break}
    case 'ex-menu':sheet(`<h3>${esc(exById(S.active.items[+v].ex).n)}</h3><div style="margin-top:12px"><button class="btn sec big" data-a="ex-swap" data-v="${v}">Înlocuiește exercițiul</button><button class="btn red big" style="margin-top:8px" data-a="ex-rm" data-v="${v}">Elimină din antrenament</button></div>`);break;
    case 'ex-rm':S.active.items.splice(+v,1);save();sheetClose();renderSession();break;
-   case 'ex-swap':{const i=+v;picker(id=>{const it=S.active.items[i],e=exById(id),sg=suggest(e,it.rmin,it.rmax);S.active.items[i]={ex:id,rmin:it.rmin,rmax:it.rmax,note:sg.note,sets:it.sets.map(()=>({kg:sg.kg,reps:sg.reps,done:false}))};save();renderSession()});break}
+   case 'ex-swap':{const i=+v;picker(id=>{const it=S.active.items[i],e=exById(id),sg=suggest(e,it.rmin,it.rmax);S.active.items[i]={ex:id,rmin:it.rmin,rmax:it.rmax,ss:it.ss,txt:'',lastTxt:lastNote(id),note:sg.note,sets:it.sets.map(()=>({kg:sg.kg,reps:sg.reps,done:false}))};save();renderSession()});break}
    case 'rest+':restEnd+=15000;onTick();break;
    case 'rest-':restEnd-=15000;onTick();break;
    case 'restx':restEnd=0;onTick();break;
@@ -521,8 +641,8 @@ document.addEventListener('click',ev=>{
    // progres
    case 'psub':sub.prog=v;render('top');break;
    case 'bf':sub.bf=v;render();break;
-   case 'wdet':{const w=S.log.find(x=>x.id===v);const g={};w.sets.forEach(s=>(g[s.ex]=g[s.ex]||[]).push(s));
-     sheet(`<div class="row"><h3 class="sp">${esc(w.name)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${fmtD(w.date)} · ${fmtT(w.dur)}</div>`+Object.keys(g).map(k=>{const e=exById(k);return `<div class="ex"><b>${esc(e.n)}</b><div class="mut">${g[k].map(s=>e.t==='s'?s.reps+'s':(s.kg?s.kg+'×':'')+s.reps).join(' · ')}</div></div>`}).join('')+`<button class="btn red big" style="margin-top:12px" data-a="wdel" data-v="${w.id}">Șterge antrenamentul</button>`);break}
+   case 'wdet':{const w=S.log.find(x=>x.id===v);const g={};w.sets.forEach(q=>(g[q.ex]=g[q.ex]||[]).push(q));
+     sheet(`<div class="row"><h3 class="sp">${esc(w.name)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${fmtD(w.date)} · ${fmtT(w.dur)}${w.dl?' · deload':''}</div>`+Object.keys(g).map(k=>{const e=exById(k);return `<div class="ex"><b>${esc(e.n)}</b><div class="mut">${g[k].map(q=>e.t==='s'?q.reps+'s':(q.kg?q.kg+'×':'')+q.reps+(q.rpe?' @'+q.rpe:'')).join(' · ')}</div>${w.notes&&w.notes[k]?`<div class="mut">📝 ${esc(w.notes[k])}</div>`:''}</div>`}).join('')+`<button class="btn big" style="margin-top:12px" data-a="w-edit" data-v="${w.id}">Editează</button>`);break}
    case 'wdel':if(confirm('Ștergi acest antrenament din istoric?')){S.log=S.log.filter(x=>x.id!==v);save();sheetClose();render()}break;
    case 'add-m':sheet(`<div class="row"><h3 class="sp">Măsurătoare</h3><button class="x" data-a="sheetx">✕</button></div><label class="f">Data</label><input type="date" id="m-d" value="${dstr()}"><div class="grid2">`+[['w','Greutate (kg)'],['waist','Talie (cm)'],['chest','Piept (cm)'],['arm','Braț (cm)'],['thigh','Coapsă (cm)'],['fat','Grăsime (%)']].map(f=>`<div><label class="f">${f[1]}</label><input type="number" inputmode="decimal" step="0.1" id="m-${f[0]}"></div>`).join('')+`</div><button class="btn big" style="margin-top:14px" data-a="m-save">Salvează</button>`);break;
    case 'm-save':{const d=$('#m-d').value||dstr(),m={date:d};['w','waist','chest','arm','thigh','fat'].forEach(k=>{const x=parseFloat($('#m-'+k).value);if(!isNaN(x))m[k]=x});if(Object.keys(m).length<2){toast('Completează cel puțin un câmp');break}
@@ -553,22 +673,29 @@ save();location.reload();return}if(!d.settings)throw 0;if(!confirm('Înlocuieșt
 });
 function addToSession(id){
   if(!S.active)return;const e=exById(id),sc=repScheme(e,S.settings.goal),sg=suggest(e,sc.rmin,sc.rmax);
-  S.active.items.push({ex:id,rmin:sc.rmin,rmax:sc.rmax,note:sg.note,sets:Array.from({length:sc.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))});save();renderSession();
+  S.active.items.push({ex:id,rmin:sc.rmin,rmax:sc.rmax,ss:false,txt:'',lastTxt:lastNote(id),note:sg.note,sets:Array.from({length:sc.sets},()=>({kg:sg.kg,reps:sg.reps,done:false}))});save();renderSession();
 }
 function recentFoods(){const seen={},out=[];Object.keys(S.food).sort().reverse().forEach(d=>S.food[d].forEach(f=>{if(!seen[f.n]&&out.length<10){seen[f.n]=1;out.push(f)}}));return out}
 function addFood(f){(S.food[sub.food]=S.food[sub.food]||[]).push({id:uid(),n:f.n,k:f.k,p:f.p,c:f.c,f:f.f});save();render()}
 function exInfo(id){
-  const e=exById(id),ls=lastSets(id),b=bestE1(id);
+  const e=exById(id),ls=lastSets(id),b=bestE1(id),i0=imgUrl(e,0),i1=imgUrl(e,1);
   sheet(`<div class="row"><h3 class="sp">${esc(e.n)}</h3><button class="x" data-a="sheetx">✕</button></div><div class="mut">${e.m} · ${e.e.map(q=>EQ[q]).join(' + ')} · ${e.c?'compus':'izolare'}</div>
-  ${ls?`<div class="card" style="margin-top:12px"><div class="mut">Ultima dată</div>${ls.map(s=>e.t==='s'?s.reps+' s':(s.kg?s.kg+' kg × ':'')+s.reps).join(' · ')}</div>`:'<div class="mut" style="margin:12px 0">Încă nefăcut.</div>'}
+  ${i0?`<div style="display:flex;gap:6px;margin:10px 0"><img crossorigin="anonymous" src="${i0}" style="width:50%;border-radius:10px" onerror="this.remove()"><img crossorigin="anonymous" src="${i1}" style="width:50%;border-radius:10px" onerror="this.remove()"></div>`:''}
+  ${ls?`<div class="card" style="margin-top:12px"><div class="mut">Ultima dată</div>${ls.map(q=>e.t==='s'?q.reps+' s':(q.kg?q.kg+' kg × ':'')+q.reps).join(' · ')}</div>`:'<div class="mut" style="margin:12px 0">Încă nefăcut.</div>'}
   ${b?`<div class="card"><div class="mut">1RM estimat</div><b class="g">${round1(b)} kg</b></div>`:''}
-  ${e.id[0]==='c'?`<button class="btn red big" data-a="nx-del" data-v="${e.id}">Șterge exercițiul propriu</button>`:''}
-  <a class="btn sec big" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(e.n+' exercise form')}">Vezi cum se execută (imagini)</a>`);
+  ${isOwn(e)?`<button class="btn red big" data-a="nx-del" data-v="${e.id}">Șterge exercițiul propriu</button>`:''}
+  <a class="btn sec big" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(e.n+' exercise form')}">Mai multe imagini (Google)</a>`);
 }
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a=nx-del]');if(t&&confirm('Ștergi?')){S.custom=S.custom.filter(e=>e.id!==t.dataset.v);save();sheetClose();render()}});
 document.addEventListener('input',ev=>{
   const t=ev.target,i=t.dataset.i;if(!i)return;
   if(i==='sk'||i==='sr'){const s=S.active.items[+t.dataset.x].sets[+t.dataset.s];const v=parseFloat(t.value);i==='sk'?s.kg=isNaN(v)?0:v:s.reps=isNaN(v)?0:v;save()}
+  else if(i==='srp'){const q=S.active.items[+t.dataset.x].sets[+t.dataset.s],v=parseFloat(t.value);if(isNaN(v))delete q.rpe;else q.rpe=v;save()}
+  else if(i==='txt'){S.active.items[+t.dataset.x].txt=t.value;save()}
+  else if(i==='plc')platesCalc();
+  else if(i==='wn')W.name=t.value;
+  else if(i==='wd'){if(t.value)W.date=t.value}
+  else if(i==='wk'||i==='wr'||i==='wp'){const q=W.sets[+t.dataset.x],v=parseFloat(t.value);if(i==='wk')q.kg=isNaN(v)?0:v;else if(i==='wr')q.reps=isNaN(v)?0:v;else{if(isNaN(v))delete q.rpe;else q.rpe=v}}
   else if(i==='rname')R.name=t.value;
   else if(i==='rs'||i==='rmin'||i==='rmax'){const it=R.items[+t.dataset.x],v=parseInt(t.value)||0;({rs:()=>it.sets=Math.max(1,v),rmin:()=>it.rmin=v,rmax:()=>it.rmax=v})[i]()}
   else if(i==='exq'){exFilter=t.value;const m=$('#main'),p=t.selectionStart;render();const n=$('#exq');n.focus();n.setSelectionRange(p,p)}
@@ -579,21 +706,17 @@ document.addEventListener('change',ev=>{
   if(i==='pex'){sub.pex=t.value;render()}
   if(i==='goal'){S.settings.goal=t.value;save()}
   if(i==='level'){S.settings.level=t.value;save()}
+  if(i==='bar'){S.settings.bar=parseFloat(t.value)||20;save()}
+  if(i==='plc')platesCalc();
   if(i==='rest'){S.settings.rest=Math.max(10,parseInt(t.value)||90);save()}
 });
 
-/* ====================== PWA: pictogramă + manifest ====================== */
-(function(){
-  try{
-    const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
-    x.fillStyle='#0a0a0a';x.fillRect(0,0,180,180);x.fillStyle='#a3e635';
-    x.fillRect(28,70,18,40);x.fillRect(46,55,16,70);x.fillRect(118,55,16,70);x.fillRect(134,70,18,40);x.fillRect(62,84,56,12);
-    const url=c.toDataURL('image/png');
-    const l=document.createElement('link');l.rel='apple-touch-icon';l.href=url;document.head.appendChild(l);
-    const m={name:'NexusGym',short_name:'NexusGym',display:'standalone',background_color:'#0a0a0a',theme_color:'#0a0a0a',start_url:'.',icons:[{src:url,sizes:'180x180',type:'image/png'}]};
-    const k=document.createElement('link');k.rel='manifest';k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(k);
-  }catch(e){}
-})();
+/* ====================== PWA: service worker (offline + actualizări) ====================== */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
+  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;if(!S.active)location.reload()});
+}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
 /* ====================== START ====================== */
 render();
