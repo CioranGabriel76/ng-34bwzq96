@@ -37,3 +37,5 @@ Licențele CC BY-SA cer ca o versiune modificată a pozei să fie distribuită s
 | e235.jpg | Kennguru | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Tadasana_Yoga-Asana_Nina-Mel.jpg |
 | e297.jpg | Helisusa | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pilates-hundred-sata.jpg |
 | e305.jpg | Mr. Yoga | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mr-yoga-boat-pose2.jpg |
+| e321.jpg | philip | CC BY-SA 4.0 | https://wger.de/en/exercise/999/view/ |
+| e322.jpg | wger.de | CC BY-SA 4.0 | https://wger.de/en/exercise/990/view/ |
