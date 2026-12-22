@@ -24,5 +24,6 @@ their own licenses apply separately):
 - ZXing-js (zxing.min.js) - Apache License 2.0
 - Tesseract.js și modelele de limbă (folderul ocr/) - Apache License 2.0
 - free-exercise-db (imaginile exercițiilor) - domeniu public / public domain
+- Pozele din folderul img/ex/ (32 de exerciții, în special yoga) - din wger.de și Wikimedia Commons, ale autorilor lor, sub licențe CC0 / CC BY / CC BY-SA; autorul, licența și sursa fiecăreia sunt în img/ex/ATRIBUIRI.md și în aplicație, la fiecare exercițiu
 - Open Food Facts (date despre alimente) - Open Database License (ODbL)
 - radio-browser.info (lista de posturi radio)
