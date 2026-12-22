@@ -1,7 +1,7 @@
 // NexusGym service worker: offline + actualizări automate
 // index.html și restul fișierelor aplicației: "rețea întâi" (mereu ultima versiune când ești online), cu rezervă din cache offline.
 // Imaginile de execuție: "cache întâi" (după prima vizualizare rămân disponibile offline).
-const V='ng-shell-v2';
+const V='ng-shell-v3';
 const IMG='ng-img';
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','zxing.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
@@ -9,7 +9,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
-  if(u.hostname==='cdn.jsdelivr.net'){
+  if(u.hostname==='cdn.jsdelivr.net'||(u.origin===location.origin&&u.pathname.includes('/img/ex/'))){
     e.respondWith(caches.open(IMG).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>h))));
     return;
   }
